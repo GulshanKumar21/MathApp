@@ -4,14 +4,27 @@ import 'package:flutter/services.dart';
 import '../../models/math_models.dart';
 import '../../theme/app_theme.dart';
 import '../../data/dynamic_question_engine.dart';
-import '../../data/lcm_hcf_concept_data.dart';
 import '../../data/divisibility_rules_concept_data.dart';
-import '../../data/number_system_concept_data.dart';
 import '../../data/square_root_surds_concept_data.dart';
 import '../../data/trigonometry_solutions_data.dart';
 import '../../data/percentage_pyq_data.dart';
 import '../../data/profit_loss_pyq_data.dart';
 import '../../data/discount_pyq_data.dart';
+import '../../data/age_pyq_data.dart';
+import '../../data/average_pyq_data.dart';
+import '../../data/boat_stream_pyq_data.dart';
+import '../../data/compound_interest_pyq_data.dart';
+import '../../data/coordinate_geometry_pyq_data.dart';
+import '../../data/data_interpretation_pyq_data.dart';
+import '../../data/geometry_pyq_data.dart';
+import '../../data/lcm_hcf_pyq_data.dart';
+import '../../data/race_pyq_data.dart';
+import '../../data/mixture_alligation_pyq_data.dart';
+import '../../data/number_system_pyq_data.dart';
+import '../../data/partnership_pyq_data.dart';
+import '../../data/permutation_combination_pyq_data.dart';
+import '../../data/pipe_cistern_pyq_data.dart';
+import '../../data/probability_pyq_data.dart';
 import '../practice/practice_quiz_screen.dart';
 
 /// 🎯 Dedicated Topic Drill Selection & Practice Hub:
@@ -68,6 +81,32 @@ class _TopicDrillSelectionScreenState extends State<TopicDrillSelectionScreen> {
         return 'Profit & Loss Master Drills';
       case TopicType.discount:
         return 'Discount & Schemes Drills';
+      case TopicType.age:
+        return 'Age Problems Drills | आयु';
+      case TopicType.average:
+        return 'Average Master Drills | औसत';
+      case TopicType.boatStream:
+        return 'Boat & Stream Drills | नाव-धारा';
+      case TopicType.compoundInterest:
+        return 'Compound Interest Drills | CI';
+      case TopicType.coordinateGeometry:
+        return 'Co-ordinate Geometry Drills';
+      case TopicType.dataInterpretation:
+        return 'Data Interpretation Drills | DI';
+      case TopicType.geometry:
+        return 'Geometry Master Drills | ज्यामिति';
+      case TopicType.linearCircularRace:
+        return 'Linear & Circular Race Drills';
+      case TopicType.mixtureAlligation:
+        return 'Mixture & Alligation Drills';
+      case TopicType.partnership:
+        return 'Partnership Drills | साझेदारी';
+      case TopicType.permutationCombination:
+        return 'Permutation & Combination Drills';
+      case TopicType.pipeCistern:
+        return 'Pipe & Cistern Drills | नल-टंकी';
+      case TopicType.probability:
+        return 'Probability Master Drills | प्रायिकता';
       default:
         return 'Speed Practice Drills';
     }
@@ -95,6 +134,32 @@ class _TopicDrillSelectionScreenState extends State<TopicDrillSelectionScreen> {
         return '17 Types: CP/SP Multipliers, Reselling, Same SP & Dishonest Dealer (252 PYQs)';
       case TopicType.discount:
         return '8 Types: Successive Discounts, Buy X Get Y Free & Markup Ratio (142 PYQs)';
+      case TopicType.age:
+        return '4 Types: Present Age, Ratios, Years Ago/Hence & Scaled Multipliers (57 PYQs)';
+      case TopicType.average:
+        return '11 Types: Consecutive Numbers, Weighted Mean, Replacement & Deviations (151 PYQs)';
+      case TopicType.boatStream:
+        return '6 Types: Downstream/Upstream, Round Trip Formula & Still Water Speed (68 PYQs)';
+      case TopicType.compoundInterest:
+        return '11 Types: 2-4 Years Tree Method, Half-Yearly, CI-SI Diff & Installments (149 PYQs)';
+      case TopicType.coordinateGeometry:
+        return '12 Types: Distance, Midpoint, Slope, Area & Reflections (115 PYQs)';
+      case TopicType.dataInterpretation:
+        return '4 Types: Pie Charts, Line Graphs, Bar Graphs & Tables (52 PYQs)';
+      case TopicType.geometry:
+        return '11 Types: Triangles, Circles, Quadrilaterals, Tangents & Theorems (173 PYQs)';
+      case TopicType.linearCircularRace:
+        return '2 Types: Linear Starts, Dead Heats & Circular Track Meets (50 PYQs)';
+      case TopicType.mixtureAlligation:
+        return '6 Types: Replacements, Dilution, Profit/Loss & Cross Alligation (98 PYQs)';
+      case TopicType.partnership:
+        return '5 Types: Capital × Time Ratio, Active vs Sleeping Partners (53 PYQs)';
+      case TopicType.permutationCombination:
+        return '2 Types: Permutations nPr & Combinations nCr Formulas (34 PYQs)';
+      case TopicType.pipeCistern:
+        return '6 Types: Inlets/Outlets, Alternate Filling, Capacities & Leakage (81 PYQs)';
+      case TopicType.probability:
+        return '7 Types: Coins, Dice, Cards, Colored Balls & Set Theory (79 PYQs)';
       default:
         return 'Targeted speed calculation practice for competitive exams';
     }
@@ -122,6 +187,32 @@ class _TopicDrillSelectionScreenState extends State<TopicDrillSelectionScreen> {
         return '₹';
       case TopicType.discount:
         return '🏷️';
+      case TopicType.age:
+        return '⏳';
+      case TopicType.average:
+        return 'X̄';
+      case TopicType.boatStream:
+        return '⛵';
+      case TopicType.compoundInterest:
+        return 'CI';
+      case TopicType.coordinateGeometry:
+        return '(x,y)';
+      case TopicType.dataInterpretation:
+        return '📊';
+      case TopicType.geometry:
+        return '∠';
+      case TopicType.linearCircularRace:
+        return '🏁';
+      case TopicType.mixtureAlligation:
+        return '🧪';
+      case TopicType.partnership:
+        return '🤝';
+      case TopicType.permutationCombination:
+        return 'nCr';
+      case TopicType.pipeCistern:
+        return '💧';
+      case TopicType.probability:
+        return 'P(E)';
       default:
         return '⚡';
     }
@@ -149,6 +240,32 @@ class _TopicDrillSelectionScreenState extends State<TopicDrillSelectionScreen> {
         return const Color(0xFF10B981); // Emerald Green
       case TopicType.discount:
         return const Color(0xFFF59E0B); // Amber Gold
+      case TopicType.age:
+        return const Color(0xFFF43F5E); // Rose Coral
+      case TopicType.average:
+        return const Color(0xFF3B82F6); // Royal Blue
+      case TopicType.boatStream:
+        return const Color(0xFF06B6D4); // Cyan
+      case TopicType.compoundInterest:
+        return const Color(0xFF10B981); // Emerald Green
+      case TopicType.coordinateGeometry:
+        return const Color(0xFF6366F1); // Indigo
+      case TopicType.dataInterpretation:
+        return const Color(0xFF8B5CF6); // Violet
+      case TopicType.geometry:
+        return const Color(0xFFEC4899); // Pink
+      case TopicType.linearCircularRace:
+        return const Color(0xFFF97316); // Orange
+      case TopicType.mixtureAlligation:
+        return const Color(0xFF14B8A6); // Teal
+      case TopicType.partnership:
+        return const Color(0xFFEAB308); // Gold
+      case TopicType.permutationCombination:
+        return const Color(0xFF8B5CF6); // Purple
+      case TopicType.pipeCistern:
+        return const Color(0xFF0EA5E9); // Sky Blue
+      case TopicType.probability:
+        return const Color(0xFFA855F7); // Purple Accent
       default:
         return AppTheme.accent;
     }
@@ -176,6 +293,32 @@ class _TopicDrillSelectionScreenState extends State<TopicDrillSelectionScreen> {
         return Icons.currency_rupee_rounded;
       case TopicType.discount:
         return Icons.local_offer_rounded;
+      case TopicType.age:
+        return Icons.hourglass_bottom_rounded;
+      case TopicType.average:
+        return Icons.balance_rounded;
+      case TopicType.boatStream:
+        return Icons.sailing_rounded;
+      case TopicType.compoundInterest:
+        return Icons.trending_up_rounded;
+      case TopicType.coordinateGeometry:
+        return Icons.timeline_rounded;
+      case TopicType.dataInterpretation:
+        return Icons.pie_chart_rounded;
+      case TopicType.geometry:
+        return Icons.category_rounded;
+      case TopicType.linearCircularRace:
+        return Icons.directions_run_rounded;
+      case TopicType.mixtureAlligation:
+        return Icons.science_rounded;
+      case TopicType.partnership:
+        return Icons.handshake_rounded;
+      case TopicType.permutationCombination:
+        return Icons.shuffle_rounded;
+      case TopicType.pipeCistern:
+        return Icons.water_drop_rounded;
+      case TopicType.probability:
+        return Icons.casino_rounded;
       default:
         return Icons.calculate_rounded;
     }
@@ -506,6 +649,422 @@ class _TopicDrillSelectionScreenState extends State<TopicDrillSelectionScreen> {
           },
         ];
 
+      case TopicType.age:
+        return [
+          {
+            'level': 'LEVEL 1 • FOUNDATION',
+            'title': 'Basic Age Questions',
+            'desc': 'Type I: Simple linear relations, sum and difference of ages.',
+            'formula': 'Present Age = x | Age t years ago = x − t | Age t years hence = x + t',
+            'trick': '⚡ Constant Difference: The age difference between two persons NEVER changes with time!',
+          },
+          {
+            'level': 'LEVEL 2 • RATIOS & YEARS SHIFT',
+            'title': 'Two Ratios & Years Ago / Hence',
+            'desc': 'Types II & III: Ratio comparisons across past, present, and future.',
+            'formula': 'Cross Multiplication: (a·k ± t) / (b·k ± t) = c / d',
+            'trick': '⚡ Vertical Difference Method: Equalize unit difference between ratios to solve in 5 seconds!',
+          },
+          {
+            'level': 'LEVEL 3 • MULTIPLES & EQUATIONS',
+            'title': 'Years More or Less by Times',
+            'desc': 'Type III: "Son was n times father\'s age" and product of ages.',
+            'formula': 'Age₁ = n × Age₂ ± k',
+            'trick': '⚡ Option Elimination: Check which option gives an integer age after adding/subtracting years!',
+          },
+          {
+            'level': 'LEVEL 4 • FULL SPRINT (ALL 4 TYPES)',
+            'title': 'All 57 Verified Age PYQs Sprint',
+            'desc': 'Type IV & All Types: Rapid-fire randomized mix from SSC, Railway & Banking.',
+            'formula': 'All 4 Verified Types: Complete Age Mastery',
+            'trick': '⚡ Speed Blitz: Solve within 10 seconds by testing age options directly!',
+          },
+        ];
+
+      case TopicType.average:
+        return [
+          {
+            'level': 'LEVEL 1 • CONSECUTIVE NUMBERS',
+            'title': 'Consecutive Natural, Even & Odd Numbers',
+            'desc': 'Types I & II: Middle term property and symmetric spacing.',
+            'formula': 'Avg of Arithmetic Series = (First + Last) / 2 = Exact Middle Term',
+            'trick': '⚡ Middle Term Hack: For odd number of consecutive terms, average is directly the middle term!',
+          },
+          {
+            'level': 'LEVEL 2 • JOINING & LEAVING',
+            'title': 'Person Joining, Leaving & Replacement',
+            'desc': 'Types IV & V: Deviation effect on group average.',
+            'formula': 'New Weight = Old Avg ± (Change in Avg × New Total Members)',
+            'trick': '⚡ Deviation Shortcut: Replaced Value = Removed Value + (Net Change × N)!',
+          },
+          {
+            'level': 'LEVEL 3 • WEIGHTED & CRICKET',
+            'title': 'Weighted Average & Cricket Batsman / Bowler',
+            'desc': 'Types III, VI & VIII: Innings average, bowling average, and corrected wrong data.',
+            'formula': 'Weighted Avg = (n₁A₁ + n₂A₂) / (n₁ + n₂) | Correct Avg = (Wrong Sum + Right − Wrong) / N',
+            'trick': '⚡ Cricket Inning Hack: (Old Average) = (Score in nth inning) − (n × Increase in average)!',
+          },
+          {
+            'level': 'LEVEL 4 • FULL SPRINT (ALL 11 TYPES)',
+            'title': 'All 151 Verified Average PYQs Sprint',
+            'desc': 'Types VII, IX, X, XI: Complete randomized speed drill across all 11 types.',
+            'formula': 'All 11 Types: Ages, Numbers, Alligations & Miscellaneous',
+            'trick': '⚡ Exam Blitz: Master net zero deviation (Σ deviation = 0) without large multiplications!',
+          },
+        ];
+
+      case TopicType.boatStream:
+        return [
+          {
+            'level': 'LEVEL 1 • STILL WATER & STREAM',
+            'title': 'Basic Questions (Downstream & Upstream)',
+            'desc': 'Type I: Still water speed u and stream speed v.',
+            'formula': 'Downstream D = u + v | Upstream U = u − v | u = (D + U)/2 | v = (D − U)/2',
+            'trick': '⚡ Half-Sum & Half-Diff: Speed in still water is half the sum; stream speed is half the difference!',
+          },
+          {
+            'level': 'LEVEL 2 • TOTAL TIME & DISTANCE',
+            'title': 'Two Speeds & Total Time Given',
+            'desc': 'Types II & III: Round trip distance and time relations.',
+            'formula': 'Distance D = [(u² − v²) / (2u)] × Total Time (t)',
+            'trick': '⚡ Round Trip Formula: D = (u² − v²)t / (2u). Direct 1-step solution without forming equations!',
+          },
+          {
+            'level': 'LEVEL 3 • TWO TIMES & TWICE UPSTREAM',
+            'title': 'Two Times Given & Simultaneous Conditions',
+            'desc': 'Types IV & V: Multi-leg journeys and linear elimination.',
+            'formula': 'd₁/U + d₂/D = t₁  and  d₃/U + d₄/D = t₂',
+            'trick': '⚡ HCF Factor Trick: Downstream speed D is always a common factor of downstream distances!',
+          },
+          {
+            'level': 'LEVEL 4 • FULL SPRINT (ALL 6 TYPES)',
+            'title': 'All 68 Verified Boat & Stream PYQs',
+            'desc': 'Type VI & All: Comprehensive rapid speed test for SSC & Railway.',
+            'formula': 'All 6 Types: Complete River & Flow Speed Mastery',
+            'trick': '⚡ Speed Blitz: Solve river problems in under 15 seconds!',
+          },
+        ];
+
+      case TopicType.compoundInterest:
+        return [
+          {
+            'level': 'LEVEL 1 • 2 & 3 YEARS COMPOUNDING',
+            'title': 'CI for 2, 3 & 4 Years & Half-Yearly',
+            'desc': 'Types I, II & III: Effective rate method and successive percentage.',
+            'formula': '2-Yr Net Rate = 2R + (R²/100)% | Half-yearly: Rate = R/2, Time = 2T',
+            'trick': '⚡ 2-Year Ratio: (2 : 1) Tree Method. 3-Year Ratio: (3 : 3 : 1) for instant CI!',
+          },
+          {
+            'level': 'LEVEL 2 • CI VS SI DIFFERENCE',
+            'title': 'Difference Between CI and SI (2 & 3 Years)',
+            'desc': 'Types V & VI: Direct difference formulas tested in almost every SSC paper.',
+            'formula': '2-Yr Diff = P × (R / 100)² | 3-Yr Diff = P × (R / 100)² × (300 + R) / 100',
+            'trick': '⚡ P(R/100)² Shortcut: If 2-year difference is ₹D, D = P(R/100)² directly gives P or R!',
+          },
+          {
+            'level': 'LEVEL 3 • N TIMES & EQUAL AMOUNTS',
+            'title': 'N Times After T Years & Equal Amounts',
+            'desc': 'Types VII, VIII & IX: Geometric compounding growth rate.',
+            'formula': 'If Amount becomes N times in T yrs, it becomes N^k times in (k × T) yrs!',
+            'trick': '⚡ Power Rule: If money doubles in 3 years, it becomes 8 (2³) times in 3 × 3 = 9 years!',
+          },
+          {
+            'level': 'LEVEL 4 • FULL SPRINT & INSTALLMENTS',
+            'title': 'All 149 Verified CI PYQs Sprint',
+            'desc': 'Types X, XI: Equal annual installments and mixed multi-year problems.',
+            'formula': 'P = x/(1 + R/100) + x/(1 + R/100)² | All 11 Types',
+            'trick': '⚡ Installment Hack: Check option divisible by (100 + R) to find the installment directly!',
+          },
+        ];
+
+      case TopicType.coordinateGeometry:
+        return [
+          {
+            'level': 'LEVEL 1 • DISTANCE & MIDPOINT',
+            'title': 'Distance Formula & Midpoint',
+            'desc': 'Types I & II: Distance between two points and center of line segment.',
+            'formula': 'd = √[(x₂ − x₁)² + (y₂ − y₁)²] | M = ((x₁ + x₂)/2, (y₁ + y₂)/2)',
+            'trick': '⚡ Triplet Shortcut: If Δx = 3 and Δy = 4, distance is 5 immediately without squaring!',
+          },
+          {
+            'level': 'LEVEL 2 • SECTION & CENTROID',
+            'title': 'Section Formula & Triangle Centroid',
+            'desc': 'Types III & IV: Ratio division by axes and intersection of medians.',
+            'formula': 'Ratio by x-axis = −y₁ : y₂ | Centroid G = ((Σx)/3, (Σy)/3)',
+            'trick': '⚡ Axis Ratio Hack: x-axis divides in ratio −y₁/y₂; y-axis divides in ratio −x₁/x₂!',
+          },
+          {
+            'level': 'LEVEL 3 • SLOPE & DISTANCES',
+            'title': 'Slope, Parallel Distance & Perpendicular',
+            'desc': 'Types V, VI & VII: Line gradients and distances.',
+            'formula': 'Slope m = −a/b | Parallel d = |c₁ − c₂| / √(a² + b²) | Perp d = |ax₁ + by₁ + c| / √(a² + b²)',
+            'trick': '⚡ Perpendicular Condition: m₁ × m₂ = −1 (Negative Reciprocal)!',
+          },
+          {
+            'level': 'LEVEL 4 • FULL SPRINT (ALL 12 TYPES)',
+            'title': 'All 115 Verified Coordinate Geometry PYQs',
+            'desc': 'Types VIII to XII: Shoelace Area, Incenter, Orthocenter, Reflections & Graph.',
+            'formula': 'Origin Shift Area: ½ |x₁y₂ − x₂y₁| | Reflection in x=k: (2k − x, y)',
+            'trick': '⚡ 5-Second Area Hack: Shift one point to (0,0) and take cross product!',
+          },
+        ];
+
+      case TopicType.dataInterpretation:
+        return [
+          {
+            'level': 'LEVEL 1 • PIE CHARTS',
+            'title': 'Pie Chart (Degrees & Percentages)',
+            'desc': 'Type I: 360° to 100% conversions and central angle calculations.',
+            'formula': '1% = 3.6° | Central Angle = (Value / Total) × 360°',
+            'trick': '⚡ 3.6° Factor: Multiply % by 3.6 to get degrees; divide degrees by 3.6 to get %!',
+          },
+          {
+            'level': 'LEVEL 2 • LINE & BAR GRAPHS',
+            'title': 'Line Graphs & Bar Graphs',
+            'desc': 'Types II & III: Trend analysis, % increase/decrease across consecutive years.',
+            'formula': '% Growth = [(Final − Initial) / Initial] × 100',
+            'trick': '⚡ Visual Height Ratio: Compare bars directly to avoid summing raw multi-digit numbers!',
+          },
+          {
+            'level': 'LEVEL 3 • TABULAR DIAGRAMS',
+            'title': 'Tabular DI (Multi-Column)',
+            'desc': 'Type IV: Complex multi-variable tabular data with ratios and averages.',
+            'formula': 'Row Sum / Column Sum & Ratio Comparison',
+            'trick': '⚡ Rounded Deviation: Round numbers to nearest 10 or 100 for 5-second approximations!',
+          },
+          {
+            'level': 'LEVEL 4 • FULL SPRINT (ALL 4 TYPES)',
+            'title': 'All 52 Verified DI PYQs Sprint',
+            'desc': 'Full rapid DI exam simulation for SSC CGL, CHSL, Railway & Banking.',
+            'formula': 'All 4 Authentic DI Types: Pie, Bar, Line & Table',
+            'trick': '⚡ Speed Blitz: Solve calculation-heavy DI questions by eliminating with unit digits!',
+          },
+        ];
+
+      case TopicType.geometry:
+        return [
+          {
+            'level': 'LEVEL 1 • LINES & ANGLES',
+            'title': 'Lines, Angles & Complementary / Supplementary',
+            'desc': 'Types I & II: Transversals, parallel lines and angle properties.',
+            'formula': 'Comp: A + B = 90° | Supp: A + B = 180° | Vertically Opp Angles Equal',
+            'trick': '⚡ Z-Angle Hack: Alternate interior angles along parallel lines are always equal (Z-shape)!',
+          },
+          {
+            'level': 'LEVEL 2 • TRIANGLES & SIMILARITY',
+            'title': 'Triangles, Sine/Cosine Rule & Similarity',
+            'desc': 'Types III to VI: Thales theorem, similarity ratios, and area ratios.',
+            'formula': 'Area₁ / Area₂ = (Side₁ / Side₂)² = (Height₁ / Height₂)² = (Median₁ / Median₂)²!',
+            'trick': '⚡ Area Squares Side: If sides are in ratio 2:3, area is in ratio 4:9!',
+          },
+          {
+            'level': 'LEVEL 3 • CIRCLES & QUADRILATERALS',
+            'title': 'Circles, Tangents & Quadrilaterals',
+            'desc': 'Types IX & X: Secant-tangent theorem, cyclic quadrilaterals, chords.',
+            'formula': 'PA × PB = PT² | Cyclic Quad: Opposite Angles Sum = 180°',
+            'trick': '⚡ Tangent-Secant: (Outside × Whole) = Tangent² (PA · PB = PT²)!',
+          },
+          {
+            'level': 'LEVEL 4 • FULL SPRINT (ALL 11 TYPES)',
+            'title': 'All 173 Verified Geometry PYQs Sprint',
+            'desc': 'Types VII, VIII, XI: Centroids, Orthocenter, Incenter, Regular Polygons & Misc.',
+            'formula': 'Polygon Diagonals = n(n − 3)/2 | Sum of Interior Angles = (n − 2) × 180°',
+            'trick': '⚡ Exam Blitz: Master standard SSC geometry theorems in under 15 seconds!',
+          },
+        ];
+
+      case TopicType.linearCircularRace:
+        return [
+          {
+            'level': 'LEVEL 1 • LINEAR RACE HEADSTARTS',
+            'title': 'Linear Race (Distance & Time Headstarts)',
+            'desc': 'Type I: "A beats B by x meters" or "A gives B a start of t seconds".',
+            'formula': 'Time Taken by A = Time Taken by B (when starting together)',
+            'trick': '⚡ Ratio Method: Speed Ratio A:B = Distance A : Distance B (for same time)!',
+          },
+          {
+            'level': 'LEVEL 2 • CIRCULAR RACE',
+            'title': 'Circular Track Race (Same & Opposite Direction)',
+            'desc': 'Type II: Meeting at starting point & meeting anywhere on circular track.',
+            'formula': 'First Meet at Start = LCM(L/v₁, L/v₂) | First Meet Anywhere = L / Relative Speed',
+            'trick': '⚡ Relative Speed: Same direction (v₁ − v₂), Opposite direction (v₁ + v₂)!',
+          },
+          {
+            'level': 'LEVEL 3 • DEAD HEATS & COMPLEX RUNS',
+            'title': 'Dead Heats, Multi-Runner & Scaling',
+            'desc': 'Types I & II: 3-runner races (A, B, C) where A beats B and B beats C.',
+            'formula': 'Compound Ratio: (Speed A / Speed B) × (Speed B / Speed C) = Speed A / Speed C',
+            'trick': '⚡ Continuous Ratio: Write A:B and B:C to find A:C in 1 line!',
+          },
+          {
+            'level': 'LEVEL 4 • FULL SPRINT (ALL 50 PYQS)',
+            'title': 'All 50 Verified Race PYQs Sprint',
+            'desc': 'Complete verified Linear & Circular Race question bank.',
+            'formula': 'All Race Scenarios: Speed, Distance & Time Mastery',
+            'trick': '⚡ Speed Blitz: Master track race problems without equations!',
+          },
+        ];
+
+      case TopicType.mixtureAlligation:
+        return [
+          {
+            'level': 'LEVEL 1 • BASIC ALLIGATION',
+            'title': 'Rule of Alligation & Price Blending',
+            'desc': 'Types I & IV: Cross-subtraction method for mixing two varieties.',
+            'formula': 'Ratio (Cheaper : Dearer) = (d − m) : (m − c)',
+            'trick': '⚡ Cross Difference: Subtract diagonally to get quantity ratio in 3 seconds!',
+          },
+          {
+            'level': 'LEVEL 2 • ADDING & REMOVING',
+            'title': 'Adding or Removing from a Mixture',
+            'desc': 'Type II: Changing one component while other remains unchanged.',
+            'formula': 'Constant Component: Quantity₁ × %₁ = Quantity₂ × %₂',
+            'trick': '⚡ Unchanged Component Rule: Equate the ingredient that was NEVER added or removed!',
+          },
+          {
+            'level': 'LEVEL 3 • REPLACEMENT FORMULA',
+            'title': 'Successive Replacement of Liquid',
+            'desc': 'Type III: Drawing out x liters and replacing with water n times.',
+            'formula': 'Remaining Liquid / Initial Total = [1 − (x / C)]^n',
+            'trick': '⚡ (1 − x/C)^n Formula: After 2 replacements of 10L from 100L, Remaining = 100 × (9/10)² = 81L!',
+          },
+          {
+            'level': 'LEVEL 4 • FULL SPRINT (ALL 6 TYPES)',
+            'title': 'All 98 Verified Mixture PYQs Sprint',
+            'desc': 'Types V & VI: Mixed vessels, profit/loss mixtures and 100% verified bank.',
+            'formula': 'All 6 Verified Types: Complete Mixture & Alligation Mastery',
+            'trick': '⚡ Exam Blitz: Solve multi-vessel questions with direct ratio LCM balancing!',
+          },
+        ];
+
+      case TopicType.partnership:
+        return [
+          {
+            'level': 'LEVEL 1 • SIMPLE PARTNERSHIP',
+            'title': 'Capital × Time Profit Ratio',
+            'desc': 'Type I: Basic investment for equal and unequal time periods.',
+            'formula': 'Profit Ratio = (C₁ × T₁) : (C₂ × T₂) : (C₃ × T₃)',
+            'trick': '⚡ Golden Rule: Profit is ALWAYS distributed in the ratio of (Capital × Time)!',
+          },
+          {
+            'level': 'LEVEL 2 • JOINING & LEAVING',
+            'title': 'Partners Joining, Leaving or Altering Capital',
+            'desc': 'Type II: Changing investment mid-year.',
+            'formula': 'Effective Capital = (C₁ × m₁) + (C₂ × m₂)',
+            'trick': '⚡ Month-Weighting: Multiply each capital amount by the exact months it remained invested!',
+          },
+          {
+            'level': 'LEVEL 3 • WORKING PARTNER & DONATIONS',
+            'title': 'Managing Partner Salary & Charity Donations',
+            'desc': 'Types III & IV: Active partner commission and net divisible profit.',
+            'formula': 'Divisible Profit = Total Profit − Salary − Donation',
+            'trick': '⚡ Deduct First: Deduct management fee and charity before applying capital ratio!',
+          },
+          {
+            'level': 'LEVEL 4 • FULL SPRINT (ALL 5 TYPES)',
+            'title': 'All 53 Verified Partnership PYQs Sprint',
+            'desc': 'Type V & All: Complete randomized partnership drill.',
+            'formula': 'All 5 Types: Complete Partnership Mastery',
+            'trick': '⚡ Speed Blitz: Solve partnership profit sharing within 10 seconds!',
+          },
+        ];
+
+      case TopicType.permutationCombination:
+        return [
+          {
+            'level': 'LEVEL 1 • FUNDAMENTAL COUNTING & PERMUTATION',
+            'title': 'Arrangements (nPr) & Word Problems',
+            'desc': 'Type I: Factorial rules, vowel together, and letter arrangements.',
+            'formula': 'nPr = n! / (n − r)! | Arrangements with repeats = n! / (p! · q!)',
+            'trick': '⚡ Tie Together (String Method): When vowels must stay together, treat them as 1 single block!',
+          },
+          {
+            'level': 'LEVEL 2 • COMBINATIONS (nCr)',
+            'title': 'Selections (nCr) & Team Formation',
+            'desc': 'Type II: Committee selection, card hands, handshakes and geometry diagonals.',
+            'formula': 'nCr = n! / [r! × (n − r)!] | Diagonals = n(n − 3)/2 | Handshakes = n(n − 1)/2',
+            'trick': '⚡ Handshake Formula: n(n − 1)/2! 10 people shake hands = 10 × 9 / 2 = 45 handshakes!',
+          },
+          {
+            'level': 'LEVEL 3 • AT LEAST / AT MOST CONDITIONS',
+            'title': 'Conditional Selections (At Least One)',
+            'desc': 'Types I & II: Complementary counting (Total − None).',
+            'formula': 'At Least One = Total Cases − No One Included',
+            'trick': '⚡ Subtract the Opposite: Calculating "none" and subtracting from total is 5× faster!',
+          },
+          {
+            'level': 'LEVEL 4 • FULL SPRINT (ALL 34 PYQS)',
+            'title': 'All 34 Verified P & C PYQs Sprint',
+            'desc': 'Complete verified Permutations & Combinations bank.',
+            'formula': 'All Types: Arrangements & Selections Mastery',
+            'trick': '⚡ Speed Blitz: Solve P&C questions with mental factorials!',
+          },
+        ];
+
+      case TopicType.pipeCistern:
+        return [
+          {
+            'level': 'LEVEL 1 • INLETS & OUTLETS',
+            'title': 'Complete Filling or Emptying',
+            'desc': 'Type I: Positive and negative work efficiencies.',
+            'formula': 'Total Work = LCM of times | Net Efficiency = Inlets − Outlets',
+            'trick': '⚡ Negative Sign Hack: Always treat emptying pipes as negative efficiency (−)!',
+          },
+          {
+            'level': 'LEVEL 2 • CLOSING AFTER SOME TIME',
+            'title': 'Pipes Closed Mid-Way & Alternate Hours',
+            'desc': 'Types II & III: Sequential operation and alternating filling.',
+            'formula': 'Remaining Work / Remaining Efficiency = Extra Time',
+            'trick': '⚡ Pair Efficiency: In alternate hours, find work done in 2-hour cycles first!',
+          },
+          {
+            'level': 'LEVEL 3 • LEAKAGE & CAPACITY',
+            'title': 'Leak in Tank & Tank Capacity (Liters)',
+            'desc': 'Types IV, V & VI: Finding volume given rate of flow per minute.',
+            'formula': 'Capacity = (Time taken by emptying pipe in mins) × (Flow rate in L/min)',
+            'trick': '⚡ Capacity Rule: First find time taken by the leak pipe alone, then multiply by flow rate!',
+          },
+          {
+            'level': 'LEVEL 4 • FULL SPRINT (ALL 6 TYPES)',
+            'title': 'All 81 Verified Pipe & Cistern PYQs',
+            'desc': 'All 6 Types: Complete randomized pipe & cistern speed test.',
+            'formula': 'All 6 Verified Types: Complete Cistern & Tank Mastery',
+            'trick': '⚡ Speed Blitz: Solve tank problems in under 15 seconds with LCM unit capacity!',
+          },
+        ];
+
+      case TopicType.probability:
+        return [
+          {
+            'level': 'LEVEL 1 • COINS & DICE',
+            'title': 'Coins & Single / Double Dice',
+            'desc': 'Types I, II & III: Sample spaces 2^n and 6^n.',
+            'formula': 'P(E) = n(E) / n(S) | Sum of 2 dice: 7 is most probable (6/36 = 1/6)',
+            'trick': '⚡ 2-Dice Sum Pyramid: Sum 2➔1, 3➔2, 4➔3, 5➔4, 6➔5, 7➔6, 8➔5, 9➔4, 10➔3, 11➔2, 12➔1!',
+          },
+          {
+            'level': 'LEVEL 2 • CARDS & COLORED BALLS',
+            'title': 'Pack of 52 Cards & Marbles in Urn',
+            'desc': 'Types IV & V: Red/Black, Face cards, Aces and without replacement.',
+            'formula': 'P(Ball) = Fav Balls / Total Balls | P(A and B) = P(A) × P(B|A)',
+            'trick': '⚡ Face Cards: 12 face cards (4 Jack, 4 Queen, 4 King) in 52 cards ➔ 12/52 = 3/13!',
+          },
+          {
+            'level': 'LEVEL 3 • SET THEORY & AT LEAST ONE',
+            'title': 'Addition Theorem & Independent Events',
+            'desc': 'Types VI & VII: P(A ∪ B) = P(A) + P(B) − P(A ∩ B).',
+            'formula': 'P(At least 1) = 1 − P(None) | Independent: P(A ∩ B) = P(A) × P(B)',
+            'trick': '⚡ Complement Hack: P(At least one hit) = 1 − P(Both miss)!',
+          },
+          {
+            'level': 'LEVEL 4 • FULL SPRINT (ALL 7 TYPES)',
+            'title': 'All 79 Verified Probability PYQs',
+            'desc': 'All 7 Types: Complete randomized probability speed drill.',
+            'formula': 'All 7 Verified Types: Complete Probability Mastery',
+            'trick': '⚡ Exam Blitz: Master probability shortcuts without exhaustive tree diagrams!',
+          },
+        ];
+
       default:
         return [
           {
@@ -530,17 +1089,54 @@ class _TopicDrillSelectionScreenState extends State<TopicDrillSelectionScreen> {
       case TopicType.triples:
         return _generateTriplesCategoryQuestions(categoryIndex, count);
 
-      case TopicType.lcmHcf:
-        final all = List<QuestionModel>.from(LcmHcfConceptData.questions)..shuffle();
-        return all.take(count).toList();
-
       case TopicType.divisibility:
         final all = List<QuestionModel>.from(DivisibilityRulesConceptData.questions)..shuffle();
         return all.take(count).toList();
+      case TopicType.age:
+        return _getAgeCategoryQuestions(categoryIndex, count);
+
+      case TopicType.average:
+        return _getAverageCategoryQuestions(categoryIndex, count);
+
+      case TopicType.boatStream:
+        return _getBoatStreamCategoryQuestions(categoryIndex, count);
+
+      case TopicType.compoundInterest:
+        return _getCompoundInterestCategoryQuestions(categoryIndex, count);
+
+      case TopicType.coordinateGeometry:
+        return _getCoordinateGeometryCategoryQuestions(categoryIndex, count);
+
+      case TopicType.dataInterpretation:
+        return _getDataInterpretationCategoryQuestions(categoryIndex, count);
+
+      case TopicType.geometry:
+        return _getGeometryCategoryQuestions(categoryIndex, count);
+
+      case TopicType.lcmHcf:
+        return _getLcmHcfCategoryQuestions(categoryIndex, count);
+
+      case TopicType.linearCircularRace:
+        return _getRaceCategoryQuestions(categoryIndex, count);
+
+      case TopicType.mixtureAlligation:
+        return _getMixtureAlligationCategoryQuestions(categoryIndex, count);
 
       case TopicType.numberSystem:
-        final all = List<QuestionModel>.from(NumberSystemConceptData.questions)..shuffle();
-        return all.take(count).toList();
+        return _getNumberSystemCategoryQuestions(categoryIndex, count);
+
+      case TopicType.partnership:
+        return _getPartnershipCategoryQuestions(categoryIndex, count);
+
+      case TopicType.permutationCombination:
+        return _getPermutationCombinationCategoryQuestions(categoryIndex, count);
+
+      case TopicType.pipeCistern:
+        return _getPipeCisternCategoryQuestions(categoryIndex, count);
+
+      case TopicType.probability:
+        return _getProbabilityCategoryQuestions(categoryIndex, count);
+
 
       case TopicType.squareRootSurds:
         final all = List<QuestionModel>.from(SquareRootSurdsConceptData.questions)..shuffle();
@@ -626,6 +1222,247 @@ class _TopicDrillSelectionScreenState extends State<TopicDrillSelectionScreen> {
       pool = List<QuestionModel>.from(DiscountPyqData.allQuestions);
     }
     if (pool.isEmpty) pool = List<QuestionModel>.from(DiscountPyqData.allQuestions);
+    pool.shuffle();
+    return pool.take(count).toList();
+  }
+
+
+  List<QuestionModel> _getAgeCategoryQuestions(int categoryIndex, int count) {
+    List<QuestionModel> pool;
+    if (categoryIndex == 0) {
+      pool = AgePyqData.allQuestions.where((q) => q.topicId == 'type_i').toList();
+    } else if (categoryIndex == 1) {
+      pool = AgePyqData.allQuestions.where((q) => q.topicId == 'type_ii').toList();
+    } else if (categoryIndex == 2) {
+      pool = AgePyqData.allQuestions.where((q) => q.topicId == 'type_iii').toList();
+    } else {
+      pool = List<QuestionModel>.from(AgePyqData.allQuestions);
+    }
+    if (pool.isEmpty) pool = List<QuestionModel>.from(AgePyqData.allQuestions);
+    pool.shuffle();
+    return pool.take(count).toList();
+  }
+
+  List<QuestionModel> _getAverageCategoryQuestions(int categoryIndex, int count) {
+    List<QuestionModel> pool;
+    if (categoryIndex == 0) {
+      pool = AveragePyqData.allQuestions.where((q) => q.topicId == 'type_i' || q.topicId == 'type_ii').toList();
+    } else if (categoryIndex == 1) {
+      pool = AveragePyqData.allQuestions.where((q) => q.topicId == 'type_iv' || q.topicId == 'type_v').toList();
+    } else if (categoryIndex == 2) {
+      pool = AveragePyqData.allQuestions.where((q) => q.topicId == 'type_iii' || q.topicId == 'type_vi' || q.topicId == 'type_viii').toList();
+    } else {
+      pool = List<QuestionModel>.from(AveragePyqData.allQuestions);
+    }
+    if (pool.isEmpty) pool = List<QuestionModel>.from(AveragePyqData.allQuestions);
+    pool.shuffle();
+    return pool.take(count).toList();
+  }
+
+  List<QuestionModel> _getBoatStreamCategoryQuestions(int categoryIndex, int count) {
+    List<QuestionModel> pool;
+    if (categoryIndex == 0) {
+      pool = BoatStreamPyqData.allQuestions.where((q) => q.topicId == 'type_i').toList();
+    } else if (categoryIndex == 1) {
+      pool = BoatStreamPyqData.allQuestions.where((q) => q.topicId == 'type_ii' || q.topicId == 'type_iii').toList();
+    } else if (categoryIndex == 2) {
+      pool = BoatStreamPyqData.allQuestions.where((q) => q.topicId == 'type_iv' || q.topicId == 'type_v').toList();
+    } else {
+      pool = List<QuestionModel>.from(BoatStreamPyqData.allQuestions);
+    }
+    if (pool.isEmpty) pool = List<QuestionModel>.from(BoatStreamPyqData.allQuestions);
+    pool.shuffle();
+    return pool.take(count).toList();
+  }
+
+  List<QuestionModel> _getCompoundInterestCategoryQuestions(int categoryIndex, int count) {
+    List<QuestionModel> pool;
+    if (categoryIndex == 0) {
+      pool = CompoundInterestPyqData.allQuestions.where((q) => q.topicId == 'type_i' || q.topicId == 'type_ii' || q.topicId == 'type_iii').toList();
+    } else if (categoryIndex == 1) {
+      pool = CompoundInterestPyqData.allQuestions.where((q) => q.topicId == 'type_v' || q.topicId == 'type_vi').toList();
+    } else if (categoryIndex == 2) {
+      pool = CompoundInterestPyqData.allQuestions.where((q) => q.topicId == 'type_iv' || q.topicId == 'type_vii' || q.topicId == 'type_viii' || q.topicId == 'type_ix').toList();
+    } else {
+      pool = List<QuestionModel>.from(CompoundInterestPyqData.allQuestions);
+    }
+    if (pool.isEmpty) pool = List<QuestionModel>.from(CompoundInterestPyqData.allQuestions);
+    pool.shuffle();
+    return pool.take(count).toList();
+  }
+
+  List<QuestionModel> _getCoordinateGeometryCategoryQuestions(int categoryIndex, int count) {
+    List<QuestionModel> pool;
+    if (categoryIndex == 0) {
+      pool = CoordinateGeometryPyqData.allQuestions.where((q) => q.topicId == 'type_i' || q.topicId == 'type_ii').toList();
+    } else if (categoryIndex == 1) {
+      pool = CoordinateGeometryPyqData.allQuestions.where((q) => q.topicId == 'type_iii' || q.topicId == 'type_iv').toList();
+    } else if (categoryIndex == 2) {
+      pool = CoordinateGeometryPyqData.allQuestions.where((q) => q.topicId == 'type_v' || q.topicId == 'type_vi' || q.topicId == 'type_vii').toList();
+    } else {
+      pool = List<QuestionModel>.from(CoordinateGeometryPyqData.allQuestions);
+    }
+    if (pool.isEmpty) pool = List<QuestionModel>.from(CoordinateGeometryPyqData.allQuestions);
+    pool.shuffle();
+    return pool.take(count).toList();
+  }
+
+  List<QuestionModel> _getDataInterpretationCategoryQuestions(int categoryIndex, int count) {
+    List<QuestionModel> pool;
+    if (categoryIndex == 0) {
+      pool = DataInterpretationPyqData.allQuestions.where((q) => q.topicId == 'type_i').toList();
+    } else if (categoryIndex == 1) {
+      pool = DataInterpretationPyqData.allQuestions.where((q) => q.topicId == 'type_ii' || q.topicId == 'type_iii').toList();
+    } else if (categoryIndex == 2) {
+      pool = DataInterpretationPyqData.allQuestions.where((q) => q.topicId == 'type_iv').toList();
+    } else {
+      pool = List<QuestionModel>.from(DataInterpretationPyqData.allQuestions);
+    }
+    if (pool.isEmpty) pool = List<QuestionModel>.from(DataInterpretationPyqData.allQuestions);
+    pool.shuffle();
+    return pool.take(count).toList();
+  }
+
+  List<QuestionModel> _getGeometryCategoryQuestions(int categoryIndex, int count) {
+    List<QuestionModel> pool;
+    if (categoryIndex == 0) {
+      pool = GeometryPyqData.allQuestions.where((q) => q.topicId == 'type_i' || q.topicId == 'type_ii').toList();
+    } else if (categoryIndex == 1) {
+      pool = GeometryPyqData.allQuestions.where((q) => q.topicId == 'type_iii' || q.topicId == 'type_iv' || q.topicId == 'type_v' || q.topicId == 'type_vi').toList();
+    } else if (categoryIndex == 2) {
+      pool = GeometryPyqData.allQuestions.where((q) => q.topicId == 'type_ix' || q.topicId == 'type_x').toList();
+    } else {
+      pool = List<QuestionModel>.from(GeometryPyqData.allQuestions);
+    }
+    if (pool.isEmpty) pool = List<QuestionModel>.from(GeometryPyqData.allQuestions);
+    pool.shuffle();
+    return pool.take(count).toList();
+  }
+
+  List<QuestionModel> _getLcmHcfCategoryQuestions(int categoryIndex, int count) {
+    List<QuestionModel> pool;
+    if (categoryIndex == 0) {
+      pool = LcmHcfPyqData.allQuestions.where((q) => q.topicId == 'type_i' || q.topicId == 'type_ii').toList();
+    } else if (categoryIndex == 1) {
+      pool = LcmHcfPyqData.allQuestions.where((q) => q.topicId == 'type_iii' || q.topicId == 'type_iv').toList();
+    } else if (categoryIndex == 2) {
+      pool = LcmHcfPyqData.allQuestions.where((q) => q.topicId == 'type_v' || q.topicId == 'type_vi' || q.topicId == 'type_vii').toList();
+    } else {
+      pool = List<QuestionModel>.from(LcmHcfPyqData.allQuestions);
+    }
+    if (pool.isEmpty) pool = List<QuestionModel>.from(LcmHcfPyqData.allQuestions);
+    pool.shuffle();
+    return pool.take(count).toList();
+  }
+
+  List<QuestionModel> _getRaceCategoryQuestions(int categoryIndex, int count) {
+    List<QuestionModel> pool;
+    if (categoryIndex == 0) {
+      pool = RacePyqData.allQuestions.where((q) => q.topicId == 'type_i').toList();
+    } else if (categoryIndex == 1) {
+      pool = RacePyqData.allQuestions.where((q) => q.topicId == 'type_ii').toList();
+    } else if (categoryIndex == 2) {
+      pool = RacePyqData.allQuestions.where((q) => q.topicId == 'type_i' || q.topicId == 'type_ii').toList();
+    } else {
+      pool = List<QuestionModel>.from(RacePyqData.allQuestions);
+    }
+    if (pool.isEmpty) pool = List<QuestionModel>.from(RacePyqData.allQuestions);
+    pool.shuffle();
+    return pool.take(count).toList();
+  }
+
+  List<QuestionModel> _getMixtureAlligationCategoryQuestions(int categoryIndex, int count) {
+    List<QuestionModel> pool;
+    if (categoryIndex == 0) {
+      pool = MixtureAlligationPyqData.allQuestions.where((q) => q.topicId == 'type_i' || q.topicId == 'type_iv').toList();
+    } else if (categoryIndex == 1) {
+      pool = MixtureAlligationPyqData.allQuestions.where((q) => q.topicId == 'type_ii').toList();
+    } else if (categoryIndex == 2) {
+      pool = MixtureAlligationPyqData.allQuestions.where((q) => q.topicId == 'type_iii').toList();
+    } else {
+      pool = List<QuestionModel>.from(MixtureAlligationPyqData.allQuestions);
+    }
+    if (pool.isEmpty) pool = List<QuestionModel>.from(MixtureAlligationPyqData.allQuestions);
+    pool.shuffle();
+    return pool.take(count).toList();
+  }
+
+  List<QuestionModel> _getNumberSystemCategoryQuestions(int categoryIndex, int count) {
+    List<QuestionModel> pool;
+    if (categoryIndex == 0) {
+      pool = NumberSystemPyqData.allQuestions.where((q) => q.topicId == 'type_i' || q.topicId == 'type_iv').toList();
+    } else if (categoryIndex == 1) {
+      pool = NumberSystemPyqData.allQuestions.where((q) => q.topicId == 'type_ii' || q.topicId == 'type_iii').toList();
+    } else if (categoryIndex == 2) {
+      pool = NumberSystemPyqData.allQuestions.where((q) => q.topicId == 'type_v' || q.topicId == 'type_vi' || q.topicId == 'type_vii' || q.topicId == 'type_viii').toList();
+    } else {
+      pool = List<QuestionModel>.from(NumberSystemPyqData.allQuestions);
+    }
+    if (pool.isEmpty) pool = List<QuestionModel>.from(NumberSystemPyqData.allQuestions);
+    pool.shuffle();
+    return pool.take(count).toList();
+  }
+
+  List<QuestionModel> _getPartnershipCategoryQuestions(int categoryIndex, int count) {
+    List<QuestionModel> pool;
+    if (categoryIndex == 0) {
+      pool = PartnershipPyqData.allQuestions.where((q) => q.topicId == 'type_i').toList();
+    } else if (categoryIndex == 1) {
+      pool = PartnershipPyqData.allQuestions.where((q) => q.topicId == 'type_ii').toList();
+    } else if (categoryIndex == 2) {
+      pool = PartnershipPyqData.allQuestions.where((q) => q.topicId == 'type_iii' || q.topicId == 'type_iv').toList();
+    } else {
+      pool = List<QuestionModel>.from(PartnershipPyqData.allQuestions);
+    }
+    if (pool.isEmpty) pool = List<QuestionModel>.from(PartnershipPyqData.allQuestions);
+    pool.shuffle();
+    return pool.take(count).toList();
+  }
+
+  List<QuestionModel> _getPermutationCombinationCategoryQuestions(int categoryIndex, int count) {
+    List<QuestionModel> pool;
+    if (categoryIndex == 0) {
+      pool = PermutationCombinationPyqData.allQuestions.where((q) => q.topicId == 'type_i').toList();
+    } else if (categoryIndex == 1) {
+      pool = PermutationCombinationPyqData.allQuestions.where((q) => q.topicId == 'type_ii').toList();
+    } else if (categoryIndex == 2) {
+      pool = PermutationCombinationPyqData.allQuestions;
+    } else {
+      pool = List<QuestionModel>.from(PermutationCombinationPyqData.allQuestions);
+    }
+    if (pool.isEmpty) pool = List<QuestionModel>.from(PermutationCombinationPyqData.allQuestions);
+    pool.shuffle();
+    return pool.take(count).toList();
+  }
+
+  List<QuestionModel> _getPipeCisternCategoryQuestions(int categoryIndex, int count) {
+    List<QuestionModel> pool;
+    if (categoryIndex == 0) {
+      pool = PipeCisternPyqData.allQuestions.where((q) => q.topicId == 'type_i').toList();
+    } else if (categoryIndex == 1) {
+      pool = PipeCisternPyqData.allQuestions.where((q) => q.topicId == 'type_ii' || q.topicId == 'type_iii').toList();
+    } else if (categoryIndex == 2) {
+      pool = PipeCisternPyqData.allQuestions.where((q) => q.topicId == 'type_iv' || q.topicId == 'type_v' || q.topicId == 'type_vi').toList();
+    } else {
+      pool = List<QuestionModel>.from(PipeCisternPyqData.allQuestions);
+    }
+    if (pool.isEmpty) pool = List<QuestionModel>.from(PipeCisternPyqData.allQuestions);
+    pool.shuffle();
+    return pool.take(count).toList();
+  }
+
+  List<QuestionModel> _getProbabilityCategoryQuestions(int categoryIndex, int count) {
+    List<QuestionModel> pool;
+    if (categoryIndex == 0) {
+      pool = ProbabilityPyqData.allQuestions.where((q) => q.topicId == 'type_i' || q.topicId == 'type_ii' || q.topicId == 'type_iii').toList();
+    } else if (categoryIndex == 1) {
+      pool = ProbabilityPyqData.allQuestions.where((q) => q.topicId == 'type_iv' || q.topicId == 'type_v').toList();
+    } else if (categoryIndex == 2) {
+      pool = ProbabilityPyqData.allQuestions.where((q) => q.topicId == 'type_vi' || q.topicId == 'type_vii').toList();
+    } else {
+      pool = List<QuestionModel>.from(ProbabilityPyqData.allQuestions);
+    }
+    if (pool.isEmpty) pool = List<QuestionModel>.from(ProbabilityPyqData.allQuestions);
     pool.shuffle();
     return pool.take(count).toList();
   }

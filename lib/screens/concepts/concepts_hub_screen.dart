@@ -136,6 +136,8 @@ class _ConceptsHubScreenState extends State<ConceptsHubScreen> {
         return const Color(0xFFF97316); // Vibrant Orange
       case ConceptPillar.numberSystem:
         return const Color(0xFF10B981); // Emerald Green
+      case ConceptPillar.coordinateGeometry:
+        return const Color(0xFF6366F1); // Indigo / Violet
     }
   }
 
@@ -165,6 +167,8 @@ class _ConceptsHubScreenState extends State<ConceptsHubScreen> {
         return Icons.landscape_rounded;
       case ConceptPillar.numberSystem:
         return Icons.tag_rounded;
+      case ConceptPillar.coordinateGeometry:
+        return Icons.timeline_rounded;
     }
   }
 
@@ -427,7 +431,7 @@ class _ConceptsHubScreenState extends State<ConceptsHubScreen> {
               snap: true,
               backgroundColor: const Color(0xFF090D16),
               elevation: 0,
-              leading: Navigator.canPop(context)
+              leading: isBrowsingSpecificPillar
                   ? IconButton(
                       icon: Container(
                         padding: const EdgeInsets.all(6),
@@ -438,9 +442,29 @@ class _ConceptsHubScreenState extends State<ConceptsHubScreen> {
                         ),
                         child: const Icon(Icons.arrow_back_ios_new_rounded, size: 16, color: Colors.white),
                       ),
-                      onPressed: () => Navigator.pop(context),
+                      onPressed: () {
+                        setState(() {
+                          _selectedPillar = null;
+                          _browseAllConcepts = false;
+                          _searchController.clear();
+                          _onlyShowStarred = false;
+                        });
+                      },
                     )
-                  : null,
+                  : (Navigator.canPop(context)
+                      ? IconButton(
+                          icon: Container(
+                            padding: const EdgeInsets.all(6),
+                            decoration: BoxDecoration(
+                              color: Colors.white.withValues(alpha: 0.08),
+                              borderRadius: BorderRadius.circular(10),
+                              border: Border.all(color: Colors.white12),
+                            ),
+                            child: const Icon(Icons.arrow_back_ios_new_rounded, size: 16, color: Colors.white),
+                          ),
+                          onPressed: () => Navigator.pop(context),
+                        )
+                      : null),
               title: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -875,6 +899,8 @@ class _ConceptsHubScreenState extends State<ConceptsHubScreen> {
         return 'ऊंचाई एवं दूरी';
       case ConceptPillar.numberSystem:
         return 'संख्या पद्धति';
+      case ConceptPillar.coordinateGeometry:
+        return 'निर्देशांक ज्यामिति';
     }
   }
 

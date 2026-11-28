@@ -196,6 +196,18 @@ class ConceptExaminerTrapRepository {
           reverseChallengeOptions: ['10', '8', '12', '14'],
           reverseChallengeAnswer: '10',
         );
+      case ConceptPillar.coordinateGeometry:
+        return ConceptExaminerTrap(
+          trap: 'निर्देशांक ज्यामिति (Coordinate Geometry) में ढाल (Slope m = -a/b) में चिन्ह भूलना, या समानांतर/लम्बवत रेखाओं के बीच दूरी निकालते समय x और y के गुणांक बराबर न करना।',
+          topperHack: 'लम्बवत रेखाओं में m₁ × m₂ = -1. समांतर रेखाओं के बीच दूरी |c₁ - c₂| / √(a² + b²) लगाते समय गुणांक हमेशा समान करें!',
+          audioSummary: 'निर्देशांक ज्यामिति सूत्र: ${formula.formula}. दूरी सूत्र, मध्य बिंदु, ढाल और त्रिभुज क्षेत्रफल के फॉर्मूले मन में दोहराएं.',
+          desiJugaad: '🎯 देसी जुगाड़: "शीर्ष को मूल बिंदु (0, 0) पर शिफ्ट करो, और ½|x₁y₂ - x₂y₁| से 5 सेकंड में त्रिभुज का एरिया उड़ाओ!"',
+          confusingTwinTitle: '⚔️ Parallel Lines Distance vs Perpendicular Distance',
+          confusingTwinComparison: '• Parallel Lines: d = |c₁ - c₂| / √(a² + b²) (Coefficients of x, y must be equal)\n• Point to Line: d = |ax₁ + by₁ + c| / √(a² + b²)\n• Orthocenter of Right Triangle: Straightforward vertex of 90°!',
+          reverseChallengeProblem: 'Find the distance between parallel lines 3x + 4y - 9 = 0 and 3x + 4y + 6 = 0.',
+          reverseChallengeOptions: ['3 units', '15 units', '5 units', '1.5 units'],
+          reverseChallengeAnswer: '3 units',
+        );
       default:
         return ConceptExaminerTrap(
           trap: 'कैलकुलेशन में बेसिक नियम भूल जाना या विकल्प में समान दिखने वाले उत्तरों में भ्रमित होकर जल्दबाजी में गलत टिक करना।',

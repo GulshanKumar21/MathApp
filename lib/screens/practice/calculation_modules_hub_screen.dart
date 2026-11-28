@@ -41,6 +41,18 @@ class _CalculationModulesHubScreenState extends State<CalculationModulesHubScree
     'Percentage',
     'Profit & Loss',
     'Discount',
+    'Age',
+    'Average',
+    'Boat & Stream',
+    'Compound Interest',
+    'Co-ordinate Geometry',
+    'Geometry',
+    'Race',
+    'Mixture & Alligation',
+    'Partnership',
+    'P & C',
+    'Pipe & Cistern',
+    'Probability',
   ];
 
   @override
@@ -177,6 +189,42 @@ class _CalculationModulesHubScreenState extends State<CalculationModulesHubScree
     }
     if (_selectedCategory == 'Discount') {
       return allTopics.where((t) => t.type == TopicType.discount).toList();
+    }
+    if (_selectedCategory == 'Age') {
+      return allTopics.where((t) => t.type == TopicType.age).toList();
+    }
+    if (_selectedCategory == 'Average') {
+      return allTopics.where((t) => t.type == TopicType.average).toList();
+    }
+    if (_selectedCategory == 'Boat & Stream') {
+      return allTopics.where((t) => t.type == TopicType.boatStream).toList();
+    }
+    if (_selectedCategory == 'Compound Interest') {
+      return allTopics.where((t) => t.type == TopicType.compoundInterest).toList();
+    }
+    if (_selectedCategory == 'Co-ordinate Geometry') {
+      return allTopics.where((t) => t.type == TopicType.coordinateGeometry).toList();
+    }
+    if (_selectedCategory == 'Geometry') {
+      return allTopics.where((t) => t.type == TopicType.geometry).toList();
+    }
+    if (_selectedCategory == 'Race') {
+      return allTopics.where((t) => t.type == TopicType.linearCircularRace).toList();
+    }
+    if (_selectedCategory == 'Mixture & Alligation') {
+      return allTopics.where((t) => t.type == TopicType.mixtureAlligation).toList();
+    }
+    if (_selectedCategory == 'Partnership') {
+      return allTopics.where((t) => t.type == TopicType.partnership).toList();
+    }
+    if (_selectedCategory == 'P & C') {
+      return allTopics.where((t) => t.type == TopicType.permutationCombination).toList();
+    }
+    if (_selectedCategory == 'Pipe & Cistern') {
+      return allTopics.where((t) => t.type == TopicType.pipeCistern).toList();
+    }
+    if (_selectedCategory == 'Probability') {
+      return allTopics.where((t) => t.type == TopicType.probability).toList();
     }
     return allTopics;
   }
@@ -549,7 +597,20 @@ class _CalculationModulesHubScreenState extends State<CalculationModulesHubScree
                           topic.type == TopicType.trigonometry ||
                           topic.type == TopicType.percentage ||
                           topic.type == TopicType.profitLoss ||
-                          topic.type == TopicType.discount) {
+                          topic.type == TopicType.discount ||
+                          topic.type == TopicType.age ||
+                          topic.type == TopicType.average ||
+                          topic.type == TopicType.boatStream ||
+                          topic.type == TopicType.compoundInterest ||
+                          topic.type == TopicType.coordinateGeometry ||
+                          topic.type == TopicType.dataInterpretation ||
+                          topic.type == TopicType.geometry ||
+                          topic.type == TopicType.linearCircularRace ||
+                          topic.type == TopicType.mixtureAlligation ||
+                          topic.type == TopicType.partnership ||
+                          topic.type == TopicType.permutationCombination ||
+                          topic.type == TopicType.pipeCistern ||
+                          topic.type == TopicType.probability) {
                         Navigator.push(
                           context,
                           MaterialPageRoute(
@@ -630,6 +691,32 @@ class _CalculationModulesHubScreenState extends State<CalculationModulesHubScree
         return const Color(0xFF10B981);
       case TopicType.discount:
         return const Color(0xFFF59E0B);
+      case TopicType.age:
+        return const Color(0xFFF43F5E);
+      case TopicType.average:
+        return const Color(0xFF3B82F6);
+      case TopicType.boatStream:
+        return const Color(0xFF06B6D4);
+      case TopicType.compoundInterest:
+        return const Color(0xFF10B981);
+      case TopicType.coordinateGeometry:
+        return const Color(0xFF6366F1);
+      case TopicType.dataInterpretation:
+        return const Color(0xFF8B5CF6);
+      case TopicType.geometry:
+        return const Color(0xFFEC4899);
+      case TopicType.linearCircularRace:
+        return const Color(0xFFF97316);
+      case TopicType.mixtureAlligation:
+        return const Color(0xFF14B8A6);
+      case TopicType.partnership:
+        return const Color(0xFFEAB308);
+      case TopicType.permutationCombination:
+        return const Color(0xFF8B5CF6);
+      case TopicType.pipeCistern:
+        return const Color(0xFF0EA5E9);
+      case TopicType.probability:
+        return const Color(0xFFA855F7);
       case TopicType.custom:
         return const Color(0xFF06B6D4);
     }
@@ -673,6 +760,32 @@ class _CalculationModulesHubScreenState extends State<CalculationModulesHubScree
         return Icons.currency_rupee_rounded;
       case TopicType.discount:
         return Icons.local_offer_rounded;
+      case TopicType.age:
+        return Icons.hourglass_bottom_rounded;
+      case TopicType.average:
+        return Icons.balance_rounded;
+      case TopicType.boatStream:
+        return Icons.sailing_rounded;
+      case TopicType.compoundInterest:
+        return Icons.trending_up_rounded;
+      case TopicType.coordinateGeometry:
+        return Icons.timeline_rounded;
+      case TopicType.dataInterpretation:
+        return Icons.pie_chart_rounded;
+      case TopicType.geometry:
+        return Icons.category_rounded;
+      case TopicType.linearCircularRace:
+        return Icons.directions_run_rounded;
+      case TopicType.mixtureAlligation:
+        return Icons.science_rounded;
+      case TopicType.partnership:
+        return Icons.handshake_rounded;
+      case TopicType.permutationCombination:
+        return Icons.shuffle_rounded;
+      case TopicType.pipeCistern:
+        return Icons.water_drop_rounded;
+      case TopicType.probability:
+        return Icons.casino_rounded;
       case TopicType.custom:
         return Icons.calculate_rounded;
     }

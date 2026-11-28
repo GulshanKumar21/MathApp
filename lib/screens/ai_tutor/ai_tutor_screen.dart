@@ -56,7 +56,7 @@ class _AiTutorScreenState extends State<AiTutorScreen> {
     super.dispose();
   }
 
-  void _solveQuestion(String input) {
+  Future<void> _solveQuestion(String input) async {
     final query = input.trim();
     if (query.isEmpty) return;
 
@@ -66,6 +66,8 @@ class _AiTutorScreenState extends State<AiTutorScreen> {
     });
 
     FocusScope.of(context).unfocus();
+    // Yield to UI event loop so spinner displays smoothly
+    await Future.delayed(const Duration(milliseconds: 250));
 
     try {
       final response = AiTutorEngine.solve(query);

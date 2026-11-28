@@ -19,6 +19,19 @@ enum TopicType {
   percentage, // 📊 Percentage Mastery (17 Types, 333 Verified PYQs)
   profitLoss, // 💰 Profit & Loss Mastery (17 Types, 252 Verified PYQs)
   discount, // 🏷️ Discount & Scheme Mastery (8 Types, 142 Verified PYQs)
+  age, // ⏳ Age Problems (4 Types, 57 Verified PYQs)
+  average, // ⚖️ Average (11 Types, 151 Verified PYQs)
+  boatStream, // 🚤 Boat & Stream (6 Types, 68 Verified PYQs)
+  compoundInterest, // 📈 Compound Interest (11 Types, 149 Verified PYQs)
+  coordinateGeometry, // 📍 Co-ordinate Geometry (12 Types, 115 Verified PYQs)
+  dataInterpretation, // 📊 Data Interpretation (4 Types, 52 Verified PYQs)
+  geometry, // 📐 Geometry (11 Types, 173 Verified PYQs)
+  linearCircularRace, // 🏃 Linear & Circular Race (2 Types, 50 Verified PYQs)
+  mixtureAlligation, // 🧪 Mixture & Alligation (6 Types, 98 Verified PYQs)
+  partnership, // 🤝 Partnership (5 Types, 53 Verified PYQs)
+  permutationCombination, // 🎲 Permutation & Combination (2 Types, 34 Verified PYQs)
+  pipeCistern, // 🚰 Pipe & Cistern (6 Types, 81 Verified PYQs)
+  probability, // 🎯 Probability (7 Types, 79 Verified PYQs)
   custom,
 }
 

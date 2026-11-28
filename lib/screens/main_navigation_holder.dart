@@ -22,6 +22,7 @@ class MainNavigationHolder extends StatefulWidget {
 class _MainNavigationHolderState extends State<MainNavigationHolder> {
   int _currentIndex = 0;
   int _previousSection = 0;
+  DateTime? _lastBackPressTime;
 
   final List<Widget> _mathScreens = const [
     HomeScreen(),
@@ -80,7 +81,27 @@ class _MainNavigationHolderState extends State<MainNavigationHolder> {
         } else if (_currentIndex != 0) {
           setState(() => _currentIndex = 0);
         } else {
-          SystemNavigator.pop();
+          final now = DateTime.now();
+          if (_lastBackPressTime == null || now.difference(_lastBackPressTime!) > const Duration(seconds: 2)) {
+            _lastBackPressTime = now;
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: const Row(
+                  children: [
+                    Icon(Icons.info_outline_rounded, color: Colors.white, size: 18),
+                    SizedBox(width: 8),
+                    Text('Press back again to exit'),
+                  ],
+                ),
+                backgroundColor: const Color(0xFF1E293B),
+                duration: const Duration(seconds: 2),
+                behavior: SnackBarBehavior.floating,
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+              ),
+            );
+          } else {
+            SystemNavigator.pop();
+          }
         }
       },
       child: Scaffold(

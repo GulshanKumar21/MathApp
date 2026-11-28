@@ -130,6 +130,8 @@ class _ConceptDetailScreenState extends State<ConceptDetailScreen> {
         return const Color(0xFFF97316); // Vibrant Orange
       case ConceptPillar.numberSystem:
         return const Color(0xFF10B981); // Emerald Green
+      case ConceptPillar.coordinateGeometry:
+        return const Color(0xFF6366F1); // Indigo / Violet
     }
   }
 
@@ -192,9 +194,6 @@ class _ConceptDetailScreenState extends State<ConceptDetailScreen> {
 
     return PopScope(
       canPop: true,
-      onPopInvokedWithResult: (didPop, _) {
-        if (!didPop) Navigator.pop(context);
-      },
       child: Scaffold(
       backgroundColor: const Color(0xFF090D16),
       appBar: AppBar(
@@ -742,77 +741,94 @@ class _ConceptDetailScreenState extends State<ConceptDetailScreen> {
 }
 
   Widget _buildFormattedQuestionPrompt(String prompt, Color themeColor) {
-    // Check if prompt has English followed by Hindi in parentheses, e.g. "Find DE. (दिए गए चित्र में...)"
-    final parenMatch = RegExp(r'^(.*?)\s*\(([^)]*[\u0900-\u097F]+[^)]*)\)\s*$').firstMatch(prompt.trim());
-    if (parenMatch != null) {
-      final englishPart = parenMatch.group(1)?.trim() ?? '';
-      final hindiPart = parenMatch.group(2)?.trim() ?? '';
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          if (englishPart.isNotEmpty)
-            Text(
-              englishPart,
-              style: const TextStyle(
-                fontSize: 14.5,
-                fontWeight: FontWeight.w700,
-                color: Colors.white,
-                height: 1.45,
-                letterSpacing: 0.15,
-              ),
-            ),
-          if (hindiPart.isNotEmpty) ...[
-            const SizedBox(height: 6),
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-              decoration: BoxDecoration(
-                color: const Color(0xFF0B1120),
-                borderRadius: BorderRadius.circular(8),
-                border: Border.all(color: Colors.white.withValues(alpha: 0.08)),
-              ),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Container(
-                    margin: const EdgeInsets.only(top: 2, right: 6),
-                    padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1.5),
-                    decoration: BoxDecoration(
-                      color: themeColor.withValues(alpha: 0.18),
-                      borderRadius: BorderRadius.circular(4),
-                    ),
-                    child: Text(
-                      '🇮🇳 हिन्दी',
-                      style: TextStyle(fontSize: 9.5, fontWeight: FontWeight.bold, color: themeColor),
-                    ),
-                  ),
-                  Expanded(
-                    child: Text(
-                      hindiPart,
-                      style: const TextStyle(
-                        fontSize: 12.5,
-                        fontWeight: FontWeight.w500,
-                        color: Color(0xFFCBD5E1),
-                        height: 1.35,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ],
-      );
+    String englishPart = '';
+    String hindiPart = '';
+
+    if (prompt.contains('\n\n')) {
+      final parts = prompt.split('\n\n');
+      englishPart = parts[0].trim();
+      hindiPart = parts.sublist(1).join('\n\n').trim();
+    } else {
+      final parenMatch = RegExp(r'^(.*?)\s*\(([^)]*[\u0900-\u097F]+[^)]*)\)\s*$').firstMatch(prompt.trim());
+      if (parenMatch != null) {
+        englishPart = parenMatch.group(1)?.trim() ?? '';
+        hindiPart = parenMatch.group(2)?.trim() ?? '';
+      } else {
+        // Line-based check for Hindi
+        final lines = prompt.split('\n');
+        final engLines = <String>[];
+        final hinLines = <String>[];
+        for (final l in lines) {
+          if (RegExp(r'[\u0900-\u097F]').hasMatch(l)) {
+            hinLines.add(l.trim());
+          } else {
+            engLines.add(l.trim());
+          }
+        }
+        if (hinLines.isNotEmpty && engLines.isNotEmpty) {
+          englishPart = engLines.join(' ').trim();
+          hindiPart = hinLines.join(' ').trim();
+        } else {
+          englishPart = prompt.trim();
+        }
+      }
     }
 
-    return Text(
-      prompt,
-      style: const TextStyle(
-        fontSize: 14.5,
-        fontWeight: FontWeight.w700,
-        color: Colors.white,
-        height: 1.45,
-        letterSpacing: 0.15,
-      ),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (englishPart.isNotEmpty)
+          Text(
+            englishPart,
+            style: const TextStyle(
+              fontSize: 15,
+              fontWeight: FontWeight.w700,
+              color: Colors.white,
+              height: 1.45,
+              letterSpacing: 0.15,
+            ),
+          ),
+        if (hindiPart.isNotEmpty) ...[
+          const SizedBox(height: 8),
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+            decoration: BoxDecoration(
+              color: const Color(0xFF0C1322),
+              borderRadius: BorderRadius.circular(10),
+              border: Border.all(color: themeColor.withValues(alpha: 0.25)),
+            ),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Container(
+                  margin: const EdgeInsets.only(top: 2, right: 8),
+                  padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                  decoration: BoxDecoration(
+                    color: themeColor.withValues(alpha: 0.2),
+                    borderRadius: BorderRadius.circular(4),
+                  ),
+                  child: Text(
+                    '🇮🇳 हिन्दी',
+                    style: TextStyle(fontSize: 10, fontWeight: FontWeight.w900, color: themeColor),
+                  ),
+                ),
+                Expanded(
+                  child: Text(
+                    hindiPart,
+                    style: const TextStyle(
+                      fontSize: 13.5,
+                      fontWeight: FontWeight.w500,
+                      color: Color(0xFFE2E8F0),
+                      height: 1.4,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ],
     );
   }
 

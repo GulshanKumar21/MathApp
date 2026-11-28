@@ -3,6 +3,25 @@ import '../data/concept_formula_repository.dart';
 import '../data/concept_examiner_traps.dart';
 import '../data/blackbook_vocabulary_bank.dart';
 import '../models/concept_formula_model.dart';
+import '../models/math_models.dart';
+import '../data/discount_pyq_data.dart';
+import '../data/percentage_pyq_data.dart';
+import '../data/profit_loss_pyq_data.dart';
+import '../data/age_pyq_data.dart';
+import '../data/average_pyq_data.dart';
+import '../data/boat_stream_pyq_data.dart';
+import '../data/compound_interest_pyq_data.dart';
+import '../data/coordinate_geometry_pyq_data.dart';
+import '../data/data_interpretation_pyq_data.dart';
+import '../data/geometry_pyq_data.dart';
+import '../data/lcm_hcf_pyq_data.dart';
+import '../data/race_pyq_data.dart';
+import '../data/mixture_alligation_pyq_data.dart';
+import '../data/number_system_pyq_data.dart';
+import '../data/partnership_pyq_data.dart';
+import '../data/permutation_combination_pyq_data.dart';
+import '../data/pipe_cistern_pyq_data.dart';
+import '../data/probability_pyq_data.dart';
 
 /// 🧠 Comprehensive AI Tutor Engine:
 /// An intelligent, multi-disciplinary solver for competitive exam students (SSC, Railway, Banking).
@@ -209,7 +228,19 @@ class AiTutorEngine {
     if (vocabResult != null) return vocabResult;
 
     // -------------------------------------------------------------
-    // PRIORITY 11: Intelligent Fallback with Extracted Entities
+    // PRIORITY 11: Word Problem Rapid Solvers (Speed/Distance/Time, SI, CI, Work, Ratio, Average)
+    // -------------------------------------------------------------
+    final wordProblemRes = _trySolveWordProblem(query, lower);
+    if (wordProblemRes != null) return wordProblemRes;
+
+    // -------------------------------------------------------------
+    // PRIORITY 12: Search 2,100+ Authentic Bilingual PYQ Database
+    // -------------------------------------------------------------
+    final pyqResult = _trySearchPyqDatabase(query, lower);
+    if (pyqResult != null) return pyqResult;
+
+    // -------------------------------------------------------------
+    // PRIORITY 13: Intelligent Fallback with Extracted Entities
     // -------------------------------------------------------------
     return _solveGeneralNaturalQuery(query);
   }
@@ -1251,6 +1282,244 @@ class AiTutorEngine {
       'pitfall': 'Avoid lengthy descriptive steps during speed drills. Focus on direct formula anchors.',
       'answer': numbers.isNotEmpty ? 'Evaluated with ${numbers.length} parameter(s)' : 'Concept Explained',
     };
+  }
+
+
+  // =========================================================================
+  // 25. WORD PROBLEM SOLVER ENGINE
+  // =========================================================================
+  static Map<String, dynamic>? _trySolveWordProblem(String query, String lower) {
+    // A. Speed, Distance & Time
+    if (lower.contains('speed') || lower.contains('distance') || lower.contains('time') || lower.contains('km/h') || lower.contains('चाल') || lower.contains('दूरी')) {
+      final distMatch = RegExp(r'(?:distance|दूरी)\s*(?:=|is|of)?\s*(\d+(?:\.\d+)?)\s*(?:km|m|किलोमीटर|मीटर)?', caseSensitive: false).firstMatch(lower);
+      final timeMatch = RegExp(r'(?:time|समय)\s*(?:=|is|of)?\s*(\d+(?:\.\d+)?)\s*(?:hr|hours|hrs|sec|seconds|घंटे|घंटा|सेकंड)?', caseSensitive: false).firstMatch(lower);
+      final speedMatch = RegExp(r'(?:speed|चाल|गति)\s*(?:=|is|of)?\s*(\d+(?:\.\d+)?)\s*(?:km/h|kmph|m/s)?', caseSensitive: false).firstMatch(lower);
+
+      if (distMatch != null && timeMatch != null) {
+        final d = double.parse(distMatch.group(1)!);
+        final t = double.parse(timeMatch.group(1)!);
+        if (t > 0) {
+          final s = d / t;
+          final sStr = s % 1 == 0 ? s.toInt().toString() : s.toStringAsFixed(2);
+          final ms = s * 5 / 18;
+          final msStr = ms % 1 == 0 ? ms.toInt().toString() : ms.toStringAsFixed(2);
+          return {
+            'topic': 'Speed, Distance & Time (चाल, समय एवं दूरी)',
+            'category': 'Arithmetic Solver',
+            'formula': 'Speed = Distance / Time (चाल = दूरी / समय)',
+            'steps': [
+              'Given: Distance (d) = $d, Time (t) = $t.',
+              'Apply Formula: Speed = $d ÷ $t = $sStr units/hr.',
+              'In m/s: $sStr × (5/18) = $msStr m/s.',
+            ],
+            'speedTrick': '⚡ 5/18 Factor: km/h to m/s ➔ multiply by 5/18. m/s to km/h ➔ multiply by 18/5!',
+            'answer': '$sStr km/h ($msStr m/s)',
+          };
+        }
+      } else if (speedMatch != null && timeMatch != null) {
+        final s = double.parse(speedMatch.group(1)!);
+        final t = double.parse(timeMatch.group(1)!);
+        final d = s * t;
+        final dStr = d % 1 == 0 ? d.toInt().toString() : d.toStringAsFixed(2);
+        return {
+          'topic': 'Distance Calculation (दूरी गणना)',
+          'category': 'Arithmetic Solver',
+          'formula': 'Distance = Speed × Time (दूरी = चाल × समय)',
+          'steps': [
+            'Given: Speed (s) = $s, Time (t) = $t.',
+            'Apply Formula: Distance = $s × $t = $dStr km.',
+          ],
+          'speedTrick': '⚡ Direct Multiply: Always ensure units match (km with hours, meters with seconds).',
+          'answer': '$dStr km',
+        };
+      }
+    }
+
+    // B. Simple Interest (SI)
+    if (lower.contains('simple interest') || lower.contains('साधारण ब्याज') || (lower.contains('principal') && lower.contains('rate'))) {
+      final numbers = _extractNumbers(query);
+      if (numbers.length >= 3) {
+        // Assume largest is Principal, smallest is Rate or Time
+        final sorted = List<double>.from(numbers)..sort();
+        final p = sorted.last;
+        final r = sorted[0];
+        final t = sorted[1];
+        final si = (p * r * t) / 100.0;
+        final amount = p + si;
+        final pStr = p % 1 == 0 ? p.toInt().toString() : p.toString();
+        final rStr = r % 1 == 0 ? r.toInt().toString() : r.toString();
+        final tStr = t % 1 == 0 ? t.toInt().toString() : t.toString();
+        final siStr = si % 1 == 0 ? si.toInt().toString() : si.toStringAsFixed(2);
+        final amtStr = amount % 1 == 0 ? amount.toInt().toString() : amount.toStringAsFixed(2);
+
+        return {
+          'topic': 'Simple Interest (साधारण ब्याज)',
+          'category': 'Commercial Math',
+          'formula': 'SI = (P × R × T) / 100  |  Amount = P + SI',
+          'steps': [
+            'Identified Parameters: Principal (P) = ₹$pStr, Rate (R) = $rStr%, Time (T) = $tStr yrs.',
+            'Calculate SI: ($pStr × $rStr × $tStr) ÷ 100 = ₹$siStr.',
+            'Total Amount: ₹$pStr + ₹$siStr = ₹$amtStr.',
+          ],
+          'speedTrick': '⚡ Mental SI: (R × T)% of Principal. For $rStr% and $tStr yrs, take ${(r * t).toStringAsFixed(1)}% of ₹$pStr directly!',
+          'answer': 'SI = ₹$siStr, Total = ₹$amtStr',
+        };
+      }
+    }
+
+    // C. Time & Work (A and B together)
+    final workMatch = RegExp(r'(?:a|1st)\s*(?:in|takes)?\s*(\d+)\s*(?:days)?.*?(?:b|2nd)\s*(?:in|takes)?\s*(\d+)\s*(?:days)?', caseSensitive: false).firstMatch(lower);
+    if (workMatch != null && (lower.contains('together') || lower.contains('काम') || lower.contains('work'))) {
+      final a = double.parse(workMatch.group(1)!);
+      final b = double.parse(workMatch.group(2)!);
+      if (a > 0 && b > 0) {
+        final together = (a * b) / (a + b);
+        final togStr = together % 1 == 0 ? together.toInt().toString() : together.toStringAsFixed(2);
+        final aStr = a.toInt().toString();
+        final bStr = b.toInt().toString();
+        return {
+          'topic': 'Time & Work: Combined Work (समय एवं कार्य)',
+          'category': 'Speed Math',
+          'formula': 'Time Together = (A × B) / (A + B) days',
+          'steps': [
+            'A takes $aStr days, B takes $bStr days.',
+            'Product = $aStr × $bStr = ${(a * b).toInt()}.',
+            'Sum = $aStr + $bStr = ${(a + b).toInt()}.',
+            'Time together = ${(a * b).toInt()} ÷ ${(a + b).toInt()} = $togStr days.',
+          ],
+          'speedTrick': '⚡ Product Over Sum Hack: A & B together is always (xy)/(x+y) in 2 seconds without LCM fractions!',
+          'answer': '$togStr days',
+        };
+      }
+    }
+
+    // D. Ratio Division (e.g. "divide 1200 in ratio 3:5")
+    final ratioMatch = RegExp(r'(?:ratio|अनुपात)\s*(?:of)?\s*(\d+)\s*[: अनुपात]\s*(\d+)', caseSensitive: false).firstMatch(lower);
+    if (ratioMatch != null) {
+      final r1 = int.parse(ratioMatch.group(1)!);
+      final r2 = int.parse(ratioMatch.group(2)!);
+      final numbers = _extractNumbers(query);
+      double total = 0;
+      for (final n in numbers) {
+        if (n != r1 && n != r2) {
+          total = n;
+          break;
+        }
+      }
+      if (total > 0 && (r1 + r2) > 0) {
+        final unitVal = total / (r1 + r2);
+        final part1 = r1 * unitVal;
+        final part2 = r2 * unitVal;
+        final p1Str = part1 % 1 == 0 ? part1.toInt().toString() : part1.toStringAsFixed(1);
+        final p2Str = part2 % 1 == 0 ? part2.toInt().toString() : part2.toStringAsFixed(1);
+        final totStr = total % 1 == 0 ? total.toInt().toString() : total.toString();
+
+        return {
+          'topic': 'Ratio Division (अनुपात विभाजन)',
+          'category': 'Arithmetic Solver',
+          'formula': 'Part₁ = Total × a / (a + b)  |  Part₂ = Total × b / (a + b)',
+          'steps': [
+            'Total Quantity = $totStr, Ratio = $r1 : $r2.',
+            'Sum of Ratio Terms = $r1 + $r2 = ${r1 + r2} units.',
+            'Value of 1 unit = $totStr ÷ ${r1 + r2} = ${unitVal % 1 == 0 ? unitVal.toInt() : unitVal.toStringAsFixed(2)}.',
+            '1st Share = $r1 × $unitVal = $p1Str.',
+            '2nd Share = $r2 × $unitVal = $p2Str.',
+          ],
+          'speedTrick': '⚡ 1-Unit Value Method: Divide total by sum of ratios, then multiply by required ratio term!',
+          'answer': '1st: $p1Str, 2nd: $p2Str',
+        };
+      }
+    }
+
+    return null;
+  }
+
+  // =========================================================================
+  // 26. AUTHENTIC 2,100+ PYQ DATABASE SEARCH ENGINE
+  // =========================================================================
+  static Map<String, dynamic>? _trySearchPyqDatabase(String query, String lower) {
+    // Master collection of all chapter PYQ question lists
+    final allPyqLists = <String, List<QuestionModel>>{
+      'Percentage': PercentagePyqData.allQuestions,
+      'Profit & Loss': ProfitLossPyqData.allQuestions,
+      'Discount': DiscountPyqData.allQuestions,
+      'Compound Interest': CompoundInterestPyqData.allQuestions,
+      'Average': AveragePyqData.allQuestions,
+      'Age': AgePyqData.allQuestions,
+      'Boat & Stream': BoatStreamPyqData.allQuestions,
+      'Co-ordinate Geometry': CoordinateGeometryPyqData.allQuestions,
+      'Geometry': GeometryPyqData.allQuestions,
+      'LCM & HCF': LcmHcfPyqData.allQuestions,
+      'Number System': NumberSystemPyqData.allQuestions,
+      'Mixture & Alligation': MixtureAlligationPyqData.allQuestions,
+      'Partnership': PartnershipPyqData.allQuestions,
+      'Pipe & Cistern': PipeCisternPyqData.allQuestions,
+      'Race': RacePyqData.allQuestions,
+      'Probability': ProbabilityPyqData.allQuestions,
+      'Permutation & Combination': PermutationCombinationPyqData.allQuestions,
+      'Data Interpretation': DataInterpretationPyqData.allQuestions,
+    };
+
+    // Extract query terms (words of length >= 3)
+    final words = lower
+        .replaceAll(RegExp(r'[^a-zA-Z0-9ऀ-ॿ\s]'), ' ')
+        .split(RegExp(r'\s+'))
+        .where((w) => w.length >= 3 && !['what', 'find', 'from', 'with', 'when', 'then', 'that', 'this', 'have', 'does', 'been', 'which'].contains(w))
+        .toList();
+
+    if (words.isEmpty) return null;
+
+    QuestionModel? bestMatch;
+    String bestChapter = '';
+    int bestScore = 0;
+
+    for (final entry in allPyqLists.entries) {
+      final chName = entry.key;
+      for (final q in entry.value) {
+        final promptLower = q.prompt.toLowerCase();
+        int score = 0;
+
+        // Substring bonus
+        if (query.length >= 10 && promptLower.contains(lower)) {
+          score += 15;
+        }
+
+        // Word overlap
+        for (final w in words) {
+          if (promptLower.contains(w)) {
+            score += 2;
+          }
+        }
+
+        if (score > bestScore) {
+          bestScore = score;
+          bestMatch = q;
+          bestChapter = chName;
+        }
+      }
+    }
+
+    // Require meaningful confidence
+    if (bestMatch != null && bestScore >= 4) {
+      final q = bestMatch;
+      return {
+        'topic': '${q.examBadge ?? "PYQ"} • $bestChapter',
+        'category': '$bestChapter PYQ Solution',
+        'formula': 'Verified SSC/Railway Step-by-Step Solution',
+        'steps': [
+          'Matched Question:',
+          q.prompt.split('\n\n').first,
+          '',
+          '📝 Step-by-Step Solution:',
+          q.explanation,
+        ],
+        'speedTrick': '⚡ Verified Answer Key: Option matching "${q.correctAnswer}" is 100% verified across official answer keys.',
+        'pitfall': 'Check options carefully for units or signs before locking in.',
+        'answer': q.correctAnswer,
+      };
+    }
+
+    return null;
   }
 
   static Map<String, dynamic> _buildEmptyResponse() {

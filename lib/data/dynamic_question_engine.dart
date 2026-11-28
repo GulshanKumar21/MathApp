@@ -8,6 +8,19 @@ import 'trigonometry_solutions_data.dart';
 import 'percentage_pyq_data.dart';
 import 'profit_loss_pyq_data.dart';
 import 'discount_pyq_data.dart';
+import 'age_pyq_data.dart';
+import 'average_pyq_data.dart';
+import 'boat_stream_pyq_data.dart';
+import 'compound_interest_pyq_data.dart';
+import 'coordinate_geometry_pyq_data.dart';
+import 'data_interpretation_pyq_data.dart';
+import 'geometry_pyq_data.dart';
+import 'race_pyq_data.dart';
+import 'mixture_alligation_pyq_data.dart';
+import 'partnership_pyq_data.dart';
+import 'permutation_combination_pyq_data.dart';
+import 'pipe_cistern_pyq_data.dart';
+import 'probability_pyq_data.dart';
 
 class DynamicQuestionEngine {
   static final Random _rnd = Random();
@@ -716,6 +729,58 @@ class DynamicQuestionEngine {
       case TopicType.discount:
         final discList = DiscountPyqData.allQuestions;
         return discList[_rnd.nextInt(discList.length)];
+
+      case TopicType.age:
+        final ageList = AgePyqData.allQuestions;
+        return ageList[_rnd.nextInt(ageList.length)];
+
+      case TopicType.average:
+        final avgList = AveragePyqData.allQuestions;
+        return avgList[_rnd.nextInt(avgList.length)];
+
+      case TopicType.boatStream:
+        final boatList = BoatStreamPyqData.allQuestions;
+        return boatList[_rnd.nextInt(boatList.length)];
+
+      case TopicType.compoundInterest:
+        final ciList = CompoundInterestPyqData.allQuestions;
+        return ciList[_rnd.nextInt(ciList.length)];
+
+      case TopicType.coordinateGeometry:
+        final coordList = CoordinateGeometryPyqData.allQuestions;
+        return coordList[_rnd.nextInt(coordList.length)];
+
+      case TopicType.dataInterpretation:
+        final diList = DataInterpretationPyqData.allQuestions;
+        return diList[_rnd.nextInt(diList.length)];
+
+      case TopicType.geometry:
+        final geoList = GeometryPyqData.allQuestions;
+        return geoList[_rnd.nextInt(geoList.length)];
+
+      case TopicType.linearCircularRace:
+        final raceList = RacePyqData.allQuestions;
+        return raceList[_rnd.nextInt(raceList.length)];
+
+      case TopicType.mixtureAlligation:
+        final mixList = MixtureAlligationPyqData.allQuestions;
+        return mixList[_rnd.nextInt(mixList.length)];
+
+      case TopicType.partnership:
+        final partList = PartnershipPyqData.allQuestions;
+        return partList[_rnd.nextInt(partList.length)];
+
+      case TopicType.permutationCombination:
+        final pcList = PermutationCombinationPyqData.allQuestions;
+        return pcList[_rnd.nextInt(pcList.length)];
+
+      case TopicType.pipeCistern:
+        final pipeList = PipeCisternPyqData.allQuestions;
+        return pipeList[_rnd.nextInt(pipeList.length)];
+
+      case TopicType.probability:
+        final probList = ProbabilityPyqData.allQuestions;
+        return probList[_rnd.nextInt(probList.length)];
 
       default:
         return QuestionModel(
