@@ -9,6 +9,9 @@ import '../../data/divisibility_rules_concept_data.dart';
 import '../../data/number_system_concept_data.dart';
 import '../../data/square_root_surds_concept_data.dart';
 import '../../data/trigonometry_solutions_data.dart';
+import '../../data/percentage_pyq_data.dart';
+import '../../data/profit_loss_pyq_data.dart';
+import '../../data/discount_pyq_data.dart';
 import '../practice/practice_quiz_screen.dart';
 
 /// 🎯 Dedicated Topic Drill Selection & Practice Hub:
@@ -59,6 +62,12 @@ class _TopicDrillSelectionScreenState extends State<TopicDrillSelectionScreen> {
         return 'Square Root & Surds Drills';
       case TopicType.trigonometry:
         return 'Trigonometry Drills';
+      case TopicType.percentage:
+        return 'Percentage Mastery Drills';
+      case TopicType.profitLoss:
+        return 'Profit & Loss Master Drills';
+      case TopicType.discount:
+        return 'Discount & Schemes Drills';
       default:
         return 'Speed Practice Drills';
     }
@@ -80,6 +89,12 @@ class _TopicDrillSelectionScreenState extends State<TopicDrillSelectionScreen> {
         return 'Infinite Radicals, Unit Digit Extraction & Conjugate Surds';
       case TopicType.trigonometry:
         return 'Standard Angles, Complementary Pairs & Pythagorean Identities';
+      case TopicType.percentage:
+        return '17 Types: More/Less, Consumption, Savings, Population & Elections (333 PYQs)';
+      case TopicType.profitLoss:
+        return '17 Types: CP/SP Multipliers, Reselling, Same SP & Dishonest Dealer (252 PYQs)';
+      case TopicType.discount:
+        return '8 Types: Successive Discounts, Buy X Get Y Free & Markup Ratio (142 PYQs)';
       default:
         return 'Targeted speed calculation practice for competitive exams';
     }
@@ -101,6 +116,12 @@ class _TopicDrillSelectionScreenState extends State<TopicDrillSelectionScreen> {
         return '√x';
       case TopicType.trigonometry:
         return 'sin';
+      case TopicType.percentage:
+        return '%';
+      case TopicType.profitLoss:
+        return '₹';
+      case TopicType.discount:
+        return '🏷️';
       default:
         return '⚡';
     }
@@ -122,6 +143,12 @@ class _TopicDrillSelectionScreenState extends State<TopicDrillSelectionScreen> {
         return const Color(0xFFF97316); // Vibrant Orange
       case TopicType.trigonometry:
         return const Color(0xFFEC4899); // Pink Violet
+      case TopicType.percentage:
+        return const Color(0xFF3B82F6); // Royal Blue
+      case TopicType.profitLoss:
+        return const Color(0xFF10B981); // Emerald Green
+      case TopicType.discount:
+        return const Color(0xFFF59E0B); // Amber Gold
       default:
         return AppTheme.accent;
     }
@@ -143,6 +170,12 @@ class _TopicDrillSelectionScreenState extends State<TopicDrillSelectionScreen> {
         return Icons.functions_rounded;
       case TopicType.trigonometry:
         return Icons.architecture_rounded;
+      case TopicType.percentage:
+        return Icons.percent_rounded;
+      case TopicType.profitLoss:
+        return Icons.currency_rupee_rounded;
+      case TopicType.discount:
+        return Icons.local_offer_rounded;
       default:
         return Icons.calculate_rounded;
     }
@@ -377,6 +410,102 @@ class _TopicDrillSelectionScreenState extends State<TopicDrillSelectionScreen> {
           },
         ];
 
+      case TopicType.percentage:
+        return [
+          {
+            'level': 'LEVEL 1 • FOUNDATION',
+            'title': 'Basic Questions & More or Less',
+            'desc': 'Types I & II: Standard conversions, comparisons & percentage differences.',
+            'formula': '% More = [Diff / Smaller] × 100  |  % Less = [Diff / Greater] × 100',
+            'trick': '⚡ Denominator Rule: "से" or "than" वाला मान हमेशा हर (denominator) में आता है!',
+          },
+          {
+            'level': 'LEVEL 2 • CONSUMPTION & SAVINGS',
+            'title': 'Price, Consumption, Savings & Deviation',
+            'desc': 'Types III, IV & VIII: Constant expenditure, income-savings ratio and deviation.',
+            'formula': 'P × C = E  |  If Price ↑ a/b ⇒ Consumption ↓ a/(a + b)',
+            'trick': '⚡ AB Rule: +1/4 increase is balanced by -1/5 decrease without touching pen!',
+          },
+          {
+            'level': 'LEVEL 3 • ELECTIONS & SUCCESSIVE',
+            'title': 'Population, Elections, Tax & Successive',
+            'desc': 'Types VII, IX, X & XIII: Compounding growth, winner-loser margin and income tax.',
+            'formula': 'Net Change = x + y + (xy / 100)%  |  Winner% − Loser% = Margin%',
+            'trick': '⚡ Majority Rule: Margin % = 2W − 100% of valid votes polled.',
+          },
+          {
+            'level': 'LEVEL 4 • FULL SPRINT (ALL 17 TYPES)',
+            'title': '17 Types Verified Mixed PYQ Sprint',
+            'desc': 'Rapid-fire randomized mix of all 333 verified PYQs across SSC, Railway & Banking.',
+            'formula': 'All 17 Types: Fresh Fruits, Venn Diagrams, Area/Volume & Misc',
+            'trick': '⚡ Exam Blitz: Master speed by solving questions within 10 seconds each!',
+          },
+        ];
+
+      case TopicType.profitLoss:
+        return [
+          {
+            'level': 'LEVEL 1 • FOUNDATION & SP RULES',
+            'title': 'Basic Questions & SP to SP Changes',
+            'desc': 'Types I, II & III: Cost price, selling price, and difference in % profit.',
+            'formula': 'SP = CP × (100 ± P/L)% / 100  |  Profit on SP 1/n = 1/(n − 1) on CP',
+            'trick': '⚡ SP Multiplier: 20% profit on SP is 25% true profit on CP!',
+          },
+          {
+            'level': 'LEVEL 2 • CP OF X = SP OF Y',
+            'title': 'CP of X = SP of Y & Article Counts',
+            'desc': 'Types IV, VI & VIII: Inverted price-article relationships and transaction counts.',
+            'formula': 'CP / SP = Y / X  |  Profit % = (X − Y) / Y × 100',
+            'trick': '⚡ Base is Sold Quantity: Always divide by Y (articles sold), never by X!',
+          },
+          {
+            'level': 'LEVEL 3 • SAME SP & DISHONEST DEALER',
+            'title': 'Same SP (SP₁ = SP₂) & Dishonest Shopkeeper',
+            'desc': 'Types XI, XII & XV: Equal SP transactions and weight-cheating tricks.',
+            'formula': 'Same SP: Net Loss = (x / 10)² %  |  Gain% = [Error / False Weight] × 100',
+            'trick': '⚡ Dishonest Base: Divide only by the weight that left the shop (900g, not 1000g)!',
+          },
+          {
+            'level': 'LEVEL 4 • FULL SPRINT (ALL 17 TYPES)',
+            'title': '17 Types Verified Mixed PYQ Sprint',
+            'desc': 'Rapid-fire randomized mix of all 252 verified PYQs across SSC, Railway & Banking.',
+            'formula': 'All 17 Types: Reselling, Numerical CP = P%, Both CP & SP change',
+            'trick': '⚡ Topper Speed: Eliminate distractors by inspecting unit digits and multipliers!',
+          },
+        ];
+
+      case TopicType.discount:
+        return [
+          {
+            'level': 'LEVEL 1 • BASIC & SUCCESSIVE',
+            'title': 'Basic Questions & Two/Three Successive Discounts',
+            'desc': 'Types I, II & III: Single equivalent discount, successive reductions and MP:SP.',
+            'formula': 'D_net = d₁ + d₂ − (d₁·d₂ / 100)%  |  SP = MP × (1 − d₁/100) × (1 − d₂/100)',
+            'trick': '⚡ 2-Second Hack: 20% and 10% successive = 20 + 10 − 2 = 28% mentally!',
+          },
+          {
+            'level': 'LEVEL 2 • BUY X GET Y FREE',
+            'title': 'Buy X Get Y Free & Scheme Discounts',
+            'desc': 'Type IV: Retail promotional schemes and effective net discount rates.',
+            'formula': 'Discount % = [Free Items / Total Items Handed Over] × 100 = [Y / (X + Y)] × 100',
+            'trick': '⚡ Total Count Trap: "Buy 4 Get 1 Free" is 1/5 = 20%, NOT 1/4 (25%)!',
+          },
+          {
+            'level': 'LEVEL 3 • MARKUP & GOLDEN RATIO',
+            'title': 'Markup Above CP & MP/CP Golden Ratio',
+            'desc': 'Types V, VI & VII: Relationship between Marked Price, Cost Price, Profit and Discount.',
+            'formula': 'MP / CP = (100 + P%) / (100 − D%)  |  If D = 0%, then MP = SP',
+            'trick': '⚡ Golden Ratio: For 20% profit after 10% discount, MP/CP = 120/90 = 4/3 in 1 line!',
+          },
+          {
+            'level': 'LEVEL 4 • FULL SPRINT (ALL 8 TYPES)',
+            'title': '8 Types Verified Mixed PYQ Sprint',
+            'desc': 'Rapid-fire randomized mix of all 142 verified PYQs across SSC, Railway & Banking.',
+            'formula': 'All 8 Types: Initial & Final, No Discount Given, True Savings',
+            'trick': '⚡ Speed Blitz: Solve exam-level questions with 5-second mental shortcuts!',
+          },
+        ];
+
       default:
         return [
           {
@@ -421,9 +550,84 @@ class _TopicDrillSelectionScreenState extends State<TopicDrillSelectionScreen> {
         final all = List<QuestionModel>.from(TrigonometrySolutionsData.questions)..shuffle();
         return all.take(count).toList();
 
+      case TopicType.percentage:
+        return _getPercentageCategoryQuestions(categoryIndex, count);
+
+      case TopicType.profitLoss:
+        return _getProfitLossCategoryQuestions(categoryIndex, count);
+
+      case TopicType.discount:
+        return _getDiscountCategoryQuestions(categoryIndex, count);
+
       default:
         return DynamicQuestionEngine.generateUniqueQuestions(type: widget.type, count: count);
     }
+  }
+
+  List<QuestionModel> _getPercentageCategoryQuestions(int categoryIndex, int count) {
+    List<QuestionModel> pool;
+    if (categoryIndex == 0) {
+      pool = PercentagePyqData.allQuestions
+          .where((q) => q.topicId == 'type_i' || q.topicId == 'type_ii')
+          .toList();
+    } else if (categoryIndex == 1) {
+      pool = PercentagePyqData.allQuestions
+          .where((q) => q.topicId == 'type_iii' || q.topicId == 'type_iv' || q.topicId == 'type_viii')
+          .toList();
+    } else if (categoryIndex == 2) {
+      pool = PercentagePyqData.allQuestions
+          .where((q) => q.topicId == 'type_vii' || q.topicId == 'type_ix' || q.topicId == 'type_x' || q.topicId == 'type_xiii')
+          .toList();
+    } else {
+      pool = List<QuestionModel>.from(PercentagePyqData.allQuestions);
+    }
+    if (pool.isEmpty) pool = List<QuestionModel>.from(PercentagePyqData.allQuestions);
+    pool.shuffle();
+    return pool.take(count).toList();
+  }
+
+  List<QuestionModel> _getProfitLossCategoryQuestions(int categoryIndex, int count) {
+    List<QuestionModel> pool;
+    if (categoryIndex == 0) {
+      pool = ProfitLossPyqData.allQuestions
+          .where((q) => q.topicId == 'type_i' || q.topicId == 'type_ii' || q.topicId == 'type_iii')
+          .toList();
+    } else if (categoryIndex == 1) {
+      pool = ProfitLossPyqData.allQuestions
+          .where((q) => q.topicId == 'type_iv' || q.topicId == 'type_vi' || q.topicId == 'type_viii')
+          .toList();
+    } else if (categoryIndex == 2) {
+      pool = ProfitLossPyqData.allQuestions
+          .where((q) => q.topicId == 'type_xi' || q.topicId == 'type_xii' || q.topicId == 'type_xv')
+          .toList();
+    } else {
+      pool = List<QuestionModel>.from(ProfitLossPyqData.allQuestions);
+    }
+    if (pool.isEmpty) pool = List<QuestionModel>.from(ProfitLossPyqData.allQuestions);
+    pool.shuffle();
+    return pool.take(count).toList();
+  }
+
+  List<QuestionModel> _getDiscountCategoryQuestions(int categoryIndex, int count) {
+    List<QuestionModel> pool;
+    if (categoryIndex == 0) {
+      pool = DiscountPyqData.allQuestions
+          .where((q) => q.topicId == 'type_i' || q.topicId == 'type_ii' || q.topicId == 'type_iii')
+          .toList();
+    } else if (categoryIndex == 1) {
+      pool = DiscountPyqData.allQuestions
+          .where((q) => q.topicId == 'type_iv')
+          .toList();
+    } else if (categoryIndex == 2) {
+      pool = DiscountPyqData.allQuestions
+          .where((q) => q.topicId == 'type_v' || q.topicId == 'type_vi' || q.topicId == 'type_vii')
+          .toList();
+    } else {
+      pool = List<QuestionModel>.from(DiscountPyqData.allQuestions);
+    }
+    if (pool.isEmpty) pool = List<QuestionModel>.from(DiscountPyqData.allQuestions);
+    pool.shuffle();
+    return pool.take(count).toList();
   }
 
   List<QuestionModel> _generateFractionCategoryQuestions(int categoryIndex, int count) {

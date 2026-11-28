@@ -38,6 +38,9 @@ class _CalculationModulesHubScreenState extends State<CalculationModulesHubScree
     'Number System',
     'Square Root & Surds',
     'Trigonometry',
+    'Percentage',
+    'Profit & Loss',
+    'Discount',
   ];
 
   @override
@@ -165,6 +168,15 @@ class _CalculationModulesHubScreenState extends State<CalculationModulesHubScree
     }
     if (_selectedCategory == 'Trigonometry') {
       return allTopics.where((t) => t.type == TopicType.trigonometry).toList();
+    }
+    if (_selectedCategory == 'Percentage') {
+      return allTopics.where((t) => t.type == TopicType.percentage).toList();
+    }
+    if (_selectedCategory == 'Profit & Loss') {
+      return allTopics.where((t) => t.type == TopicType.profitLoss).toList();
+    }
+    if (_selectedCategory == 'Discount') {
+      return allTopics.where((t) => t.type == TopicType.discount).toList();
     }
     return allTopics;
   }
@@ -534,7 +546,10 @@ class _CalculationModulesHubScreenState extends State<CalculationModulesHubScree
                           topic.type == TopicType.numberSystem ||
                           topic.type == TopicType.triples ||
                           topic.type == TopicType.squareRootSurds ||
-                          topic.type == TopicType.trigonometry) {
+                          topic.type == TopicType.trigonometry ||
+                          topic.type == TopicType.percentage ||
+                          topic.type == TopicType.profitLoss ||
+                          topic.type == TopicType.discount) {
                         Navigator.push(
                           context,
                           MaterialPageRoute(
@@ -609,6 +624,12 @@ class _CalculationModulesHubScreenState extends State<CalculationModulesHubScree
         return const Color(0xFFF97316);
       case TopicType.trigonometry:
         return const Color(0xFFEC4899);
+      case TopicType.percentage:
+        return const Color(0xFF3B82F6);
+      case TopicType.profitLoss:
+        return const Color(0xFF10B981);
+      case TopicType.discount:
+        return const Color(0xFFF59E0B);
       case TopicType.custom:
         return const Color(0xFF06B6D4);
     }
@@ -646,6 +667,12 @@ class _CalculationModulesHubScreenState extends State<CalculationModulesHubScree
         return Icons.functions_rounded;
       case TopicType.trigonometry:
         return Icons.architecture_rounded;
+      case TopicType.percentage:
+        return Icons.percent_rounded;
+      case TopicType.profitLoss:
+        return Icons.currency_rupee_rounded;
+      case TopicType.discount:
+        return Icons.local_offer_rounded;
       case TopicType.custom:
         return Icons.calculate_rounded;
     }

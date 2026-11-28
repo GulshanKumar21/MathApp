@@ -134,6 +134,8 @@ class _ConceptsHubScreenState extends State<ConceptsHubScreen> {
         return const Color(0xFF0EA5E9); // Sky Blue
       case ConceptPillar.heightAndDistance:
         return const Color(0xFFF97316); // Vibrant Orange
+      case ConceptPillar.numberSystem:
+        return const Color(0xFF10B981); // Emerald Green
     }
   }
 
@@ -161,6 +163,8 @@ class _ConceptsHubScreenState extends State<ConceptsHubScreen> {
         return Icons.calculate_rounded;
       case ConceptPillar.heightAndDistance:
         return Icons.landscape_rounded;
+      case ConceptPillar.numberSystem:
+        return Icons.tag_rounded;
     }
   }
 
@@ -400,7 +404,18 @@ class _ConceptsHubScreenState extends State<ConceptsHubScreen> {
     final totalQuestions = allFormulas.fold(0, (sum, f) => sum + f.practiceQuestions.length);
     final bool isBrowsingSpecificPillar = _selectedPillar != null || query.isNotEmpty || _onlyShowStarred || _browseAllConcepts;
 
-    return Scaffold(
+    return PopScope(
+      canPop: !isBrowsingSpecificPillar,
+      onPopInvokedWithResult: (didPop, _) {
+        if (didPop) return;
+        setState(() {
+          _selectedPillar = null;
+          _browseAllConcepts = false;
+          _searchController.clear();
+          _onlyShowStarred = false;
+        });
+      },
+      child: Scaffold(
       backgroundColor: const Color(0xFF090D16),
       body: SafeArea(
         child: CustomScrollView(
@@ -743,80 +758,7 @@ class _ConceptsHubScreenState extends State<ConceptsHubScreen> {
                 ),
               ),
 
-              // Dedicated Number System Formula Book Card (Rules, Unit Digits, Divisibility)
-              SliverToBoxAdapter(
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 14),
-                  child: InkWell(
-                    onTap: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(builder: (_) => const NumberSystemFormulaBookScreen()),
-                      );
-                    },
-                    borderRadius: BorderRadius.circular(16),
-                    child: Container(
-                      padding: const EdgeInsets.all(14),
-                      decoration: BoxDecoration(
-                        gradient: const LinearGradient(
-                          colors: [Color(0xFF0C2A4A), Color(0xFF0F172A)],
-                          begin: Alignment.topLeft,
-                          end: Alignment.bottomRight,
-                        ),
-                        borderRadius: BorderRadius.circular(16),
-                        border: Border.all(color: const Color(0xFF3B82F6).withValues(alpha: 0.5)),
-                        boxShadow: [
-                          BoxShadow(
-                            color: const Color(0xFF3B82F6).withValues(alpha: 0.15),
-                            blurRadius: 8,
-                            offset: const Offset(0, 2),
-                          ),
-                        ],
-                      ),
-                      child: Row(
-                        children: [
-                          Container(
-                            padding: const EdgeInsets.all(10),
-                            decoration: BoxDecoration(
-                              color: const Color(0xFF3B82F6).withValues(alpha: 0.25),
-                              borderRadius: BorderRadius.circular(12),
-                            ),
-                            child: const Icon(Icons.format_list_numbered_rounded, color: Color(0xFF60A5FA), size: 22),
-                          ),
-                          const SizedBox(width: 12),
-                          const Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Row(
-                                  children: [
-                                    Text('Number System Formula Book', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 13.5)),
-                                    SizedBox(width: 6),
-                                    Text('Rules + MCQs', style: TextStyle(color: Color(0xFFBFDBFE), fontSize: 10, fontWeight: FontWeight.bold)),
-                                  ],
-                                ),
-                                SizedBox(height: 2),
-                                Text('Divisibility, Unit Digits, Remainders & Factor Theorems', style: TextStyle(color: Colors.white70, fontSize: 11)),
-                              ],
-                            ),
-                          ),
-                          const SizedBox(width: 8),
-                          Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                            decoration: BoxDecoration(
-                              color: const Color(0xFF3B82F6),
-                              borderRadius: BorderRadius.circular(8),
-                            ),
-                            child: const Text('Open ➔', style: TextStyle(color: Colors.white, fontSize: 11.5, fontWeight: FontWeight.bold)),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-
-              // Bottom Option to browse all 105 concepts in one list if desired
+              // Bottom Option to browse all concepts in one list if desired
               SliverToBoxAdapter(
                 child: Padding(
                   padding: const EdgeInsets.fromLTRB(16, 0, 16, 48),
@@ -878,7 +820,7 @@ class _ConceptsHubScreenState extends State<ConceptsHubScreen> {
                       ),
                       icon: const Icon(Icons.grid_view_rounded, size: 16, color: AppTheme.accent),
                       label: const Text(
-                        '← Back to All Topics (सभी 11 टॉपिक्स देखें)',
+                        '← Back to All Topics (सभी 12 टॉपिक्स देखें)',
                         style: TextStyle(color: AppTheme.accent, fontWeight: FontWeight.bold),
                       ),
                       onPressed: () {
@@ -901,8 +843,9 @@ class _ConceptsHubScreenState extends State<ConceptsHubScreen> {
           ],
         ),
       ),
-    );
-  }
+    ),
+  );
+}
 
 
 
@@ -930,6 +873,8 @@ class _ConceptsHubScreenState extends State<ConceptsHubScreen> {
         return 'वर्ग, घन एवं मूल';
       case ConceptPillar.heightAndDistance:
         return 'ऊंचाई एवं दूरी';
+      case ConceptPillar.numberSystem:
+        return 'संख्या पद्धति';
     }
   }
 
@@ -1093,6 +1038,50 @@ class _ConceptsHubScreenState extends State<ConceptsHubScreen> {
                       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                       decoration: BoxDecoration(
                         color: const Color(0xFF8B5CF6),
+                        borderRadius: BorderRadius.circular(6),
+                      ),
+                      child: const Text('Open ➔', style: TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.bold)),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+          if (pillar == ConceptPillar.numberSystem) ...[
+            const SizedBox(height: 12),
+            InkWell(
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => const NumberSystemFormulaBookScreen()),
+                );
+              },
+              borderRadius: BorderRadius.circular(12),
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+                decoration: BoxDecoration(
+                  color: const Color(0xFF0C2A4A).withValues(alpha: 0.6),
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: const Color(0xFF10B981).withValues(alpha: 0.5)),
+                ),
+                child: Row(
+                  children: [
+                    const Icon(Icons.format_list_numbered_rounded, color: Color(0xFF34D399), size: 18),
+                    const SizedBox(width: 8),
+                    const Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text('📖 Number System Formula Book (Rules & Shortcuts)', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 12)),
+                          Text('Divisibility, Unit Digits, Remainders & Factor Theorems', style: TextStyle(color: Colors.white70, fontSize: 10.5)),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(width: 6),
+                    Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFF10B981),
                         borderRadius: BorderRadius.circular(6),
                       ),
                       child: const Text('Open ➔', style: TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.bold)),

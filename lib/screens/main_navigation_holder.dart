@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import '../../theme/app_theme.dart';
 import '../../providers/app_state_provider.dart';
@@ -70,7 +71,19 @@ class _MainNavigationHolderState extends State<MainNavigationHolder> {
       );
     }
 
-    return Scaffold(
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, _) {
+        if (didPop) return;
+        if (state.currentAppSection != 0) {
+          state.setAppSection(0);
+        } else if (_currentIndex != 0) {
+          setState(() => _currentIndex = 0);
+        } else {
+          SystemNavigator.pop();
+        }
+      },
+      child: Scaffold(
       body: Column(
         children: [
           // If Admin is temporarily testing student view, display clear return banner
@@ -200,6 +213,7 @@ class _MainNavigationHolderState extends State<MainNavigationHolder> {
               ),
             )
           : null,
+      ),
     );
   }
 }

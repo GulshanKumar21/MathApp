@@ -29,6 +29,7 @@ class _ConceptDetailScreenState extends State<ConceptDetailScreen> {
   QuizTimerDifficulty _timerDifficulty = QuizTimerDifficulty.medium;
   final Set<String> _revealedSolutions = {};
   final Set<String> _revealedFigures = {};
+  final Map<String, String> _selectedQuestionAnswers = {};
   int _viewMode = 0; // 0 = ⚡ Speed Revision (Shortcuts), 1 = 📖 In-Depth Theory (Full)
 
   final FlutterTts _flutterTts = FlutterTts();
@@ -127,6 +128,8 @@ class _ConceptDetailScreenState extends State<ConceptDetailScreen> {
         return const Color(0xFF0EA5E9); // Sky Blue
       case ConceptPillar.heightAndDistance:
         return const Color(0xFFF97316); // Vibrant Orange
+      case ConceptPillar.numberSystem:
+        return const Color(0xFF10B981); // Emerald Green
     }
   }
 
@@ -187,7 +190,12 @@ class _ConceptDetailScreenState extends State<ConceptDetailScreen> {
     final isStarred = state.isFormulaStarred(widget.formula.id);
     final color = _pillarColor;
 
-    return Scaffold(
+    return PopScope(
+      canPop: true,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) Navigator.pop(context);
+      },
+      child: Scaffold(
       backgroundColor: const Color(0xFF090D16),
       appBar: AppBar(
         backgroundColor: Colors.transparent,
@@ -475,10 +483,7 @@ class _ConceptDetailScreenState extends State<ConceptDetailScreen> {
                       ],
                     ),
                     const SizedBox(height: 10),
-                    Text(
-                      q.prompt,
-                      style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, color: Colors.white, height: 1.35),
-                    ),
+                    _buildFormattedQuestionPrompt(q.prompt, color),
                     if (_revealedFigures.contains(q.id) && q.diagramType != null) ...[
                       const SizedBox(height: 10),
                       ClipRRect(
@@ -492,37 +497,89 @@ class _ConceptDetailScreenState extends State<ConceptDetailScreen> {
                         ),
                       ),
                     ],
-                    const SizedBox(height: 10),
-                    // Options grid
-                    Wrap(
-                      spacing: 8,
-                      runSpacing: 6,
-                      children: q.options.map((opt) {
-                        final isCorrect = isRevealed && opt == q.correctAnswer;
-                        return Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                          decoration: BoxDecoration(
-                            color: isCorrect
-                                ? const Color(0xFF10B981).withValues(alpha: 0.2)
-                                : const Color(0xFF0C111F),
-                            borderRadius: BorderRadius.circular(8),
-                            border: Border.all(
-                              color: isCorrect
-                                  ? const Color(0xFF10B981)
-                                  : Colors.white.withValues(alpha: 0.08),
+                    const SizedBox(height: 12),
+                    // Interactive Options (Letters (A), (B), (C), (D) with Instant Right/Wrong Feedback)
+                    Builder(builder: (context) {
+                      final letters = ['(A)', '(B)', '(C)', '(D)'];
+                      final bool allShort = q.options.every((opt) => opt.length <= 12);
+
+                      if (allShort && q.options.length == 4) {
+                        return Column(
+                          children: [
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: _buildInteractiveOptionCard(
+                                    questionId: q.id,
+                                    opt: q.options[0],
+                                    letter: letters[0],
+                                    correctAnswer: q.correctAnswer,
+                                    isRevealed: isRevealed,
+                                    themeColor: color,
+                                  ),
+                                ),
+                                const SizedBox(width: 8),
+                                Expanded(
+                                  child: _buildInteractiveOptionCard(
+                                    questionId: q.id,
+                                    opt: q.options[1],
+                                    letter: letters[1],
+                                    correctAnswer: q.correctAnswer,
+                                    isRevealed: isRevealed,
+                                    themeColor: color,
+                                  ),
+                                ),
+                              ],
                             ),
-                          ),
-                          child: Text(
-                            opt,
-                            style: TextStyle(
-                              fontSize: 12,
-                              fontWeight: isCorrect ? FontWeight.w900 : FontWeight.w600,
-                              color: isCorrect ? const Color(0xFF10B981) : Colors.white70,
+                            const SizedBox(height: 8),
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: _buildInteractiveOptionCard(
+                                    questionId: q.id,
+                                    opt: q.options[2],
+                                    letter: letters[2],
+                                    correctAnswer: q.correctAnswer,
+                                    isRevealed: isRevealed,
+                                    themeColor: color,
+                                  ),
+                                ),
+                                const SizedBox(width: 8),
+                                Expanded(
+                                  child: _buildInteractiveOptionCard(
+                                    questionId: q.id,
+                                    opt: q.options[3],
+                                    letter: letters[3],
+                                    correctAnswer: q.correctAnswer,
+                                    isRevealed: isRevealed,
+                                    themeColor: color,
+                                  ),
+                                ),
+                              ],
                             ),
-                          ),
+                          ],
                         );
-                      }).toList(),
-                    ),
+                      }
+
+                      return Column(
+                        children: q.options.asMap().entries.map((optEntry) {
+                          final optIdx = optEntry.key;
+                          final optVal = optEntry.value;
+                          final letter = optIdx < letters.length ? letters[optIdx] : '(${optIdx + 1})';
+                          return Padding(
+                            padding: const EdgeInsets.only(bottom: 7),
+                            child: _buildInteractiveOptionCard(
+                              questionId: q.id,
+                              opt: optVal,
+                              letter: letter,
+                              correctAnswer: q.correctAnswer,
+                              isRevealed: isRevealed,
+                              themeColor: color,
+                            ),
+                          );
+                        }).toList(),
+                      );
+                    }),
                     const SizedBox(height: 12),
                     // Actions: Show Figure & Toggle Shortcut Solution
                     Row(
@@ -637,6 +694,29 @@ class _ConceptDetailScreenState extends State<ConceptDetailScreen> {
                                   q.correctAnswer,
                                   style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w900, color: Color(0xFF10B981)),
                                 ),
+                                const Spacer(),
+                                if (_selectedQuestionAnswers[q.id] != null)
+                                  Container(
+                                    padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+                                    decoration: BoxDecoration(
+                                      color: _selectedQuestionAnswers[q.id] == q.correctAnswer
+                                          ? const Color(0xFF10B981).withValues(alpha: 0.2)
+                                          : const Color(0xFFEF4444).withValues(alpha: 0.2),
+                                      borderRadius: BorderRadius.circular(6),
+                                    ),
+                                    child: Text(
+                                      _selectedQuestionAnswers[q.id] == q.correctAnswer
+                                          ? '🎯 Correct (+2)'
+                                          : '❌ Incorrect (-0.5)',
+                                      style: TextStyle(
+                                        fontSize: 10,
+                                        fontWeight: FontWeight.bold,
+                                        color: _selectedQuestionAnswers[q.id] == q.correctAnswer
+                                            ? const Color(0xFF34D399)
+                                            : const Color(0xFFFCA5A5),
+                                      ),
+                                    ),
+                                  ),
                               ],
                             ),
                             const SizedBox(height: 4),
@@ -655,6 +735,206 @@ class _ConceptDetailScreenState extends State<ConceptDetailScreen> {
 
             const SizedBox(height: 40),
           ],
+        ),
+      ),
+    ),
+  );
+}
+
+  Widget _buildFormattedQuestionPrompt(String prompt, Color themeColor) {
+    // Check if prompt has English followed by Hindi in parentheses, e.g. "Find DE. (दिए गए चित्र में...)"
+    final parenMatch = RegExp(r'^(.*?)\s*\(([^)]*[\u0900-\u097F]+[^)]*)\)\s*$').firstMatch(prompt.trim());
+    if (parenMatch != null) {
+      final englishPart = parenMatch.group(1)?.trim() ?? '';
+      final hindiPart = parenMatch.group(2)?.trim() ?? '';
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (englishPart.isNotEmpty)
+            Text(
+              englishPart,
+              style: const TextStyle(
+                fontSize: 14.5,
+                fontWeight: FontWeight.w700,
+                color: Colors.white,
+                height: 1.45,
+                letterSpacing: 0.15,
+              ),
+            ),
+          if (hindiPart.isNotEmpty) ...[
+            const SizedBox(height: 6),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+              decoration: BoxDecoration(
+                color: const Color(0xFF0B1120),
+                borderRadius: BorderRadius.circular(8),
+                border: Border.all(color: Colors.white.withValues(alpha: 0.08)),
+              ),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Container(
+                    margin: const EdgeInsets.only(top: 2, right: 6),
+                    padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1.5),
+                    decoration: BoxDecoration(
+                      color: themeColor.withValues(alpha: 0.18),
+                      borderRadius: BorderRadius.circular(4),
+                    ),
+                    child: Text(
+                      '🇮🇳 हिन्दी',
+                      style: TextStyle(fontSize: 9.5, fontWeight: FontWeight.bold, color: themeColor),
+                    ),
+                  ),
+                  Expanded(
+                    child: Text(
+                      hindiPart,
+                      style: const TextStyle(
+                        fontSize: 12.5,
+                        fontWeight: FontWeight.w500,
+                        color: Color(0xFFCBD5E1),
+                        height: 1.35,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ],
+      );
+    }
+
+    return Text(
+      prompt,
+      style: const TextStyle(
+        fontSize: 14.5,
+        fontWeight: FontWeight.w700,
+        color: Colors.white,
+        height: 1.45,
+        letterSpacing: 0.15,
+      ),
+    );
+  }
+
+  Widget _buildInteractiveOptionCard({
+    required String questionId,
+    required String opt,
+    required String letter,
+    required String correctAnswer,
+    required bool isRevealed,
+    required Color themeColor,
+  }) {
+    final selectedAnswer = _selectedQuestionAnswers[questionId];
+    final bool isSelected = selectedAnswer == opt;
+    final bool isCorrect = opt == correctAnswer;
+    final bool hasAnswered = selectedAnswer != null;
+
+    Color bgColor = const Color(0xFF0C111F);
+    Color borderColor = Colors.white.withValues(alpha: 0.09);
+    Color textColor = Colors.white.withValues(alpha: 0.9);
+    Color badgeBg = Colors.white.withValues(alpha: 0.08);
+    Color badgeText = Colors.white70;
+    IconData? statusIcon;
+
+    if (hasAnswered) {
+      if (isCorrect) {
+        bgColor = const Color(0xFF10B981).withValues(alpha: 0.22);
+        borderColor = const Color(0xFF10B981);
+        textColor = const Color(0xFF34D399);
+        badgeBg = const Color(0xFF10B981).withValues(alpha: 0.35);
+        badgeText = Colors.white;
+        statusIcon = Icons.check_circle_rounded;
+      } else if (isSelected) {
+        bgColor = const Color(0xFFEF4444).withValues(alpha: 0.22);
+        borderColor = const Color(0xFFEF4444);
+        textColor = const Color(0xFFFCA5A5);
+        badgeBg = const Color(0xFFEF4444).withValues(alpha: 0.35);
+        badgeText = Colors.white;
+        statusIcon = Icons.cancel_rounded;
+      } else {
+        bgColor = const Color(0xFF090D18);
+        borderColor = Colors.white.withValues(alpha: 0.05);
+        textColor = Colors.white38;
+        badgeBg = Colors.white.withValues(alpha: 0.04);
+        badgeText = Colors.white30;
+      }
+    } else if (isRevealed) {
+      if (isCorrect) {
+        bgColor = const Color(0xFF10B981).withValues(alpha: 0.22);
+        borderColor = const Color(0xFF10B981);
+        textColor = const Color(0xFF34D399);
+        badgeBg = const Color(0xFF10B981).withValues(alpha: 0.35);
+        badgeText = Colors.white;
+        statusIcon = Icons.check_circle_rounded;
+      }
+    }
+
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        onTap: () {
+          setState(() {
+            _selectedQuestionAnswers[questionId] = opt;
+            _revealedSolutions.add(questionId);
+          });
+          try {
+            if (opt == correctAnswer) {
+              HapticFeedback.lightImpact();
+            } else {
+              HapticFeedback.heavyImpact();
+            }
+          } catch (_) {}
+        },
+        borderRadius: BorderRadius.circular(10),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+          decoration: BoxDecoration(
+            color: bgColor,
+            borderRadius: BorderRadius.circular(10),
+            border: Border.all(
+              color: borderColor,
+              width: (isSelected || (hasAnswered && isCorrect)) ? 1.4 : 1.0,
+            ),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                decoration: BoxDecoration(
+                  color: badgeBg,
+                  borderRadius: BorderRadius.circular(5),
+                ),
+                child: Text(
+                  letter,
+                  style: TextStyle(
+                    fontSize: 10.5,
+                    fontWeight: FontWeight.w900,
+                    color: badgeText,
+                  ),
+                ),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  opt,
+                  style: TextStyle(
+                    fontSize: 12.5,
+                    fontWeight: (isSelected || (hasAnswered && isCorrect)) ? FontWeight.w800 : FontWeight.w600,
+                    color: textColor,
+                  ),
+                ),
+              ),
+              if (statusIcon != null) ...[
+                const SizedBox(width: 6),
+                Icon(
+                  statusIcon,
+                  size: 15,
+                  color: isCorrect ? const Color(0xFF10B981) : const Color(0xFFEF4444),
+                ),
+              ],
+            ],
+          ),
         ),
       ),
     );

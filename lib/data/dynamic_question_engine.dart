@@ -5,6 +5,9 @@ import 'divisibility_rules_concept_data.dart';
 import 'number_system_concept_data.dart';
 import 'square_root_surds_concept_data.dart';
 import 'trigonometry_solutions_data.dart';
+import 'percentage_pyq_data.dart';
+import 'profit_loss_pyq_data.dart';
+import 'discount_pyq_data.dart';
 
 class DynamicQuestionEngine {
   static final Random _rnd = Random();
@@ -516,7 +519,7 @@ class DynamicQuestionEngine {
             correctAnswer: '$ans',
             options: options,
             difficulty: difficulty,
-            explanation: '⚡ Vedic 10 Consecutive Numbers: 5th number is $fifth, append 5 ➔ $fifth' + '5 = $ans',
+            explanation: '⚡ Vedic 10 Consecutive Numbers: 5th number is $fifth, append 5 ➔ ${fifth}5 = $ans',
           );
         } else {
           int a = _rnd.nextInt(89) + 11;
@@ -701,6 +704,18 @@ class DynamicQuestionEngine {
       case TopicType.trigonometry:
         final trigList = TrigonometrySolutionsData.questions;
         return trigList[_rnd.nextInt(trigList.length)];
+
+      case TopicType.percentage:
+        final percList = PercentagePyqData.allQuestions;
+        return percList[_rnd.nextInt(percList.length)];
+
+      case TopicType.profitLoss:
+        final pnlList = ProfitLossPyqData.allQuestions;
+        return pnlList[_rnd.nextInt(pnlList.length)];
+
+      case TopicType.discount:
+        final discList = DiscountPyqData.allQuestions;
+        return discList[_rnd.nextInt(discList.length)];
 
       default:
         return QuestionModel(

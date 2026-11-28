@@ -147,6 +147,18 @@ class ConceptExaminerTrapRepository {
           reverseChallengeOptions: ['9/25', '3/5', '27/125', '6/10'],
           reverseChallengeAnswer: '9/25',
         );
+      case ConceptPillar.fractionPercentage:
+        return ConceptExaminerTrap(
+          trap: 'प्रतिशत में आधार (Base) की गलती — जैसे 20% लाभ SP पर मानकर CP पर 20% ही समझ लेना, या x% वृद्धि के बाद x% कमी पर नो-चेंज (0%) मान लेना।',
+          topperHack: 'समान वृद्धि और कमी में हमेशा x²/100 % की कमी होती है! मूल्य बढ़ने पर खपत में AB नियम (+a/b ⇒ -a/(a+b)) लगाएं, और SP पर 1/n लाभ = CP पर 1/(n-1) लाभ होता है!',
+          audioSummary: 'प्रतिशत एवं वाणिज्यिक गणित सूत्र: ${formula.formula}. मूल्य-खपत में ए बी नियम और दो क्रमिक छूटों में डी वन प्लस डी टू माइनस डी वन डी टू अपॉन हंड्रेड लगाएं.',
+          desiJugaad: '🎯 देसी जुगाड़: "समान वृद्धि-कमी में हमेशा x²/100 का घाटा होगा, और Buy 4 Get 1 Free में छूट 1/5 (20%) होगी!"',
+          confusingTwinTitle: '⚔️ Successive % Change vs Simple Sum',
+          confusingTwinComparison: '• Two Increases (+x, +y): Net = x + y + (xy/100)%\n• Two Discounts (-d1, -d2): Equivalent = d1 + d2 − (d1·d2/100)%\n• +x% then −x%: Always Net Decrease of (x/10)²%',
+          reverseChallengeProblem: 'If price increases by 25%, by what percent must consumption decrease to keep expenditure constant?',
+          reverseChallengeOptions: ['20%', '25%', '16.66%', '30%'],
+          reverseChallengeAnswer: '20%',
+        );
       case ConceptPillar.algebra:
         return ConceptExaminerTrap(
           trap: 'बीजगणित में चिन्हों की गलती (खासकर x + 1/x = k से x - 1/x निकालते वक्त k² - 4 के स्थान पर k² + 4 कर देना)।',
@@ -171,6 +183,18 @@ class ConceptExaminerTrapRepository {
           reverseChallengeProblem: 'If sin θ + cosec θ = 2, what is sin⁸θ + cosec⁸θ?',
           reverseChallengeOptions: ['2', '1', '4', '8'],
           reverseChallengeAnswer: '2',
+        );
+      case ConceptPillar.numberSystem:
+        return ConceptExaminerTrap(
+          trap: 'संख्या पद्धति (Number System) में रिमाइंडर थ्योरम, इकाई अंक (Cyclicity 4) और संयुक्त भाजक (72, 88, 90) के फैक्टर में गलत को-प्राइम चुन लेना।',
+          topperHack: '72 के लिए 8 और 9 चेक करें (coprime factors), 88 के लिए 8 और 11. 8 के लिए सिर्फ आखिरी 3 अंक और 11 के लिए ऑल्टरनेट अंकों का अंतर!',
+          audioSummary: 'नंबर सिस्टम सूत्र: ${formula.formula}. डिविजिबिलिटी रूल्स, 9-कैंसिलेशन और साइक्लिसिटी 4 के नियम याद रखें.',
+          desiJugaad: '🎯 देसी जुगाड़: "72 = 8 × 9, 88 = 8 × 11, को-प्राइम फैक्टर बनाओ और 2 सेकंड में ऑप्शन उड़ाओ!"',
+          confusingTwinTitle: '⚔️ Remainder Theorem vs Divisibility',
+          confusingTwinComparison: '• Divisibility by 8: Last 3 digits divisible by 8\n• Divisibility by 11: (Sum of odd places) − (Sum of even places) = 0 or 11k\n• Divisibility by 72: Satisfies both 8 and 9',
+          reverseChallengeProblem: 'If a 9-digit number 785x3678y is divisible by 72, what is (x + y)?',
+          reverseChallengeOptions: ['10', '8', '12', '14'],
+          reverseChallengeAnswer: '10',
         );
       default:
         return ConceptExaminerTrap(

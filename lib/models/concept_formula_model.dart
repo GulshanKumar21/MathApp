@@ -12,6 +12,7 @@ enum ConceptPillar {
   trigonometry,
   squaresAndCubes,
   heightAndDistance,
+  numberSystem,
 }
 
 extension ConceptPillarExtension on ConceptPillar {
@@ -39,6 +40,8 @@ extension ConceptPillarExtension on ConceptPillar {
         return 10;
       case ConceptPillar.heightAndDistance:
         return 11;
+      case ConceptPillar.numberSystem:
+        return 12;
     }
   }
 
@@ -66,6 +69,8 @@ extension ConceptPillarExtension on ConceptPillar {
         return '10th Topic';
       case ConceptPillar.heightAndDistance:
         return '11th Topic';
+      case ConceptPillar.numberSystem:
+        return '12th Topic';
     }
   }
 
@@ -93,6 +98,8 @@ extension ConceptPillarExtension on ConceptPillar {
         return 'Squares, Cubes & Roots (वर्ग, घन एवं मूल)';
       case ConceptPillar.heightAndDistance:
         return 'Height & Distance (ऊंचाई एवं दूरी)';
+      case ConceptPillar.numberSystem:
+        return 'Number System (संख्या पद्धति)';
     }
   }
 
@@ -120,6 +127,8 @@ extension ConceptPillarExtension on ConceptPillar {
         return 'Squares & Roots (वर्ग-घन)';
       case ConceptPillar.heightAndDistance:
         return 'Height & Dist (ऊंचाई-दूरी)';
+      case ConceptPillar.numberSystem:
+        return 'Number System (संख्या पद्धति)';
     }
   }
 
@@ -147,6 +156,8 @@ extension ConceptPillarExtension on ConceptPillar {
         return 'calculate_rounded';
       case ConceptPillar.heightAndDistance:
         return 'landscape_rounded';
+      case ConceptPillar.numberSystem:
+        return 'tag_rounded';
     }
   }
 }

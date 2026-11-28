@@ -16,6 +16,9 @@ enum TopicType {
   numberSystem, // 🔢 Number System (Basic, Series, Unit Digit, Trailing Zeroes)
   squareRootSurds, // 📐 Square Root & Surds (Infinite Radicals, Surds & Perfect Squares)
   trigonometry, // 📐 Trigonometry (Ratios, Triplets, Quadrants, Identities & Maxima)
+  percentage, // 📊 Percentage Mastery (17 Types, 333 Verified PYQs)
+  profitLoss, // 💰 Profit & Loss Mastery (17 Types, 252 Verified PYQs)
+  discount, // 🏷️ Discount & Scheme Mastery (8 Types, 142 Verified PYQs)
   custom,
 }
 

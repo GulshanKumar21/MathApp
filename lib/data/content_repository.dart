@@ -140,6 +140,33 @@ class ContentRepository {
         isPremium: false,
         totalItems: 263,
       ),
+      TopicModel(
+        id: 'percentage',
+        title: '📊 Percentage Mastery | प्रतिशत',
+        subtitle: '17 Types, More/Less, Consumption, Elections & 333 Verified PYQs',
+        type: TopicType.percentage,
+        iconName: 'percent_rounded',
+        isPremium: false,
+        totalItems: 333,
+      ),
+      TopicModel(
+        id: 'profit_loss',
+        title: '💰 Profit & Loss Mastery | लाभ और हानि',
+        subtitle: '17 Types, Same SP, Reselling, Dishonest Shopkeeper & 252 Verified PYQs',
+        type: TopicType.profitLoss,
+        iconName: 'currency_rupee_rounded',
+        isPremium: false,
+        totalItems: 252,
+      ),
+      TopicModel(
+        id: 'discount',
+        title: '🏷️ Discount & Schemes | बट्टा / छूट',
+        subtitle: '8 Types, Successive Discounts, Buy X Get Y Free & 142 Verified PYQs',
+        type: TopicType.discount,
+        iconName: 'local_offer_rounded',
+        isPremium: false,
+        totalItems: 142,
+      ),
     ];
   }
 

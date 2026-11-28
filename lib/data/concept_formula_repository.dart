@@ -12,6 +12,8 @@ import 'mensuration_2d_concept_formulas.dart';
 import 'mensuration_3d_concept_formulas.dart';
 import 'squares_cubes_concept_formulas.dart';
 import 'height_distance_concept_formulas.dart';
+import 'number_system_concept_formulas.dart';
+import 'commercial_arithmetic_concept_formulas.dart';
 
 class ConceptFormulaRepository {
   static final List<ConceptFormulaModel> formulas = [
@@ -1263,9 +1265,10 @@ class ConceptFormulaRepository {
     ...APConceptFormulas.formulas,
 
     // =========================================================================
-    // 7th MAIN TOPIC: FRACTION & PERCENTAGE CONVERSIONS (SSC & Railway: 4 Concepts, 25 PYQs)
+    // 7th MAIN TOPIC: FRACTION, PERCENTAGE & COMMERCIAL ARITHMETIC (13 Concepts, 40+ PYQs)
     // =========================================================================
     ...FractionPercentageConceptFormulas.formulas,
+    ...commercialArithmeticConceptFormulas,
 
     // =========================================================================
     // 8th MAIN TOPIC: ALGEBRA IDENTITIES & FORMULA-WISE PYQs (17 Concepts, 72 PYQs)
@@ -1287,6 +1290,11 @@ class ConceptFormulaRepository {
     // 11th MAIN TOPIC: HEIGHT & DISTANCE (4 Parts, 70 PYQs)
     // =========================================================================
     ...HeightDistanceConceptFormulas.formulas,
+
+    // =========================================================================
+    // 12th MAIN TOPIC: NUMBER SYSTEM (8 Concepts, 40+ PYQs)
+    // =========================================================================
+    ...numberSystemConceptFormulas,
   ];
 
   static List<ConceptFormulaModel> getByPillar(ConceptPillar pillar) {
