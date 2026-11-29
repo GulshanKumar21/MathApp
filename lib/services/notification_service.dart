@@ -891,8 +891,8 @@ class NotificationService {
       // Instant status bar celebration feedback
       await _plugin.show(
         id: targetId,
-        title: '🎉 Shabaash! Sahi: $formula = $correctAnswer',
-        body: 'Stage 1 Cleared! Agla recall pure memory type mode me hoga.',
+        title: '🎉 Correct: $formula = $correctAnswer',
+        body: 'Stage 1 complete. Next recall scheduled in type-only mode.',
         notificationDetails: const NotificationDetails(
           android: AndroidNotificationDetails(
             _kRecallChannel,
@@ -957,8 +957,8 @@ class NotificationService {
       final prefs = await SharedPreferences.getInstance();
       await _plugin.show(
         id: targetId,
-        title: '❌ Galat! $formula = $correctAnswer',
-        body: 'Aapne "$chosenOption" chuna. 30 min me fir recall hoga.',
+        title: '❌ Incorrect: $formula = $correctAnswer',
+        body: 'Selected "$chosenOption". Review scheduled in 30 minutes.',
         notificationDetails: const NotificationDetails(
           android: AndroidNotificationDetails(
             _kRecallChannel,
@@ -1010,8 +1010,8 @@ class NotificationService {
       // CRITICAL FIX: Update the EXACT SAME targetId to stop the RemoteInput spinner!
       await _plugin.show(
         id: targetId,
-        title: '🎉 Correct! $formula = $correctAnswer',
-        body: 'Mistake resolved! Revision schedule updated.',
+        title: '🎉 Correct: $formula = $correctAnswer',
+        body: 'Answer verified. Revision schedule updated.',
         notificationDetails: const NotificationDetails(
           android: AndroidNotificationDetails(
             _kRecallChannel,
@@ -1073,7 +1073,7 @@ class NotificationService {
         formula: formula,
         correctAnswer: correctAnswer,
         silent: true,
-        prefix: '❌ Wrong! Try again — ',
+        prefix: '❌ Incorrect: Try again — ',
       );
     }
   }
