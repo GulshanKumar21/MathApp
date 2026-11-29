@@ -772,53 +772,99 @@ class _PracticeQuizScreenState extends State<PracticeQuizScreen> {
 
   Map<String, String> _computeQuestionTip(QuestionModel q, TopicType type) {
     final prompt = q.prompt.trim();
+    final lowerPrompt = prompt.toLowerCase();
 
-    // Check Subtraction: e.g. "65 − 29 = ?" or "43 - 34 = ?"
+    // 1. Check Fractions / Decimal / Percentage FIRST (Prevents "1/19" being treated as integer division!)
+    final isFractionQuestion = type == TopicType.fractions ||
+        lowerPrompt.contains('decimal') ||
+        lowerPrompt.contains('percent') ||
+        prompt.contains('%') ||
+        RegExp(r'^\d+\s*/\s*\d+').hasMatch(prompt);
+
+    if (isFractionQuestion) {
+      final fracMatch = RegExp(r'(\d+)\s*/\s*(\d+)').firstMatch(prompt);
+      if (fracMatch != null) {
+        final a = int.tryParse(fracMatch.group(1)!) ?? 1;
+        final b = int.tryParse(fracMatch.group(2)!) ?? 1;
+
+        if (lowerPrompt.contains('decimal')) {
+          return {
+            'title': 'Fraction to Decimal Mental Trick ($a/$b)',
+            'trick': '⚡ Bounding & Anchor Method:\n'
+                '1. Benchmark Bounds: Compare $b with familiar reference denominators (e.g. 1/20 = 0.050, 1/16 = 0.0625, 1/10 = 0.100, 1/8 = 0.125).\n'
+                '2. Estimation: If $b is between 18 and 20, 1/$b lies strictly between 0.050 and 0.056!\n'
+                '3. Mental Scale: For $a/$b, compute unit fraction 1/$b and scale mentally by $a.\n'
+                '4. Option Elimination: Check the options in that narrow bracket to eliminate wrong choices instantly!',
+          };
+        } else if (lowerPrompt.contains('percent') || prompt.contains('%')) {
+          return {
+            'title': 'Fraction to Percentage Shortcut ($a/$b)',
+            'trick': '⚡ Base Percentage Anchor Scale:\n'
+                '1. Core Anchors: 1/2 = 50%, 1/4 = 25%, 1/5 = 20%, 1/8 = 12.5%, 1/10 = 10%, 1/20 = 5%.\n'
+                '2. Denominator Bounding: Gauge where 1/$b falls between known anchor benchmarks.\n'
+                '3. Multiply by Numerator: Scale the base percentage by $a ($a × 1/$b × 100%).\n'
+                '4. Option Elimination: Rule out options outside your estimated range!',
+          };
+        }
+      }
+
+      return {
+        'title': 'Percentage & Fraction Conversion Rule',
+        'trick': '⚡ Key Benchmark Families:\n'
+            '• 1/2 = 50% | 1/3 = 33.33% | 1/4 = 25% | 1/5 = 20%\n'
+            '• 1/6 = 16.67% | 1/7 = 14.28% | 1/8 = 12.5% | 1/9 = 11.11%\n'
+            '• 1/11 = 9.09% | 1/12 = 8.33% | 1/16 = 6.25% | 1/20 = 5%\n\n'
+            '💡 Bounding Strategy: Compare unfamiliar denominators with the closest benchmark above and below to lock the exact option range!',
+      };
+    }
+
+    // 2. Check Subtraction (Without giving away the answer!)
     final subMatch = RegExp(r'(\d+)\s*[-−]\s*(\d+)').firstMatch(prompt);
     if (subMatch != null) {
       final a = int.tryParse(subMatch.group(1)!) ?? 0;
       final b = int.tryParse(subMatch.group(2)!) ?? 0;
       if (a > 0 && b > 0) {
         final bLast = b % 10;
+        final lastDigit = (a - b + 10) % 10;
         if (bLast >= 6 && b >= 10) {
-          // Complement Method (Round up & compensate)
           final roundB = ((b ~/ 10) + 1) * 10;
           final diff = roundB - b;
           return {
             'title': 'Complement Subtraction Method',
             'trick': '⚡ Round & Compensate Method:\n'
                 '1. Round $b up to $roundB (add $diff).\n'
-                '2. $a − $roundB = ${a - roundB}.\n'
-                '3. Add back $diff: ${a - roundB} + $diff = ${a - b}!\n\n'
-                '💡 Mental Shortcut: $a − $b = ($a − $roundB) + $diff = ${a - b}',
+                '2. Subtract the round tens mentally: $a − $roundB.\n'
+                '3. Since you subtracted $diff too much, add $diff back to your intermediate result!\n\n'
+                '💡 Unit Digit Tip: The last digit must end in $lastDigit. Look at options to eliminate wrong choices!',
           };
         } else if (b >= 10) {
-          // Left-to-right Split
           final tensB = (b ~/ 10) * 10;
           final unitsB = b % 10;
           return {
             'title': 'Left-to-Right Subtraction Rule',
             'trick': '⚡ Place-Value Subtraction:\n'
-                '1. Subtract tens: $a − $tensB = ${a - tensB}.\n'
-                '2. Subtract units: ${a - tensB} − $unitsB = ${a - b}!\n\n'
-                '💡 Mental Shortcut: $a − $b = ($a − $tensB) − $unitsB = ${a - b}',
+                '1. First subtract the tens: $a − $tensB.\n'
+                '2. Then subtract the remaining units ($unitsB) from that intermediate result.\n\n'
+                '💡 Unit Digit Tip: The last digit must end in $lastDigit. Look at options to eliminate wrong choices!',
           };
         } else {
           return {
-            'title': 'Single-Digit Subtraction Reflex',
-            'trick': '⚡ Instant Recall: $a − $b = ${a - b}.\n'
-                'Visualize on number line: count down $b from $a!',
+            'title': 'Distance & Complement Strategy',
+            'trick': '⚡ Number Gap Reflex:\n'
+                'Think forward from $b: How much must you add to $b to reach $a?\n'
+                'Use 10-complements to find the gap instantly without counting backward!',
           };
         }
       }
     }
 
-    // Check Addition: e.g. "68 + 47 = ?"
+    // 3. Check Addition (Without giving away the answer!)
     final addMatch = RegExp(r'(\d+)\s*\+\s*(\d+)').firstMatch(prompt);
     if (addMatch != null) {
       final a = int.tryParse(addMatch.group(1)!) ?? 0;
       final b = int.tryParse(addMatch.group(2)!) ?? 0;
       if (a > 0 && b > 0) {
+        final lastDigit = (a % 10 + b % 10) % 10;
         if (a >= 10 || b >= 10) {
           final tensA = (a ~/ 10) * 10;
           final unitsA = a % 10;
@@ -827,111 +873,421 @@ class _PracticeQuizScreenState extends State<PracticeQuizScreen> {
           return {
             'title': 'Left-to-Right Addition Rule',
             'trick': '⚡ Highest Place Value First:\n'
-                '1. Add tens: $tensA + $tensB = ${tensA + tensB}.\n'
-                '2. Add units: $unitsA + $unitsB = ${unitsA + unitsB}.\n'
-                '3. Combine: ${tensA + tensB} + ${unitsA + unitsB} = ${a + b}!\n\n'
-                '💡 Zero-carry mental speed: Never add right-to-left in mind!',
+                '1. Add tens first: $tensA + $tensB.\n'
+                '2. Add units next: $unitsA + $unitsB.\n'
+                '3. Combine the tens total and units total in your head.\n\n'
+                '💡 Unit Digit Tip: The sum must end in $lastDigit. Use this to eliminate impossible options!',
           };
         } else {
           return {
-            'title': 'Single-Digit Addition Reflex',
-            'trick': '⚡ Instant Recall: $a + $b = ${a + b}.\n'
-                'Look at friendly pairs to 10 for instant answers!',
+            'title': 'Friendly 10-Pair Reflex',
+            'trick': '⚡ Making Tens Strategy:\n'
+                'Look for 10-partners. Split one number to complete 10 with the other, then add the remaining part!',
           };
         }
       }
     }
 
-    // Check Division: e.g. "168 ÷ 7 = ?" or "168 / 7 = ?"
+    // 4. Check Integer Division (Strict integer division only, never fraction decimal!)
+    final hasDivSymbol = prompt.contains('÷');
     final divMatch = RegExp(r'(\d+)\s*[÷/]\s*(\d+)').firstMatch(prompt);
     if (divMatch != null) {
       final a = int.tryParse(divMatch.group(1)!) ?? 0;
       final b = int.tryParse(divMatch.group(2)!) ?? 0;
-      if (a > 0 && b > 0) {
-        final quotient = a ~/ b;
+      if (a > 0 && b > 0 && (a >= b || hasDivSymbol || type == TopicType.division)) {
         return {
-          'title': 'Split & Reverse Division Rule',
-          'trick': '⚡ Reverse Table Reflex:\n'
-              '1. Think: What × $b = $a?\n'
-              '2. Since $quotient × $b = $a ➔ Ans is $quotient.\n'
-              '3. Or split $a into friendly multiples of $b (e.g. ${(quotient ~/ 10) * 10 * b} + ${(quotient % 10) * b}) ÷ $b = $quotient!',
+          'title': 'Reverse Table & Splitting Rule',
+          'trick': '⚡ Mental Division Strategy:\n'
+              '1. Reverse Table Reflex: What number multiplied by $b gets closest to $a?\n'
+              '2. Split $a into friendly, recognizable multiples of $b.\n\n'
+              '💡 Unit Digit Hint: If the division is exact, think: What digit × ${b % 10} ends in ${a % 10}? Use this to immediately spot the correct option!',
         };
       }
     }
 
-    // Check Multiplication: e.g. "24 × 6 = ?" or "24 * 6 = ?"
+    // 5. Check Multiplication (Without giving away the answer!)
     final mulMatch = RegExp(r'(\d+)\s*[×*x]\s*(\d+)').firstMatch(prompt);
     if (mulMatch != null) {
       final a = int.tryParse(mulMatch.group(1)!) ?? 0;
       final b = int.tryParse(mulMatch.group(2)!) ?? 0;
       if (a > 0 && b > 0) {
+        final lastDigit = (a * b) % 10;
         if (a == b) {
+          final endsIn5 = a % 10 == 5;
           return {
             'title': 'Square Shortcut ($a²)',
-            'trick': '⚡ Instant Square: $a × $a = ${a * a}.\n'
-                'Check unit digit: ${a % 10} × ${a % 10} ends in ${(a * a) % 10}!',
+            'trick': '⚡ Mental Squaring Rules:\n'
+                '${endsIn5 ? "• Ending in 5: Multiply tens by (tens + 1) and append 25 (e.g. 45²: 4 × 5 = 20 | 25 ➔ 2025).\n" : ""}'
+                '• Near 50: Use (25 ± diff) in hundreds + (diff²).\n'
+                '• Near 100: Use (Number ± diff) in hundreds + (diff²).\n\n'
+                '💡 Unit Digit Check: The square of $a must end in $lastDigit. Eliminate options ending differently!',
           };
         } else if (b == 5 || a == 5) {
           final other = b == 5 ? a : b;
           return {
-            'title': 'Multiply by 5 Rule',
-            'trick': '⚡ Half & Ten Rule: $other × 5 = ($other ÷ 2) × 10 = ${a * b}.',
+            'title': 'Multiply by 5 Shortcut',
+            'trick': '⚡ Half & Ten Rule:\n'
+                '1. Divide $other by 2.\n'
+                '2. Multiply that result by 10 (or append a 0 if whole).\n\n'
+                '💡 If $other is odd: ($other − 1) ÷ 2, then append 5 at the end!',
           };
         } else {
           final tensB = (b ~/ 10) * 10;
           final unitsB = b % 10;
           return {
             'title': 'Vedic Distribution Shortcut',
-            'trick': '⚡ Distributive Rule:\n'
-                '1. $a × $tensB = ${a * tensB}.\n'
-                '2. $a × $unitsB = ${a * unitsB}.\n'
-                '3. Combine: ${a * tensB} + ${a * unitsB} = ${a * b}!\n\n'
-                '💡 Unit digit check: ${(a % 10)} × ${(b % 10)} ends in ${(a * b) % 10}!',
+            'trick': '⚡ Left-to-Right Mental Multiplication:\n'
+                '1. Split $b into tens and units ($tensB + $unitsB).\n'
+                '2. Multiply $a × $tensB in your mind.\n'
+                '3. Multiply $a × $unitsB.\n'
+                '4. Combine both parts together.\n\n'
+                '💡 Unit Digit Check: ${(a % 10)} × ${(b % 10)} ends in $lastDigit. Check option endings to eliminate wrong choices!',
           };
         }
       }
     }
 
-    // Fallbacks by TopicType
+    // 6. Comprehensive Topic-Specific Formulas & Hacks (Never spoils answers!)
     switch (type) {
+      case TopicType.tables:
+        return {
+          'title': 'Multiplication Table Reflex',
+          'trick': '⚡ Table Mental Hacks:\n'
+              '• Break down multipliers into friendly factors (e.g. 18 × 7 = 9 × 14 or 20 × 7 − 14).\n'
+              '• Unit digit check: Multiply last digits to eliminate 2-3 incorrect options instantly!',
+        };
       case TopicType.squares:
         return {
-          'title': 'Square Shortcut Rule',
-          'trick': (q.explanation.isNotEmpty && q.explanation.contains('⚡'))
-              ? q.explanation
-              : 'Ending in 5: Multiply tens by (tens + 1) and append 25 (e.g. 45²: 4 × 5 = 20 | 25 → 2025).\nNear 50: (25 ± diff) | (diff²).',
+          'title': 'Square Shortcut Rules',
+          'trick': '⚡ High-Speed Squaring Hacks:\n'
+              '• Ending in 5: Tens × (Tens + 1) suffixed with 25 (e.g. 65²: 6×7=42 ➔ 4225).\n'
+              '• Base 50: For (50 ± x)², use (25 ± x) | x² (e.g. 54² = 25+4 | 16 ➔ 2916).\n'
+              '• Base 100: For (100 ± x)², use (100 ± 2x) | x².\n'
+              '💡 Unit Digit Rule: Perfect squares never end in 2, 3, 7, or 8! Use this to eliminate wrong options instantly.',
         };
       case TopicType.cubes:
         return {
-          'title': 'Cube Last-Digit Rule',
-          'trick': (q.explanation.isNotEmpty && q.explanation.contains('⚡'))
-              ? q.explanation
-              : 'Remember unit mappings: 1³→1, 2³→8, 3³→7, 4³→4, 5³→5, 6³→6, 7³→3, 8³→2, 9³→9. Check unit digits to eliminate options instantly!',
+          'title': 'Cube & Cube Root Hacks',
+          'trick': '⚡ Unit Digit Mappings (Unique 1-to-1):\n'
+              '• 2 ↔ 8 and 3 ↔ 7 swap unit digits!\n'
+              '• 0, 1, 4, 5, 6, 9 keep the exact same unit digit.\n'
+              '💡 Magnitude Estimation: Check between reference tens cubes (10³=1,000; 20³=8,000; 30³=27,000; 40³=64,000) to lock the tens digit immediately.',
         };
       case TopicType.fractions:
         return {
           'title': 'Percentage & Fraction Conversion Rule',
-          'trick': (q.explanation.isNotEmpty)
-              ? '⚡ Formula: ${q.explanation}\n\nKey Conversions: 1/2 = 50%, 1/3 = 33.33%, 1/4 = 25%, 1/5 = 20%, 1/6 = 16.66%, 1/7 = 14.28%, 1/8 = 12.5%.'
-              : '1/2 = 50%, 1/3 = 33.33%, 1/4 = 25%, 1/5 = 20%, 1/6 = 16.66%, 1/7 = 14.28%, 1/8 = 12.5%. Convert to fractions for lightning mental math!',
+          'trick': '⚡ Base Conversion Anchors:\n'
+              '• 1/2 = 50% | 1/3 = 33.33% | 1/4 = 25% | 1/5 = 20%\n'
+              '• 1/6 = 16.67% | 1/7 = 14.28% | 1/8 = 12.5% | 1/9 = 11.11%\n'
+              '• 1/11 = 9.09% | 1/12 = 8.33% | 1/16 = 6.25% | 1/20 = 5%\n'
+              '💡 Bounding Trick: If denominator is uncommon, bracket it between the closest known fractions above and below!',
         };
       case TopicType.triples:
         return {
-          'title': 'Pythagorean Triplet Shortcut',
-          'trick': (q.explanation.isNotEmpty)
-              ? q.explanation
-              : 'Standard Triplets: (3, 4, 5), (5, 12, 13), (7, 24, 25), (8, 15, 17), (9, 40, 41), (20, 21, 29). Multiplying by k gives another triplet (3k, 4k, 5k)!',
+          'title': 'Pythagorean Triplets Hack',
+          'trick': '⚡ Must-Memorize Primitive Triplets:\n'
+              '• (3, 4, 5), (5, 12, 13), (7, 24, 25), (8, 15, 17)\n'
+              '• (9, 40, 41), (11, 60, 61), (12, 35, 37), (20, 21, 29)\n'
+              '💡 Scaled Multiples: Any multiple (3k, 4k, 5k) is also a valid right triangle triplet!',
         };
-      default:
-        if (q.explanation.isNotEmpty) {
-          return {
-            'title': 'Concept Tip & Explanation',
-            'trick': q.explanation,
-          };
-        }
+      case TopicType.hardMultiplier:
         return {
-          'title': 'Quick Tip',
-          'trick': 'Break down complex numbers into tens and units (e.g. 24 × 6 = 20 × 6 + 4 × 6 = 120 + 24 = 144).',
+          'title': '2-Digit × 2-Digit Vedic Multiplier',
+          'trick': '⚡ Vertically & Crosswise (Urdhva Tiryagbhyam):\n'
+              '1. Multiply units × units (gives last digit).\n'
+              '2. Cross-multiply and add (tens × units + units × tens).\n'
+              '3. Multiply tens × tens.\n'
+              '💡 Unit Digit Elimination: Check last digit first to eliminate 2-3 options in 3 seconds!',
+        };
+      case TopicType.productChauraha:
+        return {
+          'title': 'Product Crossroads (Chauraha) Shortcuts',
+          'trick': '⚡ Junction Number Factorizations:\n'
+              '• 108 = 12 × 9 = 27 × 4 = 36 × 3\n'
+              '• 144 = 12 × 12 = 16 × 9 = 18 × 8 = 24 × 6\n'
+              '• 180 = 15 × 12 = 18 × 10 = 20 × 9 = 36 × 5\n'
+              '• 216 = 6³ = 24 × 9 = 36 × 6 = 27 × 8\n'
+              '💡 Regroup multipliers to hit these benchmark junction products!',
+        };
+      case TopicType.lcmHcf:
+        return {
+          'title': 'LCM & HCF Exam Shortcuts',
+          'trick': '⚡ Key Exam Formulas:\n'
+              '• First Number × Second Number = LCM × HCF.\n'
+              '• Fractions: LCM = LCM(Numerators) / HCF(Denominators).\n'
+              '• Fractions: HCF = HCF(Numerators) / LCM(Denominators).\n'
+              '• HCF Difference Property: HCF always divides the difference between the numbers.\n'
+              '💡 Option Check: HCF must divide each number completely!',
+        };
+      case TopicType.divisibility:
+        return {
+          'title': 'Divisibility Test Hacks',
+          'trick': '⚡ Composite Divisibility Rules:\n'
+              '• 72 = 8 × 9 (Last 3 digits divisible by 8; digital sum divisible by 9).\n'
+              '• 88 = 8 × 11 (Last 3 digits for 8; alternating sum for 11).\n'
+              '• 99 = 9 × 11 (Digital sum for 9; alternating sum for 11).\n'
+              '💡 Digital Sum Trick: Cast out all 9s or combinations summing to 9 to test divisibility by 9 instantly.',
+        };
+      case TopicType.numberSystem:
+        return {
+          'title': 'Number System Exam Shortcuts',
+          'trick': '⚡ Unit Digit & Trailing Zeroes Rules:\n'
+              '• Cyclicity of (2, 3, 7, 8) is 4: Divide power by 4, use remainder as new power (if rem = 0, power is 4).\n'
+              '• Cyclicity of (4, 9) is 2: Odd power retains digit; even power gives 6 (for 4) or 1 (for 9).\n'
+              '• Trailing Zeroes in n!: Count multiples of 5: ⌊n/5⌋ + ⌊n/25⌋ + ⌊n/125⌋.\n'
+              '• Sum of first n natural numbers = n(n + 1)/2.',
+        };
+      case TopicType.squareRootSurds:
+        return {
+          'title': 'Surds & Radicals Shortcuts',
+          'trick': '⚡ Infinite Series & Conjugate Rules:\n'
+              '• √(a + 2√b): Find x, y such that x + y = a and xy = b. Root is (√x + √y).\n'
+              '• √(x√(x√(x... ∞))) = x.\n'
+              '• √(x + √(x + √(x... ∞))): Factor x = n(n + 1). Result is (n + 1) for (+), n for (−).\n'
+              '💡 Conjugate Multiplication: Multiply top & bottom by (√a ∓ √b) to clear irrational denominators.',
+        };
+      case TopicType.trigonometry:
+        return {
+          'title': 'Trigonometry Value & Triplet Shortcuts',
+          'trick': '⚡ Key Exam Hacks:\n'
+              '• Value Substitution: For identities, substitute θ = 45° (or 0°/90° if defined) to check options in seconds!\n'
+              '• Complementary Pairs: If A + B = 90°, then sin A = cos B, tan A · tan B = 1, sin²A + sin²B = 1.\n'
+              '• Triplets in Trig: Convert sin, cos, tan to P/H, B/H, P/B using (3, 4, 5), (5, 12, 13), etc.\n'
+              '• Max/Min: a sin θ + b cos θ max is +√(a² + b²), min is −√(a² + b²).',
+        };
+      case TopicType.percentage:
+        return {
+          'title': 'Percentage Exam Shortcuts',
+          'trick': '⚡ Net Change & Multipliers:\n'
+              '• Successive Change: Net % = a + b + (ab / 100)%.\n'
+              '• Product Constancy: If price increases by 1/x, consumption decreases by 1/(x + 1) to keep expenditure unchanged.\n'
+              '• Multiplier: x% increase means multiply by (1 + x/100); x% decrease means multiply by (1 − x/100).\n'
+              '💡 Convert percentages to simplest fractions for 3x faster calculations!',
+        };
+      case TopicType.profitLoss:
+        return {
+          'title': 'Profit & Loss Exam Shortcuts',
+          'trick': '⚡ Ratio & Equating Method:\n'
+              '• Profit % = (Profit / CP) × 100; Loss % = (Loss / CP) × 100.\n'
+              '• Dishonest Dealer: Profit % = (Error / (True Weight − Error)) × 100%.\n'
+              '• Identical SP Rule: When two items sell at same SP, one at x% profit and one at x% loss, overall is ALWAYS a loss of (x / 10)²%.\n'
+              '💡 Form the CP : SP ratio directly from the given profit/loss percentage.',
+        };
+      case TopicType.discount:
+        return {
+          'title': 'Discount & Schemes Exam Shortcuts',
+          'trick': '⚡ Successive Discounts & Free Offers:\n'
+              '• Equivalent Discount: d1 + d2 − (d1 × d2 / 100)%.\n'
+              '• "Buy x Get y Free": Discount % = [y / (x + y)] × 100%.\n'
+              '• MP to CP Bridge: MP / CP = (100 + Profit%) / (100 − Discount%).\n'
+              '💡 Use the MP : SP : CP continuous ratio to avoid solving long equations!',
+        };
+      case TopicType.simpleInterest:
+        return {
+          'title': 'Simple Interest Shortcuts',
+          'trick': '⚡ Rate & Time Proportions:\n'
+              '• SI = (P × R × T) / 100. SI earned is identical every year.\n'
+              '• If a sum becomes n times in T years: R × T = (n − 1) × 100.\n'
+              '• When Principal is constant: SI is directly proportional to (R × T).\n'
+              '💡 Compare interest ratios directly to skip finding the principal!',
+        };
+      case TopicType.compoundInterest:
+        return {
+          'title': 'Compound Interest Shortcuts',
+          'trick': '⚡ Tree Method & Difference Formulas:\n'
+              '• 2-Year Difference (CI − SI) = P × (R / 100)².\n'
+              '• 3-Year Difference (CI − SI) = P × (R / 100)² × (3 + R / 100).\n'
+              '• Effective 2-Year Rate: 2R + (R² / 100)% (e.g. 10% ➔ 21%, 5% ➔ 10.25%).\n'
+              '💡 Use Pascal Tree ratios: 2:1 for 2 years; 3:3:1 for 3 years.',
+        };
+      case TopicType.timeAndWork:
+        return {
+          'title': 'Time & Work LCM Method',
+          'trick': '⚡ LCM Total Work Framework:\n'
+              '1. Total Work = LCM of individual times.\n'
+              '2. Efficiency (Rate) = Total Work ÷ Time taken.\n'
+              '3. Combined Time = Work ÷ (Sum of Efficiencies).\n'
+              '• Formula: (M1 × D1 × H1) / W1 = (M2 × D2 × H2) / W2.\n'
+              '💡 Keep work in LCM units to avoid painful fractions!',
+        };
+      case TopicType.pipeCistern:
+        return {
+          'title': 'Pipe & Cistern Efficiency Rule',
+          'trick': '⚡ LCM Capacity Method:\n'
+              '1. Capacity of Tank = LCM of all pipe timings.\n'
+              '2. Inflow Pipe = Positive Efficiency (+).\n'
+              '3. Leak / Drain Pipe = Negative Efficiency (−).\n'
+              '4. Net Time = Capacity ÷ Net Efficiency.\n'
+              '💡 If tank is half full or emptied, scale total work units accordingly.',
+        };
+      case TopicType.timeSpeedDistance:
+        return {
+          'title': 'Time, Speed & Distance Hacks',
+          'trick': '⚡ Speed Conversion & Proportion:\n'
+              '• km/h to m/s: Multiply by 5/18 | m/s to km/h: Multiply by 18/5.\n'
+              '• Average Speed (equal distances) = 2xy / (x + y).\n'
+              '• Constant Distance: Speed is inversely proportional to Time (S1/S2 = T2/T1).\n'
+              '• Constant Time: Distance is directly proportional to Speed (D1/D2 = S1/S2).',
+        };
+      case TopicType.train:
+        return {
+          'title': 'Train Problems Shortcuts',
+          'trick': '⚡ Relative Speed & Length Rules:\n'
+              '• Passing Pole/Person: Distance = Length of Train.\n'
+              '• Passing Platform/Bridge: Distance = Length of Train + Length of Platform.\n'
+              '• Opposite Direction: Relative Speed = S1 + S2.\n'
+              '• Same Direction: Relative Speed = |S1 − S2|.\n'
+              '💡 Always convert speed to m/s when lengths are given in metres!',
+        };
+      case TopicType.boatStream:
+        return {
+          'title': 'Boat & Stream Speed Formulas',
+          'trick': '⚡ Downstream & Upstream Equations:\n'
+              '• Downstream Speed (D) = Speed in Still Water (u) + Stream Speed (v).\n'
+              '• Upstream Speed (U) = Speed in Still Water (u) − Stream Speed (v).\n'
+              '• Boat Speed in Still Water (u) = (D + U) / 2.\n'
+              '• Stream Speed (v) = (D − U) / 2.\n'
+              '💡 If ratio of time is given: u / v = (T_up + T_down) / (T_up − T_down).',
+        };
+      case TopicType.average:
+        return {
+          'title': 'Deviation Method for Average',
+          'trick': '⚡ Net Deviation = 0 Strategy:\n'
+              '1. Choose an easy assumed average near the middle of values.\n'
+              '2. Calculate difference (+ or −) for each value from the assumed average.\n'
+              '3. True Average = Assumed Average + (Sum of Deviations ÷ Total Numbers).\n'
+              '💡 In/Out replacement: New Value = Old Value + (Change in Avg × Total Members).',
+        };
+      case TopicType.age:
+        return {
+          'title': 'Age Problems Ratio Shortcut',
+          'trick': '⚡ Difference Invariance Principle:\n'
+              '• The difference between two persons\' ages NEVER changes with time!\n'
+              '• If age ratios at two times are given, multiply ratios so the difference between units is equal.\n'
+              '• 1 unit of ratio difference = actual years passed.\n'
+              '💡 Check options: Verify which option satisfies both past and future ratios!',
+        };
+      case TopicType.ratioProportion:
+        return {
+          'title': 'Ratio & Proportion Shortcuts',
+          'trick': '⚡ Essential Proportions & Cross Method:\n'
+              '• Mean Proportional of a and b = √(ab).\n'
+              '• Third Proportional to a and b = b² / a.\n'
+              '• Fourth Proportional to a, b, c = (b × c) / a.\n'
+              '• Combining A:B and B:C: Make the common term B equal by multiplying across.',
+        };
+      case TopicType.partnership:
+        return {
+          'title': 'Partnership Profit Sharing Rule',
+          'trick': '⚡ Investment × Time Framework:\n'
+              '• Profit Ratio = (Capital 1 × Time 1) : (Capital 2 × Time 2) : (Capital 3 × Time 3).\n'
+              '• If investment changes during the year, calculate monthly product sum (Capital × Months).\n'
+              '• Active Partner: Deduct managing salary first, then divide remaining profit in capital ratio.',
+        };
+      case TopicType.mixtureAlligation:
+        return {
+          'title': 'Rule of Alligation Shortcut',
+          'trick': '⚡ Cross-Alligation Diagram:\n'
+              '  (Cheaper)          (Dearer)\n'
+              '           \\        /\n'
+              '             (Mean)\n'
+              '           /        \\\n'
+              ' (Dearer − Mean) : (Mean − Cheaper)\n'
+              '• Result gives the Ratio of Quantities!\n'
+              '• Repeated Replacement: Remaining Pure Liquid = Initial × (1 − x/C)ⁿ.',
+        };
+      case TopicType.geometry:
+        return {
+          'title': 'Geometry Essential Theorems',
+          'trick': '⚡ High-Yield Exam Theorems:\n'
+              '• Similar Triangles: Side ratio a:b ➔ Perimeter ratio a:b ➔ Area ratio a²:b².\n'
+              '• Angle Bisector Theorem: AB / AC = BD / CD.\n'
+              '• Circle Tangent-Secant: PT² = PA × PB.\n'
+              '• Direct Common Tangent = √(d² − (r1 − r2)²).\n'
+              '• Transverse Common Tangent = √(d² − (r1 + r2)²).',
+        };
+      case TopicType.coordinateGeometry:
+        return {
+          'title': 'Coordinate Geometry Formulas',
+          'trick': '⚡ Key Coordinate Formulas:\n'
+              '• Distance = √((x2 − x1)² + (y2 − y1)²).\n'
+              '• Section Formula (internal m:n): ((mx2+nx1)/(m+n), (my2+ny1)/(m+n)).\n'
+              '• Slope m = (y2 − y1) / (x2 − x1). Perpendicular lines have m1 × m2 = −1.\n'
+              '• Area of Triangle = ½ |x1(y2 − y3) + x2(y3 − y1) + x3(y1 − y2)|.',
+        };
+      case TopicType.linearCircularRace:
+        return {
+          'title': 'Race & Track Shortcuts',
+          'trick': '⚡ Linear & Circular Race Rules:\n'
+              '• "A beats B by x metres": When A reaches finish (D), B is at (D − x).\n'
+              '• "A beats B by t seconds": B takes t more seconds to reach the finish.\n'
+              '• Circular Track: First meeting time = Track Length ÷ Relative Speed.\n'
+              '• First meeting at start point = LCM of individual times around the track.',
+        };
+      case TopicType.permutationCombination:
+        return {
+          'title': 'Permutations & Combinations Hacks',
+          'trick': '⚡ Arrangement vs Selection:\n'
+              '• Selection (Order does not matter): nCr = n! / (r! × (n − r)!).\n'
+              '• Arrangement (Order matters): nPr = n! / (n − r)!.\n'
+              '• Items together: Tie items into 1 block, arrange within the block, then arrange all blocks.\n'
+              '• Circular arrangement of n items = (n − 1)!.',
+        };
+      case TopicType.probability:
+        return {
+          'title': 'Probability Exam Shortcuts',
+          'trick': '⚡ P(Event) = Favourable Outcomes / Total Outcomes:\n'
+              '• Complement Rule: P(At least one) = 1 − P(None).\n'
+              '• Independent Events: P(A and B) = P(A) × P(B).\n'
+              '• Mutually Exclusive: P(A or B) = P(A) + P(B).\n'
+              '💡 Calculate the easier complement when facing "at least one" problems!',
+        };
+      case TopicType.statistics:
+        return {
+          'title': 'Statistics Empirical Formulas',
+          'trick': '⚡ Central Tendency & Dispersion Rules:\n'
+              '• Empirical Relationship: Mode = 3 × Median − 2 × Mean.\n'
+              '• Variance = (Standard Deviation)².\n'
+              '• Coefficient of Variation = (SD / Mean) × 100%.\n'
+              '• Shift vs Scale: Adding a constant changes Mean/Median/Mode by that constant, but SD remains unchanged! Multiplying scales SD by |k|.',
+        };
+      case TopicType.simplification:
+        return {
+          'title': 'VBODMAS & Simplification Hacks',
+          'trick': '⚡ Order of Operations Hierarchy:\n'
+              '1. Vinculum (Bar line: a̅−̅b)\n'
+              '2. Brackets: (), {}, [] (Innermost first)\n'
+              '3. Of (Multiplication with precedence over ÷)\n'
+              '4. Division & Multiplication (Left to right)\n'
+              '5. Addition & Subtraction (Left to right)\n'
+              '💡 Digital Root: Sum digits of LHS and options to verify answers without lengthy calculations!',
+        };
+      case TopicType.surdsIndices:
+        return {
+          'title': 'Laws of Indices & Surds',
+          'trick': '⚡ Exponent Rules:\n'
+              '• aᵐ × aⁿ = aᵐ⁺ⁿ | aᵐ ÷ aⁿ = aᵐ⁻ⁿ | (aᵐ)ⁿ = aᵐⁿ.\n'
+              '• a⁰ = 1 | a⁻ⁿ = 1 / aⁿ | a^(p/q) = ᑫ√(aᵖ).\n'
+              '• Comparing Surds: Make all root orders equal by taking the LCM of the root indices!',
+        };
+      case TopicType.dataInterpretation:
+        return {
+          'title': 'Data Interpretation Speed Hacks',
+          'trick': '⚡ DI Calculation Accelerators:\n'
+              '• Rounding & Estimation: Round figures to 2 significant digits to quickly compare bar/pie slices.\n'
+              '• Pie Chart Conversion: 100% = 360° ➔ 1% = 3.6° | 10% = 36°.\n'
+              '• Percentage Growth: (Final − Initial) / Initial × 100%. Check denominator first to eliminate choices.',
+        };
+      case TopicType.addition:
+      case TopicType.subtraction:
+      case TopicType.division:
+      case TopicType.custom:
+        return {
+          'title': 'Mental Math Strategy & Estimation',
+          'trick': '⚡ Mental Math Strategy:\n'
+              '1. Break down complex numbers into friendly place values (tens and units).\n'
+              '2. Check unit digits: The last digit often eliminates 2–3 options immediately.\n'
+              '3. Use boundary estimation to filter out impossible answers before calculating!',
         };
     }
   }
