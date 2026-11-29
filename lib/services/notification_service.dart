@@ -20,6 +20,9 @@ Future<void> notificationTapBackground(NotificationResponse response) async {
     if (response.input != null && response.input!.isNotEmpty) {
       await svc.handleTypedAnswerAction(
           response.input!, response.id, response.payload);
+    } else if (response.actionId != null && response.actionId!.startsWith('OPT_')) {
+      final chosen = response.actionId!.substring(4);
+      await svc.handleOptionTapAction(chosen, response.id, response.payload);
     }
   } else if (response.notificationResponseType ==
       NotificationResponseType.notificationDismissed) {
@@ -64,6 +67,53 @@ const String _kActiveStudyPlan = 'active_study_plan';
 
 
 class NotificationService {
+  /// Smart multiple-choice option generator for Day 1 notifications
+  List<String> _generateSmartOptions(String formula, String answer, [String? rawOptions]) {
+    if (rawOptions != null && rawOptions.trim().isNotEmpty) {
+      final opts = rawOptions.split('~').map((e) => e.trim()).where((e) => e.isNotEmpty).toList();
+      if (opts.contains(answer) && opts.length >= 2) {
+        final wrong = opts.where((e) => e != answer).toList();
+        final selectedWrong = wrong.take(2).toList();
+        final finalOpts = [answer, ...selectedWrong];
+        finalOpts.shuffle();
+        return finalOpts;
+      }
+    }
+
+    // Dynamic numeric distractor generator
+    final numMatch = RegExp(r'^-?\d+(\.\d+)?').firstMatch(answer.trim());
+    if (numMatch != null) {
+      final double? parsed = double.tryParse(numMatch.group(0)!);
+      if (parsed != null) {
+        final int val = parsed.round();
+        final int step = (val.abs() > 100) ? 10 : ((val.abs() > 20) ? 5 : 2);
+        final d1 = '${val + step}';
+        final d2 = '${val - step}';
+        final d3 = '${val + step * 2}';
+        final distractors = [d1, d2, d3].where((d) => d != answer.trim()).take(2).toList();
+        final list = [answer.trim(), ...distractors];
+        list.shuffle();
+        return list;
+      }
+    }
+
+    // Fraction or text fallback
+    if (answer.contains('/')) {
+      final parts = answer.split('/');
+      final num = int.tryParse(parts[0].trim());
+      final den = parts.length > 1 ? parts[1].trim() : '1';
+      if (num != null) {
+        final list = [answer, '${num + 2}/$den', '${(num - 2).abs()}/$den'];
+        list.shuffle();
+        return list;
+      }
+    }
+
+    final fallback = [answer, 'None', 'Data Inadequate'];
+    fallback.shuffle();
+    return fallback;
+  }
+
   static final NotificationService _instance = NotificationService._internal();
   factory NotificationService() => _instance;
   NotificationService._internal();
@@ -624,6 +674,9 @@ class NotificationService {
       if (response.input != null && response.input!.isNotEmpty) {
         await handleTypedAnswerAction(
             response.input!, response.id, response.payload);
+      } else if (response.actionId != null && response.actionId!.startsWith('OPT_')) {
+        final chosen = response.actionId!.substring(4);
+        await handleOptionTapAction(chosen, response.id, response.payload);
       }
     } else if (response.notificationResponseType ==
         NotificationResponseType.notificationDismissed) {
@@ -686,21 +739,73 @@ class NotificationService {
     required String correctAnswer,
     bool silent = false,
     String prefix = '',
+    String? rawOptions,
   }) async {
-    if (!_isInitialized) return;
+    if (!_isInitialized) await init();
+
+    final prefs = await SharedPreferences.getInstance();
+    final stage = prefs.getInt('$_kRepStagePrefix$formula') ?? 1;
+    final bool isDay1 = stage <= 1;
+
+    final targetId = id ?? getNotificationIdForPrompt(formula);
+    final queue = prefs.getStringList(_kPendingQueue) ?? [];
+    final queueInfo = queue.length > 1 ? ' [1/${queue.length}]' : '';
 
     final payload = jsonEncode({
       'type': 'recall',
       'formula': formula,
       'correctAnswer': correctAnswer,
+      'stage': stage,
+      'rawOptions': rawOptions ?? '',
     });
 
-    final targetId = id ?? getNotificationIdForPrompt(formula);
+    List<AndroidNotificationAction> actions;
+    String titleText;
+    String bodyText;
+
+    if (isDay1) {
+      // 🎯 Day 1: ONLY OPTIONS (No type button)
+      final options = _generateSmartOptions(formula, correctAnswer, rawOptions);
+      final letters = ['(A)', '(B)', '(C)'];
+      actions = [];
+      for (int i = 0; i < options.length && i < 3; i++) {
+        final opt = options[i];
+        actions.add(
+          AndroidNotificationAction(
+            'OPT_$opt',
+            '${letters[i]} $opt',
+            showsUserInterface: false,
+            cancelNotification: false,
+          ),
+        );
+      }
+      titleText = '$prefix📚 Day 1 Quick Recall$queueInfo: $formula = ?';
+      bodyText = 'Tap an option button below to verify:';
+    } else {
+      // 🧠 Day 2+: ONLY TYPE ANSWER (No options, pure active recall)
+      actions = <AndroidNotificationAction>[
+        const AndroidNotificationAction(
+          'SUBMIT_ANSWER',
+          '✏️ Type Answer',
+          showsUserInterface: false,
+          cancelNotification: false,
+          allowGeneratedReplies: false,
+          inputs: <AndroidNotificationActionInput>[
+            AndroidNotificationActionInput(
+              label: 'Type your answer…',
+              allowFreeFormInput: true,
+            ),
+          ],
+        ),
+      ];
+      titleText = '$prefix🧠 Active Recall [Day $stage]$queueInfo: $formula = ?';
+      bodyText = 'No options! Retrieve from memory & tap "Type Answer":';
+    }
 
     final androidDetails = AndroidNotificationDetails(
       _kRecallChannel,
-      'Spaced Recall',
-      channelDescription: 'PrepVanta spaced revision reminders',
+      'Spaced Recall & Revision',
+      channelDescription: 'PrepVanta spaced revision reminders and active recall',
       importance: Importance.max,
       priority: Priority.max,
       ongoing: true,
@@ -711,27 +816,13 @@ class NotificationService {
       playSound: !silent,
       enableVibration: !silent,
       ticker: 'PrepVanta revision',
-      actions: <AndroidNotificationAction>[
-        AndroidNotificationAction(
-          'SUBMIT_ANSWER',
-          '✏️ Type Answer',
-          showsUserInterface: false,
-          cancelNotification: false,
-          allowGeneratedReplies: false,
-          inputs: <AndroidNotificationActionInput>[
-            const AndroidNotificationActionInput(
-              label: 'Type your answer…',
-              allowFreeFormInput: true,
-            ),
-          ],
-        ),
-      ],
+      actions: actions,
     );
 
     await _plugin.show(
       id: targetId,
-      title: '$prefix📚 Revision: $formula = ?',
-      body: 'Tap "✏️ Type Answer" below to solve here',
+      title: titleText,
+      body: bodyText,
       notificationDetails: NotificationDetails(android: androidDetails),
       payload: payload,
     );
@@ -771,6 +862,126 @@ class NotificationService {
   }
 
   // ─────────────────────────────── HANDLE TYPED ANSWER ─────────────────────
+
+  /// Handles user tapping an option button directly on status bar (Day 1)
+  Future<void> handleOptionTapAction(
+      String chosenOption, int? id, String? payload) async {
+    if (payload == null || payload.isEmpty) return;
+
+    Map<String, dynamic> data;
+    try {
+      data = jsonDecode(payload) as Map<String, dynamic>;
+    } catch (_) {
+      return;
+    }
+
+    final formula = (data['formula'] as String?) ?? '';
+    final correctAnswer = (data['correctAnswer'] as String?) ?? '';
+    if (formula.isEmpty) return;
+
+    final targetId = id ?? getNotificationIdForPrompt(formula);
+
+    if (_isAnswerCorrect(chosenOption, correctAnswer)) {
+      // ✅ Correct Option Tapped!
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setBool('$_kIsSolvedPrefix$formula', true);
+
+      await _removePendingQueueEntry(formula);
+
+      // Instant status bar celebration feedback
+      await _plugin.show(
+        id: targetId,
+        title: '🎉 Shabaash! Sahi: $formula = $correctAnswer',
+        body: 'Stage 1 Cleared! Agla recall pure memory type mode me hoga.',
+        notificationDetails: const NotificationDetails(
+          android: AndroidNotificationDetails(
+            _kRecallChannel,
+            'Spaced Recall & Revision',
+            importance: Importance.high,
+            priority: Priority.high,
+            ongoing: false,
+            autoCancel: true,
+            timeoutAfter: 3500,
+          ),
+        ),
+      );
+
+      onMistakeResolved?.call(formula, correctAnswer);
+
+      // Advance to Stage 2 (which will be TYPE ONLY!)
+      final stage = prefs.getInt('$_kRepStagePrefix$formula') ?? 1;
+      final originalStr = prefs.getString('$_kRecallOriginalPrefix$formula') ??
+          DateTime.now().toIso8601String();
+      final originalTime = DateTime.tryParse(originalStr) ?? DateTime.now();
+      final nextStage = stage + 1;
+
+      if (nextStage <= 8) {
+        await prefs.setInt('$_kRepStagePrefix$formula', nextStage);
+        await prefs.setBool('$_kIsSolvedPrefix$formula', false);
+        final delayMin = _stageDelayMinutes(nextStage, originalTime);
+        final dueAt = _applyQuietHours(
+            DateTime.now().add(Duration(minutes: delayMin)));
+        await prefs.setString(
+            '$_kRecallDuePrefix$formula', dueAt.toIso8601String());
+        await _scheduleRecallAtTime(
+          formula: formula,
+          correctAnswer: correctAnswer,
+          dueAt: dueAt,
+        );
+      } else {
+        await prefs.setBool('$_kIsSolvedPrefix$formula', true);
+        await _removePendingQueueEntry(formula);
+        await notifyCalculationMastered(prompt: formula, answer: correctAnswer);
+      }
+
+      // Promote next question from queue (handles 50+ mistakes sequentially without tray spam!)
+      final queue = prefs.getStringList(_kPendingQueue) ?? [];
+      if (queue.isNotEmpty) {
+        final nextParts = queue.first.split('|');
+        final nextFormula = nextParts[0];
+        final nextAns = nextParts.length > 1 ? nextParts[1] : '';
+        final nextOpts = nextParts.length > 2 ? nextParts[2] : '';
+        await prefs.setString('currently_displayed_recall_formula', nextFormula);
+
+        // Serve next question right away so student can solve all mistakes one-by-one
+        Future.delayed(const Duration(milliseconds: 1800), () async {
+          await _showStickyRecallNotification(
+            formula: nextFormula,
+            correctAnswer: nextAns,
+            rawOptions: nextOpts,
+          );
+        });
+      }
+    } else {
+      // ❌ Incorrect Option Tapped
+      final prefs = await SharedPreferences.getInstance();
+      await _plugin.show(
+        id: targetId,
+        title: '❌ Galat! $formula = $correctAnswer',
+        body: 'Aapne "$chosenOption" chuna. 30 min me fir recall hoga.',
+        notificationDetails: const NotificationDetails(
+          android: AndroidNotificationDetails(
+            _kRecallChannel,
+            'Spaced Recall & Revision',
+            importance: Importance.high,
+            priority: Priority.high,
+            ongoing: false,
+            autoCancel: true,
+            timeoutAfter: 4000,
+          ),
+        ),
+      );
+
+      final dueAt = DateTime.now().add(const Duration(minutes: 30));
+      await prefs.setString('$_kRecallDuePrefix$formula', dueAt.toIso8601String());
+      await _scheduleRecallAtTime(
+        id: targetId,
+        formula: formula,
+        correctAnswer: correctAnswer,
+        dueAt: dueAt,
+      );
+    }
+  }
 
   Future<void> handleTypedAnswerAction(
       String typedAnswer, int? id, String? payload) async {
@@ -938,28 +1149,27 @@ class NotificationService {
       await prefs.setString('currently_displayed_recall_formula', queue.first.split('|')[0]);
     }
 
-    // 3. Post / schedule every unique mistake together ("sb ko ak sath hi bhejo")
-    for (final item in queue) {
-      final parts = item.split('|');
-      final formula = parts[0];
-      final ans = parts.length > 1 ? parts[1] : '';
-      final notifId = getNotificationIdForPrompt(formula);
+    // 3. Serial Active Queue Promotion: Handles 50+ mistakes smoothly without Android tray spam!
+    // Post the 1st mistake card on the status bar (with Day 1 Option buttons).
+    // As the student solves each question, it automatically pops and shows the next mistake!
+    if (queue.isNotEmpty) {
+      final firstParts = queue.first.split('|');
+      final firstFormula = firstParts[0];
+      final firstAns = firstParts.length > 1 ? firstParts[1] : '';
+      final firstOpts = firstParts.length > 2 ? firstParts[2] : '';
 
       if (postImmediately) {
         await _showStickyRecallNotification(
-          id: notifId,
-          formula: formula,
-          correctAnswer: ans,
+          formula: firstFormula,
+          correctAnswer: firstAns,
+          rawOptions: firstOpts,
         );
       } else {
-        final dueAt =
-            _applyQuietHours(now.add(const Duration(minutes: 60)));
-        await prefs.setString(
-            '$_kRecallDuePrefix$formula', dueAt.toIso8601String());
+        final dueAt = _applyQuietHours(now.add(const Duration(minutes: 60)));
+        await prefs.setString('$_kRecallDuePrefix$firstFormula', dueAt.toIso8601String());
         await _scheduleRecallAtTime(
-          id: notifId,
-          formula: formula,
-          correctAnswer: ans,
+          formula: firstFormula,
+          correctAnswer: firstAns,
           dueAt: dueAt,
         );
       }
@@ -1061,6 +1271,53 @@ class NotificationService {
       'correctAnswer': correctAnswer,
     });
 
+    final prefs = await SharedPreferences.getInstance();
+    final stage = prefs.getInt('$_kRepStagePrefix$formula') ?? 1;
+    final bool isDay1 = stage <= 1;
+
+    List<AndroidNotificationAction> actions;
+    String titleText;
+    String bodyText;
+
+    if (isDay1) {
+      // 🎯 Day 1: ONLY OPTIONS
+      final options = _generateSmartOptions(formula, correctAnswer);
+      final letters = ['(A)', '(B)', '(C)'];
+      actions = [];
+      for (int i = 0; i < options.length && i < 3; i++) {
+        final opt = options[i];
+        actions.add(
+          AndroidNotificationAction(
+            'OPT_$opt',
+            '${letters[i]} $opt',
+            showsUserInterface: false,
+            cancelNotification: false,
+          ),
+        );
+      }
+      titleText = '📚 Day 1 Quick Recall: $formula = ?';
+      bodyText = 'Tap an option button below to verify:';
+    } else {
+      // 🧠 Day 2+: ONLY TYPE ANSWER
+      actions = <AndroidNotificationAction>[
+        const AndroidNotificationAction(
+          'SUBMIT_ANSWER',
+          '✏️ Type Answer',
+          showsUserInterface: false,
+          cancelNotification: false,
+          allowGeneratedReplies: false,
+          inputs: <AndroidNotificationActionInput>[
+            AndroidNotificationActionInput(
+              label: 'Type your answer…',
+              allowFreeFormInput: true,
+            ),
+          ],
+        ),
+      ];
+      titleText = '🧠 Active Recall [Day $stage]: $formula = ?';
+      bodyText = 'No options! Retrieve from memory & tap "Type Answer":';
+    }
+
     final details = NotificationDetails(
       android: AndroidNotificationDetails(
         _kRecallChannel,
@@ -1074,28 +1331,14 @@ class NotificationService {
         dismissIsolate: NotificationDismissedIsolate.background,
         playSound: true,
         enableVibration: true,
-        actions: const <AndroidNotificationAction>[
-          AndroidNotificationAction(
-            'SUBMIT_ANSWER',
-            '✏️ Type Answer',
-            showsUserInterface: false,
-            cancelNotification: false,
-            allowGeneratedReplies: false,
-            inputs: <AndroidNotificationActionInput>[
-              AndroidNotificationActionInput(
-                label: 'Type your answer…',
-                allowFreeFormInput: true,
-              ),
-            ],
-          ),
-        ],
+        actions: actions,
       ),
     );
 
     await _safeZonedSchedule(
       id: targetId,
-      title: '📚 Revision: $formula = ?',
-      body: 'Tap "✏️ Type Answer" below to solve here',
+      title: titleText,
+      body: bodyText,
       scheduledDate: _tzFrom(dueAt),
       notificationDetails: details,
       payload: payload,
