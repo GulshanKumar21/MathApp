@@ -197,7 +197,8 @@ class LcmHcfConceptData {
     QuestionModel(
       id: 'lcm_q79',
       topicId: 'lcm_hcf',
-      prompt: 'SSC CGL: HCF and LCM of two numbers are 18 and 378. If one number is 54, find the other. (दो संख्याओं का HCF और LCM 18 और 378 है। यदि एक 54 है, तो दूसरी ज्ञात करें।)',
+      examBadge: 'SSC CGL',
+      prompt: 'HCF and LCM of two numbers are 18 and 378. If one number is 54, find the other. (दो संख्याओं का HCF और LCM 18 और 378 है। यदि एक 54 है, तो दूसरी ज्ञात करें।)',
       correctAnswer: '126',
       options: ['126', '144', '198', '238'],
       difficulty: 1,
@@ -206,7 +207,8 @@ class LcmHcfConceptData {
     QuestionModel(
       id: 'lcm_q82',
       topicId: 'lcm_hcf',
-      prompt: 'RRB NTPC: Find greatest number that divides 43, 91, 183 leaving same remainder. (वह बड़ी संख्या जो 43, 91, 183 को विभाजित करने पर समान शेषफल दे।)',
+      examBadge: 'RRB NTPC',
+      prompt: 'Find greatest number that divides 43, 91, 183 leaving same remainder. (वह बड़ी संख्या जो 43, 91, 183 को विभाजित करने पर समान शेषफल दे।)',
       correctAnswer: '4',
       options: ['4', '7', '9', '13'],
       difficulty: 2,
@@ -215,7 +217,8 @@ class LcmHcfConceptData {
     QuestionModel(
       id: 'lcm_q87',
       topicId: 'lcm_hcf',
-      prompt: 'RRB ALP: Ratio of two numbers is 4 : 5 and HCF is 8. Find their LCM. (दो संख्याओं का अनुपात 4 : 5 है और उनका HCF 8 है। उनका LCM ज्ञात करें।)',
+      examBadge: 'RRB ALP',
+      prompt: 'Ratio of two numbers is 4 : 5 and HCF is 8. Find their LCM. (दो संख्याओं का अनुपात 4 : 5 है और उनका HCF 8 है। उनका LCM ज्ञात करें।)',
       correctAnswer: '160',
       options: ['130', '140', '150', '160'],
       difficulty: 1,
@@ -242,7 +245,8 @@ class LcmHcfConceptData {
     QuestionModel(
       id: 'lcm_q94',
       topicId: 'lcm_hcf',
-      prompt: 'SSC CGL: Two numbers are in the ratio 3 : 4. If their LCM is 240, find the smaller number. (दो संख्याएँ 3 : 4 के अनुपात में हैं। यदि LCM 240 है, तो छोटी संख्या ज्ञात करें।)',
+      examBadge: 'SSC CGL',
+      prompt: 'Two numbers are in the ratio 3 : 4. If their LCM is 240, find the smaller number. (दो संख्याएँ 3 : 4 के अनुपात में हैं। यदि LCM 240 है, तो छोटी संख्या ज्ञात करें।)',
       correctAnswer: '60',
       options: ['50', '60', '80', '100'],
       difficulty: 1,

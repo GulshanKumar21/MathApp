@@ -1684,7 +1684,7 @@ class _PracticeQuizScreenState extends State<PracticeQuizScreen> {
                       ),
                     ),
                     const SizedBox(height: 12),
-                    if (currentQ.examBadge != null) ...[
+                    if (currentQ.examBadge != null && currentQ.examBadge!.trim().isNotEmpty) ...[
                       Container(
                         margin: const EdgeInsets.only(bottom: 8),
                         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
@@ -1694,7 +1694,7 @@ class _PracticeQuizScreenState extends State<PracticeQuizScreen> {
                           border: Border.all(color: Colors.amber.withValues(alpha: 0.5)),
                         ),
                         child: Text(
-                          currentQ.examBadge!,
+                          currentQ.examBadge!.replaceAll(RegExp(r'^\[|\]$'), '').trim(),
                           style: const TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: Colors.amber),
                         ),
                       ),

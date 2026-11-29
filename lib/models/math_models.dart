@@ -63,14 +63,69 @@ class QuestionModel {
   QuestionModel({
     required this.id,
     required this.topicId,
-    required this.prompt,
+    required String prompt,
     required this.correctAnswer,
     required this.options,
     this.explanation = '',
     this.difficulty = 1,
-    this.examBadge,
+    String? examBadge,
     this.diagramType,
-  });
+  })  : prompt = _cleanPrompt(prompt),
+        examBadge = _extractExamBadge(prompt, examBadge);
+
+  static String _cleanPrompt(String raw) {
+    var p = raw.trim();
+
+    // 1. Bracketed exam tags at the start:
+    // e.g. "[SSC MTS] Evaluate...", "[SSC CGL 2024 Tier-I] Find...", "[RRB NTPC] What is..."
+    final bracketReg = RegExp(
+      r'^\s*\[\s*(SSC|RRB|MTS|CGL|CHSL|CPO|GD|NTPC|ALP|JE|RPF|UPSC|CDS|NDA|MP|UP|Delhi|Police|Constable|Forest|Group\s*[A-Z0-9]|PYQ|Exam)[^\]]*\]\s*[:\-]?\s*',
+      caseSensitive: false,
+    );
+    p = p.replaceFirst(bracketReg, '');
+
+    // 2. Colon-separated exam tags at the start:
+    // e.g. "SSC CGL: If 9-digit...", "RRB NTPC: Find...", "SSC CHSL: What is..."
+    final colonReg = RegExp(
+      r'^\s*(SSC|RRB|MTS|CGL|CHSL|CPO|GD|NTPC|ALP|JE|RPF|UPSC|CDS|NDA|MP|UP|Delhi|Police|Constable)\b[^\n:\-]{0,40}[:\-]\s*',
+      caseSensitive: false,
+    );
+    p = p.replaceFirst(colonReg, '');
+
+    return p.trim();
+  }
+
+  static String? _extractExamBadge(String raw, String? existingBadge) {
+    if (existingBadge != null && existingBadge.trim().isNotEmpty) {
+      var badge = existingBadge.trim();
+      if (badge.startsWith('[') && badge.endsWith(']')) {
+        badge = badge.substring(1, badge.length - 1).trim();
+      }
+      return badge;
+    }
+
+    final p = raw.trim();
+
+    // Try bracketed: "[SSC MTS] Evaluate..." -> "SSC MTS"
+    final bracketMatch = RegExp(
+      r'^\s*\[\s*((?:SSC|RRB|MTS|CGL|CHSL|CPO|GD|NTPC|ALP|JE|RPF|UPSC|CDS|NDA|MP|UP|Delhi|Police|Constable|Forest|Group\s*[A-Z0-9]|PYQ|Exam)[^\]]*)\]',
+      caseSensitive: false,
+    ).firstMatch(p);
+    if (bracketMatch != null) {
+      return bracketMatch.group(1)?.trim();
+    }
+
+    // Try colon: "SSC CGL: If 9-digit..." -> "SSC CGL"
+    final colonMatch = RegExp(
+      r'^\s*((?:SSC|RRB|MTS|CGL|CHSL|CPO|GD|NTPC|ALP|JE|RPF|UPSC|CDS|NDA|MP|UP|Delhi|Police|Constable)\b[^\n:\-]{0,40})[:\-]',
+      caseSensitive: false,
+    ).firstMatch(p);
+    if (colonMatch != null) {
+      return colonMatch.group(1)?.trim();
+    }
+
+    return null;
+  }
 
   Map<String, dynamic> toMap() {
     return {

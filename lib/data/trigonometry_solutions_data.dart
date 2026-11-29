@@ -50,7 +50,8 @@ class TrigonometrySolutionsData {
     QuestionModel(
       id: 'trig_q1',
       topicId: 'trigonometry',
-      prompt: 'SSC CGL: If sec A = 13/5 and A is acute, find sin A. (यदि sec A = 13/5 और A न्यून कोण है, तो sin A ज्ञात करें।)',
+      examBadge: 'SSC CGL',
+      prompt: 'If sec A = 13/5 and A is acute, find sin A. (यदि sec A = 13/5 और A न्यून कोण है, तो sin A ज्ञात करें।)',
       correctAnswer: '12/13',
       options: ['15/13', '12/13', '13/12', '15/5'],
       difficulty: 1,
@@ -59,7 +60,8 @@ class TrigonometrySolutionsData {
     QuestionModel(
       id: 'trig_q4',
       topicId: 'trigonometry',
-      prompt: 'SSC CGL: If sin θ = 12/13 and θ is acute, find tan θ. (यदि sin θ = 12/13 है तो tan θ क्या होगा?)',
+      examBadge: 'SSC CGL',
+      prompt: 'If sin θ = 12/13 and θ is acute, find tan θ. (यदि sin θ = 12/13 है तो tan θ क्या होगा?)',
       correctAnswer: '12/5',
       options: ['9/16', '25/9', '12/5', '16/9'],
       difficulty: 1,
@@ -68,7 +70,8 @@ class TrigonometrySolutionsData {
     QuestionModel(
       id: 'trig_q10',
       topicId: 'trigonometry',
-      prompt: 'SSC CGL: If cot A = 7/24, what is cosec A? (यदि cot A = 7/24 है तो cosec A क्या होगा?)',
+      examBadge: 'SSC CGL',
+      prompt: 'If cot A = 7/24, what is cosec A? (यदि cot A = 7/24 है तो cosec A क्या होगा?)',
       correctAnswer: '25/24',
       options: ['15/24', '24/25', '25/24', '7/25'],
       difficulty: 1,
@@ -77,7 +80,8 @@ class TrigonometrySolutionsData {
     QuestionModel(
       id: 'trig_q13',
       topicId: 'trigonometry',
-      prompt: 'RRB Group D: If tan θ = 12/5, what is the value of sec θ? (यदि tan θ = 12/5 है तो sec θ का मान क्या है?)',
+      examBadge: 'RRB Group D',
+      prompt: 'If tan θ = 12/5, what is the value of sec θ? (यदि tan θ = 12/5 है तो sec θ का मान क्या है?)',
       correctAnswer: '13/5',
       options: ['13/5', '13/12', '12/5', '5/13'],
       difficulty: 1,
@@ -113,7 +117,8 @@ class TrigonometrySolutionsData {
     QuestionModel(
       id: 'trig_q235',
       topicId: 'trigonometry',
-      prompt: 'SSC CGL: Find maximum value of (2 sin θ + 3 cos θ). ((2 sin θ + 3 cos θ) का अधिकतम मान ज्ञात करें।)',
+      examBadge: 'SSC CGL',
+      prompt: 'Find maximum value of (2 sin θ + 3 cos θ). ((2 sin θ + 3 cos θ) का अधिकतम मान ज्ञात करें।)',
       correctAnswer: '√13',
       options: ['√13', '5', '13', '√5'],
       difficulty: 1,
@@ -122,7 +127,8 @@ class TrigonometrySolutionsData {
     QuestionModel(
       id: 'trig_q238',
       topicId: 'trigonometry',
-      prompt: 'SSC CGL: Find minimum value of (16 cosec² θ + 25 sin² θ). ((16 cosec² θ + 25 sin² θ) का न्यूनतम मान?)',
+      examBadge: 'SSC CGL',
+      prompt: 'Find minimum value of (16 cosec² θ + 25 sin² θ). ((16 cosec² θ + 25 sin² θ) का न्यूनतम मान?)',
       correctAnswer: '40',
       options: ['20', '40', '41', '80'],
       difficulty: 2,
@@ -131,7 +137,8 @@ class TrigonometrySolutionsData {
     QuestionModel(
       id: 'trig_q15',
       topicId: 'trigonometry',
-      prompt: 'SSC CHSL: If cos θ = 8/17, find the value of cosec θ. (यदि cos θ = 8/17 है, तो cosec θ का मान ज्ञात करें।)',
+      examBadge: 'SSC CHSL',
+      prompt: 'If cos θ = 8/17, find the value of cosec θ. (यदि cos θ = 8/17 है, तो cosec θ का मान ज्ञात करें।)',
       correctAnswer: '17/15',
       options: ['17/15', '15/17', '17/8', '8/15'],
       difficulty: 1,
@@ -140,7 +147,8 @@ class TrigonometrySolutionsData {
     QuestionModel(
       id: 'trig_q22',
       topicId: 'trigonometry',
-      prompt: 'SSC CGL: If sin θ = 20/29, what is the value of sec θ? (यदि sin θ = 20/29 है, तो sec θ क्या होगा?)',
+      examBadge: 'SSC CGL',
+      prompt: 'If sin θ = 20/29, what is the value of sec θ? (यदि sin θ = 20/29 है, तो sec θ क्या होगा?)',
       correctAnswer: '29/21',
       options: ['29/21', '21/29', '29/20', '20/21'],
       difficulty: 1,
@@ -158,7 +166,8 @@ class TrigonometrySolutionsData {
     QuestionModel(
       id: 'trig_q42',
       topicId: 'trigonometry',
-      prompt: 'SSC CPO: If tan θ + cot θ = 2, find the value of tan⁷ θ + cot⁷ θ. (यदि tan θ + cot θ = 2, तो tan⁷ θ + cot⁷ θ का मान?)',
+      examBadge: 'SSC CPO',
+      prompt: 'If tan θ + cot θ = 2, find the value of tan⁷ θ + cot⁷ θ. (यदि tan θ + cot θ = 2, तो tan⁷ θ + cot⁷ θ का मान?)',
       correctAnswer: '2',
       options: ['1', '2', '4', '128'],
       difficulty: 1,
@@ -185,7 +194,8 @@ class TrigonometrySolutionsData {
     QuestionModel(
       id: 'trig_q92',
       topicId: 'trigonometry',
-      prompt: 'SSC CGL: If sec θ + tan θ = 3, what is the value of sec θ − tan θ? (यदि sec θ + tan θ = 3 है, तो sec θ − tan θ क्या होगा?)',
+      examBadge: 'SSC CGL',
+      prompt: 'If sec θ + tan θ = 3, what is the value of sec θ − tan θ? (यदि sec θ + tan θ = 3 है, तो sec θ − tan θ क्या होगा?)',
       correctAnswer: '1/3',
       options: ['1/3', '3', '−3', '2/3'],
       difficulty: 1,
@@ -194,7 +204,8 @@ class TrigonometrySolutionsData {
     QuestionModel(
       id: 'trig_q105',
       topicId: 'trigonometry',
-      prompt: 'SSC CGL: If cosec θ + cot θ = 5, find the value of cosec θ − cot θ. (यदि cosec θ + cot θ = 5 है, तो cosec θ − cot θ का मान?)',
+      examBadge: 'SSC CGL',
+      prompt: 'If cosec θ + cot θ = 5, find the value of cosec θ − cot θ. (यदि cosec θ + cot θ = 5 है, तो cosec θ − cot θ का मान?)',
       correctAnswer: '1/5',
       options: ['1/5', '5', '−5', '2/5'],
       difficulty: 1,
@@ -212,7 +223,8 @@ class TrigonometrySolutionsData {
     QuestionModel(
       id: 'trig_q144',
       topicId: 'trigonometry',
-      prompt: 'SSC CGL: If sin θ + cos θ = √2 cos θ, find the value of cos θ − sin θ. (यदि sin θ + cos θ = √2 cos θ है, तो cos θ − sin θ का मान?)',
+      examBadge: 'SSC CGL',
+      prompt: 'If sin θ + cos θ = √2 cos θ, find the value of cos θ − sin θ. (यदि sin θ + cos θ = √2 cos θ है, तो cos θ − sin θ का मान?)',
       correctAnswer: '√2 sin θ',
       options: ['√2 sin θ', '√2 cos θ', 'sin θ', 'cos θ'],
       difficulty: 2,
@@ -230,7 +242,8 @@ class TrigonometrySolutionsData {
     QuestionModel(
       id: 'trig_q175',
       topicId: 'trigonometry',
-      prompt: 'SSC CGL: Find maximum value of (5 sin² θ + 9 cos² θ). ((5 sin² θ + 9 cos² θ) का अधिकतम मान?)',
+      examBadge: 'SSC CGL',
+      prompt: 'Find maximum value of (5 sin² θ + 9 cos² θ). ((5 sin² θ + 9 cos² θ) का अधिकतम मान?)',
       correctAnswer: '9',
       options: ['9', '5', '14', '45'],
       difficulty: 1,

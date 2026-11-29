@@ -1420,6 +1420,21 @@ class _NumpadDrillScreenState extends State<NumpadDrillScreen> {
                                 color: AppTheme.cyan,
                               ),
                             ),
+                            if (_currentQ.examBadge != null && _currentQ.examBadge!.trim().isNotEmpty) ...[
+                              const SizedBox(height: 6),
+                              Container(
+                                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+                                decoration: BoxDecoration(
+                                  color: Colors.amber.withValues(alpha: 0.2),
+                                  borderRadius: BorderRadius.circular(8),
+                                  border: Border.all(color: Colors.amber.withValues(alpha: 0.5)),
+                                ),
+                                child: Text(
+                                  _currentQ.examBadge!.replaceAll(RegExp(r'^\[|\]$'), '').trim(),
+                                  style: const TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: Colors.amber),
+                                ),
+                              ),
+                            ],
                             const SizedBox(height: 8),
                             Row(
                               mainAxisAlignment: MainAxisAlignment.center,

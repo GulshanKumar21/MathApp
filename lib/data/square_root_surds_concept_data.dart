@@ -149,7 +149,8 @@ class SquareRootSurdsConceptData {
     QuestionModel(
       id: 'sqr_q60',
       topicId: 'square_root_surds',
-      prompt: 'SSC CGL: Find least number to multiply to 2940 to make it a perfect square. (2940 को पूर्ण वर्ग बनाने के लिए किस छोटी संख्या से गुणा करें?)',
+      examBadge: 'SSC CGL',
+      prompt: 'Find least number to multiply to 2940 to make it a perfect square. (2940 को पूर्ण वर्ग बनाने के लिए किस छोटी संख्या से गुणा करें?)',
       correctAnswer: '15',
       options: ['5', '10', '15', '20'],
       difficulty: 2,
@@ -158,7 +159,8 @@ class SquareRootSurdsConceptData {
     QuestionModel(
       id: 'sqr_q64',
       topicId: 'square_root_surds',
-      prompt: 'SSC CGL: What is the smallest 5-digit number that is a perfect square? (5 अंकों की सबसे छोटी पूर्ण वर्ग संख्या कौन सी है?)',
+      examBadge: 'SSC CGL',
+      prompt: 'What is the smallest 5-digit number that is a perfect square? (5 अंकों की सबसे छोटी पूर्ण वर्ग संख्या कौन सी है?)',
       correctAnswer: '10000',
       options: ['10000', '10201', '10404', '10100'],
       difficulty: 1,
@@ -248,7 +250,8 @@ class SquareRootSurdsConceptData {
     QuestionModel(
       id: 'sqr_q94',
       topicId: 'square_root_surds',
-      prompt: 'SSC CGL: Find value of √(12 − 2√35). (√(12 − 2√35) का मान ज्ञात करें।)',
+      examBadge: 'SSC CGL',
+      prompt: 'Find value of √(12 − 2√35). (√(12 − 2√35) का मान ज्ञात करें।)',
       correctAnswer: '√7 − √5',
       options: ['√7 − √5', '√7 + √5', '√8 − √4', '√6 − √5'],
       difficulty: 2,

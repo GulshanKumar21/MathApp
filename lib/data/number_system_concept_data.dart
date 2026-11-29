@@ -135,7 +135,8 @@ class NumberSystemConceptData {
     QuestionModel(
       id: 'num_q30',
       topicId: 'number_system',
-      prompt: 'SSC CGL: How many prime numbers are there between 1 and 100? (1 से 100 के बीच कितनी अभाज्य संख्याएँ हैं?)',
+      examBadge: 'SSC CGL',
+      prompt: 'How many prime numbers are there between 1 and 100? (1 से 100 के बीच कितनी अभाज्य संख्याएँ हैं?)',
       correctAnswer: '25',
       options: ['24', '25', '26', '27'],
       difficulty: 1,
@@ -144,7 +145,8 @@ class NumberSystemConceptData {
     QuestionModel(
       id: 'num_q34',
       topicId: 'number_system',
-      prompt: 'SSC CPO: Difference between place value and face value of 7 in 987452. (987452 में 7 के स्थानीय मान और जातीय मान का अंतर?)',
+      examBadge: 'SSC CPO',
+      prompt: 'Difference between place value and face value of 7 in 987452. (987452 में 7 के स्थानीय मान और जातीय मान का अंतर?)',
       correctAnswer: '6993',
       options: ['6993', '6930', '7007', '6997'],
       difficulty: 1,
@@ -153,7 +155,8 @@ class NumberSystemConceptData {
     QuestionModel(
       id: 'num_q39',
       topicId: 'number_system',
-      prompt: 'RRB NTPC: Find the smallest 3-digit prime number. (तीन अंकों की सबसे छोटी अभाज्य संख्या कौन सी है?)',
+      examBadge: 'RRB NTPC',
+      prompt: 'Find the smallest 3-digit prime number. (तीन अंकों की सबसे छोटी अभाज्य संख्या कौन सी है?)',
       correctAnswer: '101',
       options: ['101', '103', '107', '109'],
       difficulty: 1,
@@ -189,7 +192,8 @@ class NumberSystemConceptData {
     QuestionModel(
       id: 'num_q58',
       topicId: 'number_system',
-      prompt: 'SSC CGL: Find the number of trailing zeroes in 50!. (50! के अंत में शून्यों की संख्या ज्ञात करें।)',
+      examBadge: 'SSC CGL',
+      prompt: 'Find the number of trailing zeroes in 50!. (50! के अंत में शून्यों की संख्या ज्ञात करें।)',
       correctAnswer: '12',
       options: ['10', '12', '14', '15'],
       difficulty: 1,
@@ -216,7 +220,8 @@ class NumberSystemConceptData {
     QuestionModel(
       id: 'num_q75',
       topicId: 'number_system',
-      prompt: 'SSC CGL: What is the largest 2-digit prime number? (दो अंकों की सबसे बड़ी अभाज्य संख्या कौन सी है?)',
+      examBadge: 'SSC CGL',
+      prompt: 'What is the largest 2-digit prime number? (दो अंकों की सबसे बड़ी अभाज्य संख्या कौन सी है?)',
       correctAnswer: '97',
       options: ['91', '93', '97', '99'],
       difficulty: 1,

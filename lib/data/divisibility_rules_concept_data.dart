@@ -183,7 +183,8 @@ class DivisibilityRulesConceptData {
     QuestionModel(
       id: 'div_q40',
       topicId: 'divisibility',
-      prompt: 'SSC CGL: If 9-digit 785x3678y is divisible by 72, find (3x − 4y). (संख्या 785x3678y 72 से विभाज्य है, तो (3x − 4y) क्या होगा?)',
+      examBadge: 'SSC CGL',
+      prompt: 'If 9-digit 785x3678y is divisible by 72, find (3x − 4y). (संख्या 785x3678y 72 से विभाज्य है, तो (3x − 4y) क्या होगा?)',
       correctAnswer: '2',
       options: ['−2', '2', '4', '−4'],
       difficulty: 2,
@@ -192,7 +193,8 @@ class DivisibilityRulesConceptData {
     QuestionModel(
       id: 'div_q44',
       topicId: 'divisibility',
-      prompt: 'SSC CGL: If 8-digit number 2074x4y2 is divisible by 88, find (4x + 3y). (यदि 2074x4y2 88 से विभाज्य है, तो (4x + 3y) का मान?)',
+      examBadge: 'SSC CGL',
+      prompt: 'If 8-digit number 2074x4y2 is divisible by 88, find (4x + 3y). (यदि 2074x4y2 88 से विभाज्य है, तो (4x + 3y) का मान?)',
       correctAnswer: '49',
       options: ['45', '49', '52', '56'],
       difficulty: 2,
