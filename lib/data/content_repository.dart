@@ -356,6 +356,24 @@ class ContentRepository {
         isPremium: false,
         totalItems: 142,
       ),
+      TopicModel(
+        id: 'algebra',
+        title: '🧮 Algebra | बीजगणित',
+        subtitle: '6 Types, (a±b)², x + 1/x Reciprocals, Cubics & 113 Verified 2026 PYQs',
+        type: TopicType.algebra,
+        iconName: 'functions_rounded',
+        isPremium: false,
+        totalItems: 113,
+      ),
+      TopicModel(
+        id: 'mensuration',
+        title: '📐 Mensuration 2D & 3D | क्षेत्रमिति',
+        subtitle: '7 Types, Rectangles, Circles, Cylinders, Cones, Spheres & 209 Verified 2026 PYQs',
+        type: TopicType.mensuration,
+        iconName: 'architecture_rounded',
+        isPremium: false,
+        totalItems: 209,
+      ),
     ];
   }
 

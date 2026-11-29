@@ -1310,6 +1310,24 @@ class _PracticeQuizScreenState extends State<PracticeQuizScreen> {
               '• Pie Chart Conversion: 100% = 360° ➔ 1% = 3.6° | 10% = 36°.\n'
               '• Percentage Growth: (Final − Initial) / Initial × 100%. Check denominator first to eliminate choices.',
         };
+      case TopicType.algebra:
+        return {
+          'title': 'Algebraic Identities & Shortcut Hacks',
+          'trick': '⚡ Master Identities & Shortcuts:\n'
+              '• (a+b)² − (a−b)² = 4ab | (a+b)² + (a−b)² = 2(a² + b²).\n'
+              '• If x + 1/x = k: x² + 1/x² = k² − 2, x³ + 1/x³ = k³ − 3k.\n'
+              '• If a + b + c = 0, then a³ + b³ + c³ = 3abc.\n'
+              '💡 Option Elimination: Try substituting small values (e.g. x = 1 or a = 1, b = 1) to eliminate 3 wrong choices in 5 seconds!',
+        };
+      case TopicType.mensuration:
+        return {
+          'title': 'Mensuration 2D & 3D Speed Hacks',
+          'trick': '⚡ Geometric Formulas & Multipliers:\n'
+              '• In formulas with π (22/7), the answer is almost always a multiple of 11 (except when r or h has 7 in denominator)!\n'
+              '• Volume of Cone = ⅓ × Volume of Cylinder with same r, h.\n'
+              '• Sphere Volume = ⁴⁄₃πr³ | Hemisphere CSA = 2πr² | TSA = 3πr².\n'
+              '💡 11-Divisibility Check: Sum of odd place digits − sum of even place digits is 0 or multiple of 11!',
+        };
       case TopicType.addition:
       case TopicType.subtraction:
       case TopicType.division:

@@ -7,6 +7,7 @@ import '../models/math_models.dart';
 final List<ConceptFormulaModel> coordinateGeometryConceptFormulas = [
   ConceptFormulaModel(
     id: 'coord_distance_formula',
+    diagramType: 'coord_reflection',
     pillar: ConceptPillar.coordinateGeometry,
     title: 'Concept 1: Distance Formula (दूरी सूत्र)',
     subtitle: 'Distance between two points (x₁, y₁) and (x₂, y₂)',
@@ -124,6 +125,7 @@ final List<ConceptFormulaModel> coordinateGeometryConceptFormulas = [
   ),
   ConceptFormulaModel(
     id: 'coord_midpoint_formula',
+    diagramType: 'coord_reflection',
     pillar: ConceptPillar.coordinateGeometry,
     title: 'Concept 2: Mid-Point Formula (मध्य-बिंदु सूत्र)',
     subtitle: 'Coordinates of the midpoint joining (x₁, y₁) and (x₂, y₂)',
@@ -241,6 +243,7 @@ final List<ConceptFormulaModel> coordinateGeometryConceptFormulas = [
   ),
   ConceptFormulaModel(
     id: 'coord_section_formula',
+    diagramType: 'coord_reflection',
     pillar: ConceptPillar.coordinateGeometry,
     title: 'Concept 3: Section Formula (विभाजन सूत्र)',
     subtitle: 'Internal & External division in ratio m : n',
@@ -358,6 +361,7 @@ final List<ConceptFormulaModel> coordinateGeometryConceptFormulas = [
   ),
   ConceptFormulaModel(
     id: 'coord_centroid_formula',
+    diagramType: 'tri_centres_properties',
     pillar: ConceptPillar.coordinateGeometry,
     title: 'Concept 4: Centroid of Triangle (त्रिभुज का केन्द्रक)',
     subtitle: 'Center of mass & intersection of medians',

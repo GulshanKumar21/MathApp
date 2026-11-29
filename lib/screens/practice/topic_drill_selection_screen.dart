@@ -33,6 +33,9 @@ import '../../data/statistics_pyq_data.dart';
 import '../../data/simplification_pyq_data.dart';
 import '../../data/simple_interest_pyq_data.dart';
 import '../../data/ratio_proportion_pyq_data.dart';
+import '../../data/algebra_pyq_data.dart';
+import '../../data/trigonometry_pyq_data.dart';
+import '../../data/mensuration_pyq_data.dart';
 import '../practice/practice_quiz_screen.dart';
 
 /// 🎯 Dedicated Topic Drill Selection & Practice Hub:
@@ -131,6 +134,10 @@ class _TopicDrillSelectionScreenState extends State<TopicDrillSelectionScreen> {
         return 'Simple Interest Master Drills | SI';
       case TopicType.ratioProportion:
         return 'Ratio & Proportion Drills | अनुपात';
+      case TopicType.algebra:
+        return 'Algebra Master Drills | बीजगणित (113 PYQs)';
+      case TopicType.mensuration:
+        return 'Mensuration 2D & 3D Drills | क्षेत्रमिति (209 PYQs)';
       default:
         return 'Speed Practice Drills';
     }
@@ -200,6 +207,10 @@ class _TopicDrillSelectionScreenState extends State<TopicDrillSelectionScreen> {
         return '10 Types: SI = PRT/100, Times Sum Formula & Installments (138 PYQs)';
       case TopicType.ratioProportion:
         return '8 Types: A:B:C:D, Mean Proportional, Coins & Cross Method (142 PYQs)';
+      case TopicType.algebra:
+        return '6 Types: Linear/Quadratic, x + 1/x Reciprocals, Sum of Cubes & Identities (113 PYQs)';
+      case TopicType.mensuration:
+        return '7 Types: 2D Triangles, Rectangles, Circles & 3D Solids, Volume/CSA (209 PYQs)';
       default:
         return 'Targeted speed calculation practice for competitive exams';
     }
@@ -269,6 +280,10 @@ class _TopicDrillSelectionScreenState extends State<TopicDrillSelectionScreen> {
         return 'SI';
       case TopicType.ratioProportion:
         return 'a:b';
+      case TopicType.algebra:
+        return 'x²';
+      case TopicType.mensuration:
+        return '📐';
       default:
         return '⚡';
     }
@@ -338,6 +353,10 @@ class _TopicDrillSelectionScreenState extends State<TopicDrillSelectionScreen> {
         return const Color(0xFFEAB308); // Amber
       case TopicType.ratioProportion:
         return const Color(0xFF8B5CF6); // Purple
+      case TopicType.algebra:
+        return const Color(0xFFA855F7); // Purple Violet
+      case TopicType.mensuration:
+        return const Color(0xFF06B6D4); // Cyan Accent
       default:
         return AppTheme.accent;
     }
@@ -407,6 +426,10 @@ class _TopicDrillSelectionScreenState extends State<TopicDrillSelectionScreen> {
         return Icons.payments_rounded;
       case TopicType.ratioProportion:
         return Icons.balance_rounded;
+      case TopicType.algebra:
+        return Icons.functions_rounded;
+      case TopicType.mensuration:
+        return Icons.architecture_rounded;
       default:
         return Icons.calculate_rounded;
     }
@@ -1409,6 +1432,70 @@ class _TopicDrillSelectionScreenState extends State<TopicDrillSelectionScreen> {
           },
         ];
 
+      case TopicType.algebra:
+        return [
+          {
+            'level': 'LEVEL 1 • IDENTITIES & EXPANSIONS',
+            'title': 'Squares, Cubes & Higher Powers (a ± b)²',
+            'desc': 'Difference of squares, perfect square trinomials & power expansions.',
+            'formula': 'a² − b² = (a+b)(a−b)  |  (a+b)³ = a³ + b³ + 3ab(a+b)',
+            'trick': '⚡ Identity Reflex: (a+b)² − (a−b)² = 4ab saves 20 seconds of expansion!',
+          },
+          {
+            'level': 'LEVEL 2 • RECIPROCALS (x + 1/x)',
+            'title': 'Reciprocal Powers 2, 3, 5, 7 Patterns',
+            'desc': 'x + 1/x = k shortcuts for squaring, cubing, and cascading.',
+            'formula': 'x² + 1/x² = k² − 2  |  x³ + 1/x³ = k³ − 3k',
+            'trick': '⚡ k-Formula: For power 5, use (x²+1/x²)(x³+1/x³) − (x+1/x)!',
+          },
+          {
+            'level': 'LEVEL 3 • EQUATIONS & ROOTS',
+            'title': 'Linear, Quadratic & Conditional a³+b³+c³ = 3abc',
+            'desc': 'Root relations, factor theorem and zero-sum conditionals.',
+            'formula': 'If a + b + c = 0 ➔ a³ + b³ + c³ = 3abc',
+            'trick': '⚡ Zero-Sum Trick: Always check if terms sum to 0 before expanding cubic expressions!',
+          },
+          {
+            'level': 'LEVEL 4 • FULL ALGEBRA SPRINT',
+            'title': 'All 113 Verified SSC CGL 2026 PYQs',
+            'desc': 'Complete randomized 2026 Tier-1 Algebra PYQ mastery sprint.',
+            'formula': 'All 53 Shifts CGL 2026 Algebra Coverage',
+            'trick': '⚡ Speed Blitz: Substitute small integer values (e.g. x=1 or a=b=1) to eliminate 3 options!',
+          },
+        ];
+
+      case TopicType.mensuration:
+        return [
+          {
+            'level': 'LEVEL 1 • 2D PLANE FIGURES',
+            'title': 'Rectangle, Square, Triangle, Circle & Pathways',
+            'desc': 'Perimeter, area, inradius, circumradius and outer/inner paths.',
+            'formula': 'Rectangle = l×b  |  Circle = πr²  |  Heron\'s Formula',
+            'trick': '⚡ 11-Divisibility Check: Areas involving π (22/7) are almost always multiples of 11!',
+          },
+          {
+            'level': 'LEVEL 2 • 3D CYLINDER & CONE',
+            'title': 'Cylinder, Hollow Cylinder, Cone & Frustum',
+            'desc': 'Curved surface area, total surface area, slant height & volume.',
+            'formula': 'Cylinder V = πr²h  |  Cone V = ⅓πr²h  |  l = √(r² + h²)',
+            'trick': '⚡ Triplet Slant Height: Radius and height usually form Pythagorean triplets (3-4-5, 5-12-13)!',
+          },
+          {
+            'level': 'LEVEL 3 • 3D SPHERE, CUBE & CUBOID',
+            'title': 'Sphere, Hemisphere, Cube & Cuboid Solids',
+            'desc': 'Solid and hollow spheres, hemisphere bowls and space diagonals.',
+            'formula': 'Sphere V = ⁴⁄₃πr³  |  Hemisphere CSA = 2πr²  |  Cube d = a√3',
+            'trick': '⚡ Melting & Recasting: Volume remains invariant when recasting solids!',
+          },
+          {
+            'level': 'LEVEL 4 • FULL MENSURATION SPRINT',
+            'title': 'All 209 Verified SSC CGL 2026 2D/3D PYQs',
+            'desc': 'Complete randomized 2026 Tier-1 Mensuration PYQ mastery sprint.',
+            'formula': 'All 53 Shifts CGL 2026 Mensuration Coverage',
+            'trick': '⚡ Speed Blitz: Combine 11-divisibility with unit digit checks for instant 5-second answers!',
+          },
+        ];
+
       default:
         return [
           {
@@ -1487,7 +1574,18 @@ class _TopicDrillSelectionScreenState extends State<TopicDrillSelectionScreen> {
         return all.take(count).toList();
 
       case TopicType.trigonometry:
-        final all = List<QuestionModel>.from(TrigonometrySolutionsData.questions)..shuffle();
+        final all = [
+          ...TrigonometryPyqData.allQuestions,
+          ...TrigonometrySolutionsData.questions,
+        ]..shuffle();
+        return all.take(count).toList();
+
+      case TopicType.algebra:
+        final all = List<QuestionModel>.from(AlgebraPyqData.allQuestions)..shuffle();
+        return all.take(count).toList();
+
+      case TopicType.mensuration:
+        final all = List<QuestionModel>.from(MensurationPyqData.allQuestions)..shuffle();
         return all.take(count).toList();
 
       case TopicType.percentage:

@@ -10,7 +10,7 @@ class TrigonometryFoundationsConceptFormulas {
       title: 'Trigonometric Ratios & Standard Angles | त्रिकोणमितीय अनुपात एवं मानक कोण',
       subtitle: 'Right Triangle Ratios (P/B/H), Reciprocal Relations & Standard Angle Table (0°–90°)',
       formula: 'sin θ = P/H, cos θ = B/H, tan θ = P/B | sin θ = 1/cosec θ, cos θ = 1/sec θ, tan θ = 1/cot θ | 0°, 30°, 45°, 60°, 90° Values',
-      diagramType: null,
+      diagramType: 'trig_triangle',
       keyConditions: [
         'sin θ = P/H (लम्ब / कर्ण)  |  cosec θ = H/P = 1/sin θ  |  sin θ · cosec θ = 1.',
         'cos θ = B/H (आधार / कर्ण)  |  sec θ = H/B = 1/cos θ  |  cos θ · sec θ = 1.',
@@ -1033,7 +1033,7 @@ class TrigonometryFoundationsConceptFormulas {
       title: 'Sum Identities: sin(A+B), cos(A+B), tan(A+B) | योग सूत्र',
       subtitle: 'Compound Angle Sum Formulas & If A + B = 45°, (1 + tan A)(1 + tan B) = 2',
       formula: 'sin(A+B) = sin A cos B + cos A sin B | cos(A+B) = cos A cos B − sin A sin B | tan(A+B) = (tan A + tan B)/(1 − tan A tan B)',
-      diagramType: null,
+      diagramType: 'trig_triangle',
       keyConditions: [
         'sin(A + B) = sin A cos B + cos A sin B.',
         'cos(A + B) = cos A cos B − sin A sin B.',
@@ -2055,7 +2055,7 @@ class TrigonometryFoundationsConceptFormulas {
       title: 'Complementary Angles (If A + B = 90°) | पूरक कोण के 10 नियम',
       subtitle: 'When A + B = 90°, sin A = cos B, tan A · tan B = 1, sin²A + sin²B = 1 and 10 Direct Shortcuts',
       formula: 'If A + B = 90°: sin A = cos B | tan A tan B = 1 | cot A cot B = 1 | sin²A + sin²B = 1 | cos²A + cos²B = 1 | sec²A − cot²B = 1',
-      diagramType: null,
+      diagramType: 'right_triangle',
       keyConditions: [
         'Condition: A + B = 90° (Angles are complementary).',
         'Rule 1 to 3 (Conversion): sin A = cos B,  tan A = cot B,  sec A = cosec B.',

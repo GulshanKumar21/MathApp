@@ -40,6 +40,8 @@ enum TopicType {
   simplification, // 🔢 Simplification (7 Types, 83 Verified PYQs)
   simpleInterest, // 💵 Simple Interest (10 Types, 138 Verified PYQs)
   ratioProportion, // ⚖️ Ratio & Proportion (8 Types, 142 Verified PYQs)
+  algebra, // 🧮 Algebra (113 Verified SSC CGL 2026 PYQs)
+  mensuration, // 📐 Mensuration (2D & 3D, 209 Verified SSC CGL 2026 PYQs)
   custom,
 }
 

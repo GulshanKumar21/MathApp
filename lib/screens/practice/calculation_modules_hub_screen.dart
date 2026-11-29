@@ -773,6 +773,10 @@ class _CalculationModulesHubScreenState extends State<CalculationModulesHubScree
         return const Color(0xFFEAB308); // Amber
       case TopicType.ratioProportion:
         return const Color(0xFF8B5CF6); // Purple
+      case TopicType.algebra:
+        return const Color(0xFFA855F7); // Purple Violet
+      case TopicType.mensuration:
+        return const Color(0xFF06B6D4); // Cyan Accent
       case TopicType.custom:
         return const Color(0xFF06B6D4);
     }
@@ -858,6 +862,10 @@ class _CalculationModulesHubScreenState extends State<CalculationModulesHubScree
         return Icons.payments_rounded;
       case TopicType.ratioProportion:
         return Icons.balance_rounded;
+      case TopicType.algebra:
+        return Icons.functions_rounded;
+      case TopicType.mensuration:
+        return Icons.architecture_rounded;
       case TopicType.custom:
         return Icons.calculate_rounded;
     }

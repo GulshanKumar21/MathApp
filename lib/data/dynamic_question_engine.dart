@@ -4,7 +4,6 @@ import 'lcm_hcf_concept_data.dart';
 import 'divisibility_rules_concept_data.dart';
 import 'number_system_concept_data.dart';
 import 'square_root_surds_concept_data.dart';
-import 'trigonometry_solutions_data.dart';
 import 'percentage_pyq_data.dart';
 import 'profit_loss_pyq_data.dart';
 import 'discount_pyq_data.dart';
@@ -29,6 +28,9 @@ import 'statistics_pyq_data.dart';
 import 'simplification_pyq_data.dart';
 import 'simple_interest_pyq_data.dart';
 import 'ratio_proportion_pyq_data.dart';
+import 'algebra_pyq_data.dart';
+import 'trigonometry_pyq_data.dart';
+import 'mensuration_pyq_data.dart';
 
 class DynamicQuestionEngine {
   static final Random _rnd = Random();
@@ -723,7 +725,7 @@ class DynamicQuestionEngine {
         return sqrList[_rnd.nextInt(sqrList.length)];
 
       case TopicType.trigonometry:
-        final trigList = TrigonometrySolutionsData.questions;
+        final trigList = TrigonometryPyqData.allQuestions;
         return trigList[_rnd.nextInt(trigList.length)];
 
       case TopicType.percentage:
@@ -820,6 +822,14 @@ class DynamicQuestionEngine {
 
       case TopicType.ratioProportion:
         final list = RatioProportionPyqData.allQuestions;
+        return list[_rnd.nextInt(list.length)];
+
+      case TopicType.algebra:
+        final list = AlgebraPyqData.allQuestions;
+        return list[_rnd.nextInt(list.length)];
+
+      case TopicType.mensuration:
+        final list = MensurationPyqData.allQuestions;
         return list[_rnd.nextInt(list.length)];
 
       default:

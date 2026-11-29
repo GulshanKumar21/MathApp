@@ -30,6 +30,9 @@ import '../data/statistics_pyq_data.dart';
 import '../data/simplification_pyq_data.dart';
 import '../data/simple_interest_pyq_data.dart';
 import '../data/ratio_proportion_pyq_data.dart';
+import '../data/algebra_pyq_data.dart';
+import '../data/trigonometry_pyq_data.dart';
+import '../data/mensuration_pyq_data.dart';
 
 /// 🧠 Comprehensive AI Tutor Engine:
 /// An intelligent, multi-disciplinary solver for competitive exam students (SSC, Railway, Banking).
@@ -1474,6 +1477,9 @@ class AiTutorEngine {
       'Simplification': SimplificationPyqData.allQuestions,
       'Simple Interest': SimpleInterestPyqData.allQuestions,
       'Ratio & Proportion': RatioProportionPyqData.allQuestions,
+      'Algebra': AlgebraPyqData.allQuestions,
+      'Trigonometry': TrigonometryPyqData.allQuestions,
+      'Mensuration': MensurationPyqData.allQuestions,
     };
 
     // Extract query terms (words of length >= 3)
