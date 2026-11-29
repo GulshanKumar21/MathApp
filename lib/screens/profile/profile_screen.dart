@@ -543,20 +543,50 @@ class ProfileScreen extends StatelessWidget {
             ),
             trailing: const Icon(Icons.arrow_forward_ios_rounded, color: Colors.white38, size: 14),
             onTap: () async {
-              final sent = await NotificationService().triggerInstantTestNotification();
+              await NotificationService().triggerInstantTestNotification();
               if (context.mounted) {
                 ScaffoldMessenger.of(context).hideCurrentSnackBar();
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
-                    content: Text(sent
-                        ? '⚡ Test Notification sent for your notebook mistake!'
-                        : 'ℹ️ No mistakes in your notebook yet. Solve a quiz first to test real mistake reminders.'),
-                    backgroundColor: sent ? const Color(0xFF10B981) : Colors.amber.shade800,
-                    duration: const Duration(seconds: 4),
+                    content: const Row(
+                      children: [
+                        Icon(Icons.check_circle_rounded, color: Colors.white, size: 20),
+                        SizedBox(width: 10),
+                        Expanded(
+                          child: Text(
+                            '⚡ Test calculation sent to your status bar! Swipe down from top of screen to solve.',
+                            style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 13),
+                          ),
+                        ),
+                      ],
+                    ),
+                    backgroundColor: const Color(0xFF10B981),
+                    duration: const Duration(seconds: 5),
                   ),
                 );
               }
             },
+          ),
+          const Divider(height: 1, color: AppTheme.surfaceLight),
+          ListTile(
+            leading: Container(
+              padding: const EdgeInsets.all(8),
+              decoration: BoxDecoration(
+                color: const Color(0xFF3B82F6).withValues(alpha: 0.15),
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: const Icon(Icons.build_circle_rounded, color: Color(0xFF60A5FA), size: 20),
+            ),
+            title: const Text(
+              'Fix Notification Issues',
+              style: TextStyle(color: Colors.white, fontSize: 14, fontWeight: FontWeight.bold),
+            ),
+            subtitle: const Text(
+              'Xiaomi, Vivo, Oppo, Realme, Samsung battery & alarm troubleshooter',
+              style: TextStyle(color: Colors.white54, fontSize: 11),
+            ),
+            trailing: const Icon(Icons.arrow_forward_ios_rounded, color: Colors.white38, size: 14),
+            onTap: () => _showNotificationTroubleshooter(context, state),
           ),
         ],
       ),
@@ -1073,6 +1103,206 @@ class ProfileScreen extends StatelessWidget {
           ),
         );
       },
+    );
+  }
+
+  void _showNotificationTroubleshooter(BuildContext context, AppStateProvider state) async {
+    final status = await NotificationService().checkDeviceNotificationStatus();
+    final bool osAllowed = status['notificationsEnabledInOS'] as bool? ?? true;
+    final int pendingCount = status['pendingMistakesInQueue'] as int? ?? 0;
+
+    if (!context.mounted) return;
+
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setModalState) => Container(
+          padding: const EdgeInsets.fromLTRB(20, 20, 20, 32),
+          decoration: const BoxDecoration(
+            color: Color(0xFF131722),
+            borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Center(
+                child: Container(
+                  width: 40,
+                  height: 4,
+                  decoration: BoxDecoration(
+                    color: Colors.white24,
+                    borderRadius: BorderRadius.circular(2),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 18),
+              Row(
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(10),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFF3B82F6).withValues(alpha: 0.15),
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: const Icon(Icons.build_circle_rounded, color: Color(0xFF60A5FA), size: 24),
+                  ),
+                  const SizedBox(width: 12),
+                  const Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Notification Health & Fixes',
+                          style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.white),
+                        ),
+                        SizedBox(height: 2),
+                        Text(
+                          'Fix alarms killed by Chinese OEM battery savers',
+                          style: TextStyle(fontSize: 12, color: Colors.white54),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 20),
+
+              // Status cards
+              Container(
+                padding: const EdgeInsets.all(14),
+                decoration: BoxDecoration(
+                  color: AppTheme.surfaceElevated,
+                  borderRadius: BorderRadius.circular(14),
+                  border: Border.all(color: AppTheme.surfaceLight),
+                ),
+                child: Column(
+                  children: [
+                    Row(
+                      children: [
+                        Icon(
+                          osAllowed ? Icons.check_circle_rounded : Icons.cancel_rounded,
+                          color: osAllowed ? const Color(0xFF10B981) : const Color(0xFFEF4444),
+                          size: 20,
+                        ),
+                        const SizedBox(width: 10),
+                        const Expanded(
+                          child: Text('System Notification Permission', style: TextStyle(color: Colors.white, fontSize: 13, fontWeight: FontWeight.w600)),
+                        ),
+                        Text(
+                          osAllowed ? 'Granted ✅' : 'Blocked ❌',
+                          style: TextStyle(
+                            color: osAllowed ? const Color(0xFF10B981) : const Color(0xFFEF4444),
+                            fontWeight: FontWeight.bold,
+                            fontSize: 12,
+                          ),
+                        ),
+                      ],
+                    ),
+                    const Divider(height: 16, color: Colors.white10),
+                    Row(
+                      children: [
+                        const Icon(Icons.alarm_on_rounded, color: Color(0xFFFBBF24), size: 20),
+                        const SizedBox(width: 10),
+                        const Expanded(
+                          child: Text('Active Recall Queue', style: TextStyle(color: Colors.white, fontSize: 13, fontWeight: FontWeight.w600)),
+                        ),
+                        Text(
+                          '$pendingCount questions scheduled',
+                          style: const TextStyle(color: Color(0xFFFBBF24), fontWeight: FontWeight.bold, fontSize: 12),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+
+              const SizedBox(height: 16),
+              const Text(
+                '📱 Device-Specific Setup Tips (Important):',
+                style: TextStyle(color: Colors.white70, fontSize: 13, fontWeight: FontWeight.bold),
+              ),
+              const SizedBox(height: 8),
+              Container(
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  color: const Color(0xFF0F172A),
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: Colors.white12),
+                ),
+                child: const Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text('• Xiaomi / Redmi / POCO (MIUI / HyperOS): Enable "Autostart" and set Battery Saver to "No restrictions".', style: TextStyle(color: Colors.white70, fontSize: 11.5, height: 1.4)),
+                    SizedBox(height: 4),
+                    Text('• Vivo / iQOO (FuntouchOS): Settings > Battery > High background power consumption > Turn ON for PrepVanta.', style: TextStyle(color: Colors.white70, fontSize: 11.5, height: 1.4)),
+                    SizedBox(height: 4),
+                    Text('• Oppo / Realme / OnePlus (ColorOS): App info > Battery usage > Allow background activity & Auto-launch.', style: TextStyle(color: Colors.white70, fontSize: 11.5, height: 1.4)),
+                    SizedBox(height: 4),
+                    Text('• Samsung (One UI): Settings > Apps > PrepVanta > Battery > Select "Unrestricted".', style: TextStyle(color: Colors.white70, fontSize: 11.5, height: 1.4)),
+                  ],
+                ),
+              ),
+
+              const SizedBox(height: 20),
+              Row(
+                children: [
+                  Expanded(
+                    child: OutlinedButton.icon(
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: Colors.white,
+                        side: const BorderSide(color: Colors.white24),
+                        padding: const EdgeInsets.symmetric(vertical: 12),
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                      ),
+                      icon: const Icon(Icons.security_update_good_rounded, size: 18),
+                      label: const Text('Re-Grant Permissions', style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.bold)),
+                      onPressed: () async {
+                        final ok = await NotificationService().requestAllPermissions();
+                        setModalState(() {});
+                        if (context.mounted) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: Text(ok ? '✅ Notification permissions granted!' : 'ℹ️ Permission requested.'),
+                              backgroundColor: ok ? const Color(0xFF10B981) : Colors.amber.shade800,
+                            ),
+                          );
+                        }
+                      },
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: ElevatedButton.icon(
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: const Color(0xFF3B82F6),
+                        padding: const EdgeInsets.symmetric(vertical: 12),
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                      ),
+                      icon: const Icon(Icons.refresh_rounded, size: 18, color: Colors.white),
+                      label: const Text('Reschedule Alarms', style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.bold, color: Colors.white)),
+                      onPressed: () async {
+                        await NotificationService().rescheduleAllPendingMistakeAlarms();
+                        if (ctx.mounted) Navigator.pop(ctx);
+                        if (context.mounted) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(
+                              content: Text('🔄 All pending revision alarms successfully re-registered in Android system!'),
+                              backgroundColor: Color(0xFF10B981),
+                            ),
+                          );
+                        }
+                      },
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 

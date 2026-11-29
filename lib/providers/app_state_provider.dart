@@ -670,6 +670,7 @@ class AppStateProvider extends ChangeNotifier {
         title: title,
         body: body,
         payload: 'targeted_mistake_recall',
+        forceShow: true,
       );
     }
   }
@@ -723,6 +724,7 @@ class AppStateProvider extends ChangeNotifier {
           title: '🎯 Focus Drill for $_userName: ${myMistake.topicId.toUpperCase()}!',
           body: 'Recall Challenge: "${myMistake.prompt}" (Your last answer was "${myMistake.userAnswer}"). Solve now to master!',
           payload: 'targeted_mistake_recall',
+          forceShow: true,
         );
       }
     }
@@ -762,6 +764,7 @@ class AppStateProvider extends ChangeNotifier {
             title: title,
             body: body,
             payload: 'targeted_mistake_recall',
+            forceShow: true,
           );
         }
 
@@ -2398,12 +2401,11 @@ class AppStateProvider extends ChangeNotifier {
     }
 
     // Trigger immediate mistake reminder + 1-hour recall notification
-    // User directive: NEVER trigger notifications for addition or subtraction
+    // User directive: NEVER trigger notifications for addition or subtraction drills
     final bool isAddOrSub = topicId.toLowerCase().contains('addition') ||
         topicId.toLowerCase().contains('subtraction') ||
-        prompt.contains('+') ||
-        prompt.contains('-') ||
-        prompt.contains('−');
+        topicId.toLowerCase() == 'add' ||
+        topicId.toLowerCase() == 'sub';
 
     if (_notificationsEnabled && !isAddOrSub) {
       await NotificationService().scheduleCalculationMistakeReminder(

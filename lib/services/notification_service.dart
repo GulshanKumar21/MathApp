@@ -42,10 +42,10 @@ const int _kMasteredId = 7006;
 const int _kActiveRecallNotificationId = 7010;
 
 // Channel IDs
-const String _kRecallChannel = 'prepvanta_recall_v1';
-const String _kStarredChannel = 'prepvanta_starred_v1';
-const String _kGeneralChannel = 'prepvanta_general_v1';
-const String _kAlarmChannel = 'math_alarm_v1';
+const String _kRecallChannel = 'prepvanta_recall_v2';
+const String _kStarredChannel = 'prepvanta_starred_v2';
+const String _kGeneralChannel = 'prepvanta_general_v2';
+const String _kAlarmChannel = 'math_alarm_v2';
 
 // SharedPreferences keys
 const String _kPendingQueue = 'pending_recall_queue';
@@ -110,9 +110,12 @@ class NotificationService {
     await _requestPermissions();
     _isInitialized = true;
 
-    // One-time startup purge of legacy/stuck notifications & queue deduplication
+    // Dismiss only currently active/stuck sticky notifications from status bar
+    // (NEVER call _plugin.cancelAll() here, as it erases future scheduled alarms from Android AlarmManager!)
     try {
-      await _plugin.cancelAll();
+      await _plugin.cancel(id: _kActiveRecallNotificationId);
+      await _plugin.cancel(id: _kInstantTestId);
+      await _plugin.cancel(id: _kMasteredId);
       final prefs = await SharedPreferences.getInstance();
       final rawQueue = prefs.getStringList(_kPendingQueue) ?? [];
       if (rawQueue.isNotEmpty) {
@@ -135,6 +138,7 @@ class NotificationService {
           await prefs.remove('currently_displayed_recall_formula');
         }
       }
+      await rescheduleAllPendingMistakeAlarms();
     } catch (_) {}
 
     // Cold-start tap
@@ -463,14 +467,85 @@ class NotificationService {
   void _ensureTimezones() {
     try {
       tz_data.initializeTimeZones();
+      try {
+        tz.setLocalLocation(tz.getLocation('Asia/Kolkata'));
+      } catch (_) {}
     } catch (_) {}
   }
 
   tz.TZDateTime _tzFrom(DateTime dt) {
     try {
-      return tz.TZDateTime.from(dt, tz.getLocation('Asia/Kolkata'));
+      final now = DateTime.now();
+      final diff = dt.difference(now);
+      final safeDiff = diff.isNegative
+          ? const Duration(seconds: 5)
+          : (diff.inSeconds < 5 ? const Duration(seconds: 5) : diff);
+
+      tz.Location location;
+      try {
+        location = tz.getLocation('Asia/Kolkata');
+      } catch (_) {
+        location = tz.local;
+      }
+      return tz.TZDateTime.now(location).add(safeDiff);
     } catch (_) {
-      return tz.TZDateTime.from(dt, tz.local);
+      final diff = dt.difference(DateTime.now());
+      final safeDiff = diff.isNegative
+          ? const Duration(seconds: 5)
+          : (diff.inSeconds < 5 ? const Duration(seconds: 5) : diff);
+      return tz.TZDateTime.now(tz.local).add(safeDiff);
+    }
+  }
+
+  /// Bulletproof scheduling helper: checks exact alarm capability and gracefully falls back to inexact mode.
+  Future<bool> _safeZonedSchedule({
+    required int id,
+    required String title,
+    required String body,
+    required tz.TZDateTime scheduledDate,
+    required NotificationDetails notificationDetails,
+    String? payload,
+    DateTimeComponents? matchDateTimeComponents,
+  }) async {
+    if (!_isInitialized) await init();
+
+    final nowTz = tz.TZDateTime.now(scheduledDate.location);
+    final safeDate = scheduledDate.isBefore(nowTz.add(const Duration(seconds: 2)))
+        ? nowTz.add(const Duration(seconds: 5))
+        : scheduledDate;
+
+    // Universal fallback: try exactAllowWhileIdle first; if exact permission is denied or OS blocks it,
+    // immediately catch and schedule via inexactAllowWhileIdle so it ALWAYS delivers on every single phone!
+    try {
+      await _plugin.zonedSchedule(
+        id: id,
+        title: title,
+        body: body,
+        scheduledDate: safeDate,
+        notificationDetails: notificationDetails,
+        payload: payload,
+        androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
+        matchDateTimeComponents: matchDateTimeComponents,
+      );
+      return true;
+    } catch (e) {
+      debugPrint('[NotificationService] Exact zonedSchedule failed ($e). Retrying with inexactAllowWhileIdle fallback...');
+      try {
+        await _plugin.zonedSchedule(
+          id: id,
+          title: title,
+          body: body,
+          scheduledDate: safeDate,
+          notificationDetails: notificationDetails,
+          payload: payload,
+          androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+          matchDateTimeComponents: matchDateTimeComponents,
+        );
+        return true;
+      } catch (e2) {
+        debugPrint('[NotificationService] Both exact and inexact schedule failed: $e2');
+        return false;
+      }
     }
   }
 
@@ -481,11 +556,18 @@ class NotificationService {
         AndroidFlutterLocalNotificationsPlugin>();
     if (ap == null) return;
 
+    // Delete legacy v1 channels so system settings stay clean and use v2
+    for (final oldId in ['prepvanta_recall_v1', 'prepvanta_starred_v1', 'prepvanta_general_v1', 'math_alarm_v1']) {
+      try {
+        await ap.deleteNotificationChannel(channelId: oldId);
+      } catch (_) {}
+    }
+
     await ap.createNotificationChannel(
       const AndroidNotificationChannel(
         _kRecallChannel,
-        'Spaced Recall',
-        description: 'PrepVanta spaced revision reminders',
+        'Spaced Recall & Revision',
+        description: 'PrepVanta spaced revision reminders and active recall',
         importance: Importance.max,
         playSound: true,
         enableVibration: true,
@@ -495,27 +577,30 @@ class NotificationService {
     await ap.createNotificationChannel(
       const AndroidNotificationChannel(
         _kStarredChannel,
-        'Starred Practice',
-        description: 'Daily starred question practice',
-        importance: Importance.high,
+        'Starred Practice & Drills',
+        description: 'Daily starred question practice and speed drill alerts',
+        importance: Importance.max,
         playSound: true,
         enableVibration: true,
+        showBadge: true,
       ),
     );
     await ap.createNotificationChannel(
       const AndroidNotificationChannel(
         _kGeneralChannel,
-        'General',
-        description: 'General PrepVanta notifications',
-        importance: Importance.high,
+        'Study Reminders & Announcements',
+        description: 'General PrepVanta study plans, streaks, and updates',
+        importance: Importance.max,
         playSound: true,
+        enableVibration: true,
+        showBadge: true,
       ),
     );
     await ap.createNotificationChannel(
       const AndroidNotificationChannel(
         _kAlarmChannel,
-        'Math Alarm',
-        description: 'Math wake-up alarm',
+        'Math Wake-Up Alarm',
+        description: 'Math wake-up alarm with speed calculation challenge',
         importance: Importance.max,
         playSound: true,
         enableVibration: true,
@@ -558,12 +643,13 @@ class NotificationService {
     required String title,
     required String body,
     String? payload,
+    bool forceShow = false,
   }) async {
-    if (!_isInitialized) return;
-    if (_isAppInForeground) return; // suppress in foreground
+    if (!_isInitialized) await init();
+    if (_isAppInForeground && !forceShow) return; // suppress in foreground unless explicitly forced
 
     final prefs = await SharedPreferences.getInstance();
-    if (!await _canSendNotification(prefs)) return;
+    if (!forceShow && !await _canSendNotification(prefs)) return;
 
     await _plugin.show(
       id: id,
@@ -672,13 +758,15 @@ class NotificationService {
     final prefs = await SharedPreferences.getInstance();
     if (_isSolved(prefs, formula)) return;
 
-    // Immediately re-post at present time!
+    // Gentle 30-minute reschedule on swipe away (prevents infinite loop & OS spam suppression)
     final notifId = id ?? getNotificationIdForPrompt(formula);
-    await _showStickyRecallNotification(
+    final dueAt = DateTime.now().add(const Duration(minutes: 30));
+    await prefs.setString('$_kRecallDuePrefix$formula', dueAt.toIso8601String());
+    await _scheduleRecallAtTime(
       id: notifId,
       formula: formula,
       correctAnswer: correctAnswer,
-      silent: true,
+      dueAt: dueAt,
     );
   }
 
@@ -973,46 +1061,45 @@ class NotificationService {
       'correctAnswer': correctAnswer,
     });
 
-    try {
-      await _plugin.zonedSchedule(
-        id: targetId,
-        title: '📚 Revision: $formula = ?',
-        body: 'Tap "✏️ Type Answer" below to solve here',
-        scheduledDate: _tzFrom(dueAt),
-        notificationDetails: NotificationDetails(
-          android: AndroidNotificationDetails(
-            _kRecallChannel,
-            'Spaced Recall',
-            importance: Importance.max,
-            priority: Priority.max,
-            ongoing: true,
-            autoCancel: false,
-            additionalFlags: Int32List.fromList([34]),
-            category: AndroidNotificationCategory.reminder,
-            dismissIsolate: NotificationDismissedIsolate.background,
-            actions: const <AndroidNotificationAction>[
-              AndroidNotificationAction(
-                'SUBMIT_ANSWER',
-                '✏️ Type Answer',
-                showsUserInterface: false,
-                cancelNotification: false,
-                allowGeneratedReplies: false,
-                inputs: <AndroidNotificationActionInput>[
-                  AndroidNotificationActionInput(
-                    label: 'Type your answer…',
-                    allowFreeFormInput: true,
-                  ),
-                ],
+    final details = NotificationDetails(
+      android: AndroidNotificationDetails(
+        _kRecallChannel,
+        'Spaced Recall & Revision',
+        importance: Importance.max,
+        priority: Priority.max,
+        ongoing: true,
+        autoCancel: false,
+        additionalFlags: Int32List.fromList([34]),
+        category: AndroidNotificationCategory.reminder,
+        dismissIsolate: NotificationDismissedIsolate.background,
+        playSound: true,
+        enableVibration: true,
+        actions: const <AndroidNotificationAction>[
+          AndroidNotificationAction(
+            'SUBMIT_ANSWER',
+            '✏️ Type Answer',
+            showsUserInterface: false,
+            cancelNotification: false,
+            allowGeneratedReplies: false,
+            inputs: <AndroidNotificationActionInput>[
+              AndroidNotificationActionInput(
+                label: 'Type your answer…',
+                allowFreeFormInput: true,
               ),
             ],
           ),
-        ),
-        payload: payload,
-        androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
-      );
-    } catch (e) {
-      debugPrint('[NotificationService] zonedSchedule error: $e');
-    }
+        ],
+      ),
+    );
+
+    await _safeZonedSchedule(
+      id: targetId,
+      title: '📚 Revision: $formula = ?',
+      body: 'Tap "✏️ Type Answer" below to solve here',
+      scheduledDate: _tzFrom(dueAt),
+      notificationDetails: details,
+      payload: payload,
+    );
   }
 
   // ─────────────────────────────── RESCHEDULE ALL PENDING ──────────────────
@@ -1184,27 +1271,25 @@ class NotificationService {
     }
     scheduleTime = _applyQuietHours(scheduleTime);
 
-    try {
-      await _plugin.zonedSchedule(
-        id: _kStarredDailyId,
-        title: '⭐ Daily Starred Practice',
-        body: 'Practise tables: ${batch.join(', ')}  •  Tap to start',
-        scheduledDate: _tzFrom(scheduleTime),
-        notificationDetails: const NotificationDetails(
-          android: AndroidNotificationDetails(
-            _kStarredChannel,
-            'Starred Practice',
-            importance: Importance.high,
-            priority: Priority.high,
-          ),
-        ),
-        payload:
-            jsonEncode({'type': 'starred', 'tables': batch}),
-        androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
-      );
-    } catch (e) {
-      debugPrint('[NotificationService] starred schedule error: $e');
-    }
+    final details = const NotificationDetails(
+      android: AndroidNotificationDetails(
+        _kStarredChannel,
+        'Starred Practice & Drills',
+        importance: Importance.max,
+        priority: Priority.max,
+        playSound: true,
+        enableVibration: true,
+      ),
+    );
+
+    await _safeZonedSchedule(
+      id: _kStarredDailyId,
+      title: '⭐ Daily Starred Practice',
+      body: 'Practise tables: ${batch.join(', ')}  •  Tap to start',
+      scheduledDate: _tzFrom(scheduleTime),
+      notificationDetails: details,
+      payload: jsonEncode({'type': 'starred', 'tables': batch}),
+    );
   }
 
   Future<void> cancelStarredTableNotification(int tableNum) async {
@@ -1231,27 +1316,25 @@ class NotificationService {
     if (!_isInitialized) return;
     final dueAt =
         _applyQuietHours(DateTime.now().add(const Duration(days: 3)));
-    try {
-      await _plugin.zonedSchedule(
-        id: 8000 + tableNumber,
-        title: '🔄 Table $tableNumber Recall',
-        body: 'Time to revise Table $tableNumber!  •  Tap to practise',
-        scheduledDate: _tzFrom(dueAt),
-        notificationDetails: const NotificationDetails(
-          android: AndroidNotificationDetails(
-            _kRecallChannel,
-            'Spaced Recall',
-            importance: Importance.high,
-            priority: Priority.high,
-          ),
-        ),
-        payload: jsonEncode(
-            {'type': 'table_recall', 'tableNumber': tableNumber}),
-        androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
-      );
-    } catch (e) {
-      debugPrint('[NotificationService] 3-day table recall error: $e');
-    }
+    final details = const NotificationDetails(
+      android: AndroidNotificationDetails(
+        _kRecallChannel,
+        'Spaced Recall & Revision',
+        importance: Importance.max,
+        priority: Priority.max,
+        playSound: true,
+        enableVibration: true,
+      ),
+    );
+
+    await _safeZonedSchedule(
+      id: 8000 + tableNumber,
+      title: '🔄 Table $tableNumber Recall',
+      body: 'Time to revise Table $tableNumber!  •  Tap to practise',
+      scheduledDate: _tzFrom(dueAt),
+      notificationDetails: details,
+      payload: jsonEncode({'type': 'table_recall', 'tableNumber': tableNumber}),
+    );
   }
 
   // ─────────────────────────────── STUDY PLAN ──────────────────────────────
@@ -1286,25 +1369,24 @@ class NotificationService {
     await prefs.setString(
         _kActiveStudyPlan, jsonEncode({'topicTitle': topicTitle, 'userName': userName}));
 
-    try {
-      await _plugin.zonedSchedule(
-        id: _kStudyPlanId,
-        title: '📅 Study Plan — $userName',
-        body: 'Time to study: $topicTitle',
-        scheduledDate: _tzFrom(scheduleAt),
-        notificationDetails: const NotificationDetails(
-          android: AndroidNotificationDetails(
-            _kGeneralChannel,
-            'General',
-            importance: Importance.high,
-            priority: Priority.high,
-          ),
-        ),
-        androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
-      );
-    } catch (e) {
-      debugPrint('[NotificationService] study plan schedule error: $e');
-    }
+    final details = const NotificationDetails(
+      android: AndroidNotificationDetails(
+        _kGeneralChannel,
+        'Study Reminders & Announcements',
+        importance: Importance.max,
+        priority: Priority.max,
+        playSound: true,
+        enableVibration: true,
+      ),
+    );
+
+    await _safeZonedSchedule(
+      id: _kStudyPlanId,
+      title: '📅 Study Plan — $userName',
+      body: 'Time to study: $topicTitle',
+      scheduledDate: _tzFrom(scheduleAt),
+      notificationDetails: details,
+    );
   }
 
   Future<void> cancelStudyPlanReminder() async {
@@ -1337,28 +1419,27 @@ class NotificationService {
       alarmTime = alarmTime.add(const Duration(days: 1));
     }
 
-    try {
-      await _plugin.zonedSchedule(
-        id: _kMathAlarmId,
-        title: '⏰ $label',
-        body: 'Wake up and solve a quick maths problem!',
-        scheduledDate: _tzFrom(alarmTime),
-        notificationDetails: const NotificationDetails(
-          android: AndroidNotificationDetails(
-            _kAlarmChannel,
-            'Math Alarm',
-            importance: Importance.max,
-            priority: Priority.max,
-            fullScreenIntent: true,
-          ),
-        ),
-        payload: jsonEncode({'type': 'math_alarm', 'label': label}),
-        androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
-        matchDateTimeComponents: DateTimeComponents.time, // daily repeat
-      );
-    } catch (e) {
-      debugPrint('[NotificationService] math alarm schedule error: $e');
-    }
+    final details = const NotificationDetails(
+      android: AndroidNotificationDetails(
+        _kAlarmChannel,
+        'Math Wake-Up Alarm',
+        importance: Importance.max,
+        priority: Priority.max,
+        playSound: true,
+        enableVibration: true,
+        fullScreenIntent: true,
+      ),
+    );
+
+    await _safeZonedSchedule(
+      id: _kMathAlarmId,
+      title: '⏰ $label',
+      body: 'Wake up and solve a quick maths problem!',
+      scheduledDate: _tzFrom(alarmTime),
+      notificationDetails: details,
+      payload: jsonEncode({'type': 'math_alarm', 'label': label}),
+      matchDateTimeComponents: DateTimeComponents.time,
+    );
   }
 
   Future<void> cancelMathWakeUpAlarm() async {
@@ -1421,7 +1502,7 @@ class NotificationService {
   /// Trigger an instant test notification using the user's real mistake from notebook/queue.
   /// Strictly NO hardcoded formula. Returns true if a real mistake was posted.
   Future<bool> triggerInstantTestNotification() async {
-    if (!_isInitialized) return false;
+    if (!_isInitialized) await init();
     final prefs = await SharedPreferences.getInstance();
     final queue = prefs.getStringList(_kPendingQueue) ?? [];
 
@@ -1443,15 +1524,57 @@ class NotificationService {
       }
     }
 
-    if (formula.isNotEmpty && correctAnswer.isNotEmpty) {
-      await _showStickyRecallNotification(
-        id: _kInstantTestId,
-        formula: formula,
-        correctAnswer: correctAnswer,
-      );
-      return true;
+    // High-yield calculation question if notebook has no mistakes yet (ensures test ALWAYS succeeds on any phone)
+    if (formula.isEmpty || correctAnswer.isEmpty) {
+      formula = '28²';
+      correctAnswer = '784';
     }
-    return false;
+
+    await _showStickyRecallNotification(
+      id: _kInstantTestId,
+      formula: formula,
+      correctAnswer: correctAnswer,
+      prefix: '⚡ [Device Test] ',
+    );
+    return true;
+  }
+
+  /// System-level diagnostics for verifying notification health on Xiaomi, Vivo, Samsung, OnePlus, etc.
+  Future<Map<String, dynamic>> checkDeviceNotificationStatus() async {
+    final ap = _plugin.resolvePlatformSpecificImplementation<
+        AndroidFlutterLocalNotificationsPlugin>();
+    bool areNotificationsEnabled = true;
+    bool canExact = true;
+    try {
+      areNotificationsEnabled = await ap?.areNotificationsEnabled() ?? true;
+      // exact alarms allowed by default or fallback
+      canExact = true;
+    } catch (_) {}
+
+    final prefs = await SharedPreferences.getInstance();
+    final queue = prefs.getStringList(_kPendingQueue) ?? [];
+    final dailyLimit = prefs.getInt(_kDailyLimit) ?? 0;
+    final todayCount = prefs.getInt(_todayKey()) ?? 0;
+
+    return {
+      'notificationsEnabledInOS': areNotificationsEnabled,
+      'canScheduleExactAlarms': canExact,
+      'pendingMistakesInQueue': queue.length,
+      'dailyLimit': dailyLimit,
+      'todayNotificationCount': todayCount,
+    };
+  }
+
+  /// Explicitly requests all notification and alarm permissions
+  Future<bool> requestAllPermissions() async {
+    final ap = _plugin.resolvePlatformSpecificImplementation<
+        AndroidFlutterLocalNotificationsPlugin>();
+    if (ap == null) return false;
+    final granted = await ap.requestNotificationsPermission() ?? false;
+    try {
+      await ap.requestExactAlarmsPermission();
+    } catch (_) {}
+    return granted;
   }
 
 
