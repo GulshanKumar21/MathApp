@@ -22,6 +22,14 @@ import '../data/partnership_pyq_data.dart';
 import '../data/permutation_combination_pyq_data.dart';
 import '../data/pipe_cistern_pyq_data.dart';
 import '../data/probability_pyq_data.dart';
+import '../data/train_pyq_data.dart';
+import '../data/time_speed_distance_pyq_data.dart';
+import '../data/time_work_pyq_data.dart';
+import '../data/surds_indices_pyq_data.dart';
+import '../data/statistics_pyq_data.dart';
+import '../data/simplification_pyq_data.dart';
+import '../data/simple_interest_pyq_data.dart';
+import '../data/ratio_proportion_pyq_data.dart';
 
 /// 🧠 Comprehensive AI Tutor Engine:
 /// An intelligent, multi-disciplinary solver for competitive exam students (SSC, Railway, Banking).
@@ -1435,7 +1443,7 @@ class AiTutorEngine {
   }
 
   // =========================================================================
-  // 26. AUTHENTIC 2,100+ PYQ DATABASE SEARCH ENGINE
+  // 26. AUTHENTIC 2,286+ PYQ DATABASE SEARCH ENGINE (23 CHAPTERS)
   // =========================================================================
   static Map<String, dynamic>? _trySearchPyqDatabase(String query, String lower) {
     // Master collection of all chapter PYQ question lists
@@ -1458,6 +1466,14 @@ class AiTutorEngine {
       'Probability': ProbabilityPyqData.allQuestions,
       'Permutation & Combination': PermutationCombinationPyqData.allQuestions,
       'Data Interpretation': DataInterpretationPyqData.allQuestions,
+      'Train': TrainPyqData.allQuestions,
+      'Time, Speed & Distance': TimeSpeedDistancePyqData.allQuestions,
+      'Time & Work': TimeWorkPyqData.allQuestions,
+      'Surds & Indices': SurdsIndicesPyqData.allQuestions,
+      'Statistics': StatisticsPyqData.allQuestions,
+      'Simplification': SimplificationPyqData.allQuestions,
+      'Simple Interest': SimpleInterestPyqData.allQuestions,
+      'Ratio & Proportion': RatioProportionPyqData.allQuestions,
     };
 
     // Extract query terms (words of length >= 3)

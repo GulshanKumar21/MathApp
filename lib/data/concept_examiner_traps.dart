@@ -208,6 +208,18 @@ class ConceptExaminerTrapRepository {
           reverseChallengeOptions: ['3 units', '15 units', '5 units', '1.5 units'],
           reverseChallengeAnswer: '3 units',
         );
+      case ConceptPillar.statistics:
+        return ConceptExaminerTrap(
+          trap: 'Mode = 3 Median - 2 Mean में बच्चे 2 Median - 3 Mean लिख देते हैं, या फिर Standard Deviation निकालते समय Variance का वर्गमूल लेना भूल जाते हैं। साथ ही जब प्रत्येक पद में k जोड़ा जाता है, तो SD नहीं बदलता, पर बच्चे उसे भी k बढ़ा देते हैं!',
+          topperHack: 'याद रखें: Mode = 3 Median − 2 Mean (3M − 2X). जोड़ने/घटाने पर SD और Variance नहीं बदलते, केवल गुणा/भाग करने पर बदलते हैं!',
+          audioSummary: 'सांख्यिकी सूत्र: ${formula.formula}. माध्य, माध्यिका, बहुलक, प्रसरण और मानक विचलन के नियम याद रखें.',
+          desiJugaad: '🎯 देसी जुगाड़: "3 माध्यिका में से 2 माध्य घटाओ, बहुलक पाओ! (3M - 2X)"',
+          confusingTwinTitle: '⚔️ Variance vs Standard Deviation vs CV',
+          confusingTwinComparison: '• Variance: σ² = Σ(xᵢ − x̄)² / N\n• Standard Deviation: σ = √Variance (Always positive)\n• CV (Coefficient of Variation): (σ / Mean) × 100%',
+          reverseChallengeProblem: 'If the variance of a distribution is 81 and mean is 18, find the coefficient of variation (CV).',
+          reverseChallengeOptions: ['50%', '45%', '25%', '30%'],
+          reverseChallengeAnswer: '50%',
+        );
       default:
         return ConceptExaminerTrap(
           trap: 'कैलकुलेशन में बेसिक नियम भूल जाना या विकल्प में समान दिखने वाले उत्तरों में भ्रमित होकर जल्दबाजी में गलत टिक करना।',

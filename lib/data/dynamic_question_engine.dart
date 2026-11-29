@@ -21,6 +21,14 @@ import 'partnership_pyq_data.dart';
 import 'permutation_combination_pyq_data.dart';
 import 'pipe_cistern_pyq_data.dart';
 import 'probability_pyq_data.dart';
+import 'train_pyq_data.dart';
+import 'time_speed_distance_pyq_data.dart';
+import 'time_work_pyq_data.dart';
+import 'surds_indices_pyq_data.dart';
+import 'statistics_pyq_data.dart';
+import 'simplification_pyq_data.dart';
+import 'simple_interest_pyq_data.dart';
+import 'ratio_proportion_pyq_data.dart';
 
 class DynamicQuestionEngine {
   static final Random _rnd = Random();
@@ -781,6 +789,38 @@ class DynamicQuestionEngine {
       case TopicType.probability:
         final probList = ProbabilityPyqData.allQuestions;
         return probList[_rnd.nextInt(probList.length)];
+
+      case TopicType.train:
+        final list = TrainPyqData.allQuestions;
+        return list[_rnd.nextInt(list.length)];
+
+      case TopicType.timeSpeedDistance:
+        final list = TimeSpeedDistancePyqData.allQuestions;
+        return list[_rnd.nextInt(list.length)];
+
+      case TopicType.timeAndWork:
+        final list = TimeWorkPyqData.allQuestions;
+        return list[_rnd.nextInt(list.length)];
+
+      case TopicType.surdsIndices:
+        final list = SurdsIndicesPyqData.allQuestions;
+        return list[_rnd.nextInt(list.length)];
+
+      case TopicType.statistics:
+        final list = StatisticsPyqData.allQuestions;
+        return list[_rnd.nextInt(list.length)];
+
+      case TopicType.simplification:
+        final list = SimplificationPyqData.allQuestions;
+        return list[_rnd.nextInt(list.length)];
+
+      case TopicType.simpleInterest:
+        final list = SimpleInterestPyqData.allQuestions;
+        return list[_rnd.nextInt(list.length)];
+
+      case TopicType.ratioProportion:
+        final list = RatioProportionPyqData.allQuestions;
+        return list[_rnd.nextInt(list.length)];
 
       default:
         return QuestionModel(

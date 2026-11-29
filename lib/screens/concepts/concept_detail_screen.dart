@@ -132,6 +132,8 @@ class _ConceptDetailScreenState extends State<ConceptDetailScreen> {
         return const Color(0xFF10B981); // Emerald Green
       case ConceptPillar.coordinateGeometry:
         return const Color(0xFF6366F1); // Indigo / Violet
+      case ConceptPillar.statistics:
+        return const Color(0xFFE11D48); // Rose / Crimson
     }
   }
 

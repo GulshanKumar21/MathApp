@@ -15,6 +15,7 @@ import 'height_distance_concept_formulas.dart';
 import 'number_system_concept_formulas.dart';
 import 'commercial_arithmetic_concept_formulas.dart';
 import 'coordinate_geometry_concept_formulas.dart';
+import 'statistics_concept_formulas.dart';
 
 class ConceptFormulaRepository {
   static final List<ConceptFormulaModel> formulas = [
@@ -1301,6 +1302,11 @@ class ConceptFormulaRepository {
     // 13th MAIN TOPIC: CO-ORDINATE GEOMETRY (12 Concepts, 70+ PYQs)
     // =========================================================================
     ...coordinateGeometryConceptFormulas,
+
+    // =========================================================================
+    // 14th MAIN TOPIC: STATISTICS (6 Concepts, 86 PYQs)
+    // =========================================================================
+    ...statisticsConceptFormulas,
   ];
 
   static List<ConceptFormulaModel> getByPillar(ConceptPillar pillar) {

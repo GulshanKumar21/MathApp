@@ -25,6 +25,14 @@ import '../../data/partnership_pyq_data.dart';
 import '../../data/permutation_combination_pyq_data.dart';
 import '../../data/pipe_cistern_pyq_data.dart';
 import '../../data/probability_pyq_data.dart';
+import '../../data/train_pyq_data.dart';
+import '../../data/time_speed_distance_pyq_data.dart';
+import '../../data/time_work_pyq_data.dart';
+import '../../data/surds_indices_pyq_data.dart';
+import '../../data/statistics_pyq_data.dart';
+import '../../data/simplification_pyq_data.dart';
+import '../../data/simple_interest_pyq_data.dart';
+import '../../data/ratio_proportion_pyq_data.dart';
 import '../practice/practice_quiz_screen.dart';
 
 /// 🎯 Dedicated Topic Drill Selection & Practice Hub:
@@ -107,6 +115,22 @@ class _TopicDrillSelectionScreenState extends State<TopicDrillSelectionScreen> {
         return 'Pipe & Cistern Drills | नल-टंकी';
       case TopicType.probability:
         return 'Probability Master Drills | प्रायिकता';
+      case TopicType.train:
+        return 'Train Master Drills | रेलगाड़ी';
+      case TopicType.timeSpeedDistance:
+        return 'Time, Speed & Distance Drills | समय-दूरी';
+      case TopicType.timeAndWork:
+        return 'Time & Work Master Drills | समय-कार्य';
+      case TopicType.surdsIndices:
+        return 'Surds & Indices Drills | घातांक-करणी';
+      case TopicType.statistics:
+        return 'Statistics Master Drills | सांख्यिकी';
+      case TopicType.simplification:
+        return 'Simplification & VBODMAS Drills';
+      case TopicType.simpleInterest:
+        return 'Simple Interest Master Drills | SI';
+      case TopicType.ratioProportion:
+        return 'Ratio & Proportion Drills | अनुपात';
       default:
         return 'Speed Practice Drills';
     }
@@ -160,6 +184,22 @@ class _TopicDrillSelectionScreenState extends State<TopicDrillSelectionScreen> {
         return '6 Types: Inlets/Outlets, Alternate Filling, Capacities & Leakage (81 PYQs)';
       case TopicType.probability:
         return '7 Types: Coins, Dice, Cards, Colored Balls & Set Theory (79 PYQs)';
+      case TopicType.train:
+        return '6 Types: Poles, Platforms, Relative Speed & Collision Meets (72 PYQs)';
+      case TopicType.timeSpeedDistance:
+        return '10 Types: km/h ↔ m/s, Average Speed, Stoppage & Late/Early (154 PYQs)';
+      case TopicType.timeAndWork:
+        return '11 Types: LCM Work, Leaving Mid-Way, MDH Formula & Wages (183 PYQs)';
+      case TopicType.surdsIndices:
+        return '2 Types: Law of Exponents, Infinite Radicals & Comparison (43 PYQs)';
+      case TopicType.statistics:
+        return '8 Types: Range, Mean, Median, Mode = 3M − 2X̄ & Variance (86 PYQs)';
+      case TopicType.simplification:
+        return '7 Types: VBODMAS, Vinculum, Decimals & Surd Equations (83 PYQs)';
+      case TopicType.simpleInterest:
+        return '10 Types: SI = PRT/100, Times Sum Formula & Installments (138 PYQs)';
+      case TopicType.ratioProportion:
+        return '8 Types: A:B:C:D, Mean Proportional, Coins & Cross Method (142 PYQs)';
       default:
         return 'Targeted speed calculation practice for competitive exams';
     }
@@ -213,6 +253,22 @@ class _TopicDrillSelectionScreenState extends State<TopicDrillSelectionScreen> {
         return '💧';
       case TopicType.probability:
         return 'P(E)';
+      case TopicType.train:
+        return '🚂';
+      case TopicType.timeSpeedDistance:
+        return 'km/h';
+      case TopicType.timeAndWork:
+        return 'W=E×T';
+      case TopicType.surdsIndices:
+        return 'ⁿ√x';
+      case TopicType.statistics:
+        return 'σ²';
+      case TopicType.simplification:
+        return '÷×+−';
+      case TopicType.simpleInterest:
+        return 'SI';
+      case TopicType.ratioProportion:
+        return 'a:b';
       default:
         return '⚡';
     }
@@ -266,6 +322,22 @@ class _TopicDrillSelectionScreenState extends State<TopicDrillSelectionScreen> {
         return const Color(0xFF0EA5E9); // Sky Blue
       case TopicType.probability:
         return const Color(0xFFA855F7); // Purple Accent
+      case TopicType.train:
+        return const Color(0xFFF43F5E); // Rose
+      case TopicType.timeSpeedDistance:
+        return const Color(0xFF3B82F6); // Blue
+      case TopicType.timeAndWork:
+        return const Color(0xFF10B981); // Emerald
+      case TopicType.surdsIndices:
+        return const Color(0xFFF97316); // Orange
+      case TopicType.statistics:
+        return const Color(0xFFE11D48); // Crimson
+      case TopicType.simplification:
+        return const Color(0xFF06B6D4); // Cyan
+      case TopicType.simpleInterest:
+        return const Color(0xFFEAB308); // Amber
+      case TopicType.ratioProportion:
+        return const Color(0xFF8B5CF6); // Purple
       default:
         return AppTheme.accent;
     }
@@ -319,6 +391,22 @@ class _TopicDrillSelectionScreenState extends State<TopicDrillSelectionScreen> {
         return Icons.water_drop_rounded;
       case TopicType.probability:
         return Icons.casino_rounded;
+      case TopicType.train:
+        return Icons.train_rounded;
+      case TopicType.timeSpeedDistance:
+        return Icons.speed_rounded;
+      case TopicType.timeAndWork:
+        return Icons.engineering_rounded;
+      case TopicType.surdsIndices:
+        return Icons.square_foot_rounded;
+      case TopicType.statistics:
+        return Icons.bar_chart_rounded;
+      case TopicType.simplification:
+        return Icons.calculate_rounded;
+      case TopicType.simpleInterest:
+        return Icons.payments_rounded;
+      case TopicType.ratioProportion:
+        return Icons.balance_rounded;
       default:
         return Icons.calculate_rounded;
     }
@@ -1065,6 +1153,262 @@ class _TopicDrillSelectionScreenState extends State<TopicDrillSelectionScreen> {
           },
         ];
 
+      case TopicType.train:
+        return [
+          {
+            'level': 'LEVEL 1 • POLES & POSTS',
+            'title': 'Train Crossing Stationary Points',
+            'desc': 'Types I & II: Distance is train length (L). Speed in m/s = km/h × 5/18.',
+            'formula': 'Time = Length of Train / Speed  |  D = L1 + L2 (Platforms)',
+            'trick': '⚡ Zero-Length Shortcut: A pole, man, or signal tree has 0 distance! Only train length counts.',
+          },
+          {
+            'level': 'LEVEL 2 • PLATFORMS & BRIDGES',
+            'title': 'Platforms, Bridges & Tunnels',
+            'desc': 'Type II: Train crossing stationary objects of finite length.',
+            'formula': 'Time = (Train Length + Platform Length) / Train Speed',
+            'trick': '⚡ Platform Diff: When a train crosses two platforms, (L1 − L2) / (T1 − T2) = Speed directly!',
+          },
+          {
+            'level': 'LEVEL 3 • RELATIVE SPEED',
+            'title': 'Two Trains (Same & Opposite Directions)',
+            'desc': 'Types III & IV: Relative speed S1 + S2 (opposite) or S1 − S2 (same).',
+            'formula': 'Opposite: (L1 + L2) / (S1 + S2)  |  Same: (L1 + L2) / (S1 − S2)',
+            'trick': '⚡ Lengths Always Add: (L1 + L2) is ALWAYS positive in numerator, only speeds add or subtract!',
+          },
+          {
+            'level': 'LEVEL 4 • FULL SPRINT (ALL 6 TYPES)',
+            'title': 'All 72 Verified Train PYQs',
+            'desc': 'Complete randomized train speed drill covering all exam patterns.',
+            'formula': 'All 6 Verified Types: Comprehensive Train Mastery',
+            'trick': '⚡ Exam Blitz: Master conversion (5/18 and 18/5) mentally without pen & paper!',
+          },
+        ];
+
+      case TopicType.timeSpeedDistance:
+        return [
+          {
+            'level': 'LEVEL 1 • CONVERSIONS & MOTION',
+            'title': 'Basic Motion & Unit Conversions',
+            'desc': 'Types I, II & III: km/h ↔ m/s conversions and constant speed motion.',
+            'formula': '1 km/h = 5/18 m/s  |  Distance = Speed × Time',
+            'trick': '⚡ Table of 18 & 5: 18 km/h = 5 m/s, 36 km/h = 10 m/s, 54 km/h = 15 m/s, 72 km/h = 20 m/s!',
+          },
+          {
+            'level': 'LEVEL 2 • AVERAGE SPEED & STOPPAGE',
+            'title': 'Average Speed & Stoppage Minutes',
+            'desc': 'Types IV, V & VI: Equal distances, harmonic mean, and stoppage time per hour.',
+            'formula': 'Avg Speed = 2xy / (x + y)  |  Stoppage = (Fast − Slow) / Fast × 60 min',
+            'trick': '⚡ Stoppage Hack: Stoppage per hour is ALWAYS difference in speeds divided by speed without stoppage!',
+          },
+          {
+            'level': 'LEVEL 3 • LATE/EARLY & DISTANCE FORMULA',
+            'title': 'Late vs Early & Proportional Speeds',
+            'desc': 'Types VII, VIII, IX & X: Product over difference distance formula.',
+            'formula': 'D = (S1 × S2 / |S1 − S2|) × (ΔT in hours)',
+            'trick': '⚡ Late/Early Time Delta: (Late + Early) ➔ ADD times. (Late + Late) or (Early + Early) ➔ SUBTRACT!',
+          },
+          {
+            'level': 'LEVEL 4 • FULL SPRINT (ALL 10 TYPES)',
+            'title': 'All 154 Verified TSD PYQs',
+            'desc': 'Complete randomized Time, Speed & Distance PYQ mastery sprint.',
+            'formula': 'All 10 Verified Types: Complete TSD Mastery',
+            'trick': '⚡ Speed Blitz: Solve complex travel problems using inverse speed-time ratio!',
+          },
+        ];
+
+      case TopicType.timeAndWork:
+        return [
+          {
+            'level': 'LEVEL 1 • INDIVIDUAL WORK & LCM',
+            'title': 'Basic Work Units & Joint Working',
+            'desc': 'Types I, II & III: Total work as LCM of individual times.',
+            'formula': 'Total Work = LCM(T1, T2)  |  Efficiency = Work / Time',
+            'trick': '⚡ LCM Method: Never use 1/x fractions! Assume total work = LCM and work in whole integer units.',
+          },
+          {
+            'level': 'LEVEL 2 • LEAVING & ALTERNATE DAYS',
+            'title': 'Leaving Mid-Way & Alternate Working',
+            'desc': 'Types IV, V & VI: Work done before/after departure and 2-day cycles.',
+            'formula': 'Left Days Before: Add imaginary work  |  Left Days After: Subtract completed work',
+            'trick': '⚡ Leaving Before Hack: If person leaves 3 days BEFORE completion, ADD their 3 days work to total!',
+          },
+          {
+            'level': 'LEVEL 3 • MDH FORMULA & WAGES',
+            'title': 'Men, Women, Boys & Wage Division',
+            'desc': 'Types VII, VIII, IX, X & XI: MDH / W chain rule and efficiency wages.',
+            'formula': '(M1 × D1 × H1) / W1 = (M2 × D2 × H2) / W2  |  Wages ∝ Efficiency',
+            'trick': '⚡ MDH Rule: Men, Days, Hours on top; Work (rupees, walls, toys) ALWAYS in denominator!',
+          },
+          {
+            'level': 'LEVEL 4 • FULL SPRINT (ALL 11 TYPES)',
+            'title': 'All 183 Verified Time & Work PYQs',
+            'desc': 'Complete randomized Time & Work speed practice bank.',
+            'formula': 'All 11 Verified Types: Complete Work & Efficiency Mastery',
+            'trick': '⚡ Exam Blitz: Master alternate days and efficiency ratios in 10 seconds!',
+          },
+        ];
+
+      case TopicType.surdsIndices:
+        return [
+          {
+            'level': 'LEVEL 1 • LAWS OF EXPONENTS',
+            'title': 'Product, Quotient & Power of Powers',
+            'desc': 'Type I: Exponent rules a^m × a^n, (a^m)^n and fractional powers.',
+            'formula': 'a^m × a^n = a^(m+n)  |  a^m / a^n = a^(m−n)  |  a^(−n) = 1/a^n',
+            'trick': '⚡ Base Equivalence: When bases are equal (a^x = a^y), powers must be equal (x = y)!',
+          },
+          {
+            'level': 'LEVEL 2 • INFINITE RADICALS',
+            'title': 'Infinite Nested Surds',
+            'desc': 'Type I: √(x√(x√(x...))) and √(x + √(x + √(x...))).',
+            'formula': '√(x√(x...)) = x  |  √(x + √(x...)) = consecutive factors larger factor',
+            'trick': '⚡ Consecutive Factor Hack: For √(12 + √(12...)), factor 12 = 3 × 4. Plus gives 4, minus gives 3!',
+          },
+          {
+            'level': 'LEVEL 3 • COMPARISON & RATIONALIZATION',
+            'title': 'Comparing Surds & Conjugate Rationalization',
+            'desc': 'Type II: LCM of radical indices and (√a − √b) conjugate multiplier.',
+            'formula': 'LCM of roots  |  1 / (√a + √b) = (√a − √b) / (a − b)',
+            'trick': '⚡ Surd Comparison: Equalize radical orders by taking LCM of root degrees (2, 3, 4, 6)!',
+          },
+          {
+            'level': 'LEVEL 4 • FULL SPRINT (ALL 43 PYQS)',
+            'title': 'All 43 Verified Surds & Indices PYQs',
+            'desc': 'Complete surds, powers, and infinite radicals mastery drill.',
+            'formula': 'Complete Surds & Indices Bank',
+            'trick': '⚡ Speed Blitz: Spot difference of squares in denominator for instant rationalization!',
+          },
+        ];
+
+      case TopicType.statistics:
+        return [
+          {
+            'level': 'LEVEL 1 • RANGE & MEAN',
+            'title': 'Range, Arithmetic Mean & Weighted Mean',
+            'desc': 'Types I & II: Spread and central tendency of raw and frequency data.',
+            'formula': 'Range = Maximum − Minimum  |  Mean (X̄) = Σx / n',
+            'trick': '⚡ Range Speed Hack: Scan only highest and lowest numbers, ignore everything in between!',
+          },
+          {
+            'level': 'LEVEL 2 • MEDIAN & MODE',
+            'title': 'Ordered Median & Highest Frequency Mode',
+            'desc': 'Types III & IV: Positional middle value and most repeated observation.',
+            'formula': 'Odd n: ((n+1)/2)th term  |  Even n: Average of (n/2)th and (n/2 + 1)th terms',
+            'trick': '⚡ Median Order: Always sort observations in ascending order first before counting!',
+          },
+          {
+            'level': 'LEVEL 3 • EMPIRICAL RELATION & VARIANCE',
+            'title': 'Mode = 3 Median − 2 Mean & Standard Deviation',
+            'desc': 'Types V, VI, VII & VIII: Karl Pearson empirical relation and dispersion.',
+            'formula': 'Mode = 3 Median − 2 Mean  |  Variance = Σ(x − X̄)² / n  |  SD (σ) = √Variance',
+            'trick': '⚡ Empirical 3-2-1 Hook: Mode (4 letters) = 3 Median (6 letters) − 2 Mean (4 letters)!',
+          },
+          {
+            'level': 'LEVEL 4 • FULL SPRINT (ALL 8 TYPES)',
+            'title': 'All 86 Verified Statistics PYQs',
+            'desc': 'Complete randomized statistics drill with all SSC/Railway patterns.',
+            'formula': 'All 8 Verified Types: Complete Statistics Mastery',
+            'trick': '⚡ Exam Blitz: Direct substitution in Mode = 3M − 2X̄ solves 90% of exam questions in 5s!',
+          },
+        ];
+
+      case TopicType.simplification:
+        return [
+          {
+            'level': 'LEVEL 1 • VBODMAS ORDER',
+            'title': 'Vinculum & Standard Operator Precedence',
+            'desc': 'Types I & II: V-B-O-D-M-A-S strictly from left to right.',
+            'formula': 'V (Bar) ➔ B (Brackets) ➔ O (Of / Orders) ➔ D (÷) ➔ M (×) ➔ A (+) ➔ S (−)',
+            'trick': '⚡ Vinculum First: Bar bracket (a − b) above numbers MUST be calculated before any minus signs!',
+          },
+          {
+            'level': 'LEVEL 2 • NESTED BRACKETS & FRACTIONS',
+            'title': 'Nested (), {}, [] & Continued Fractions',
+            'desc': 'Types III & IV: Inside-out evaluation and ladder fractions 1/(1 + 1/x).',
+            'formula': 'Evaluate () round ➔ {} curly ➔ [] square brackets',
+            'trick': '⚡ Ladder Shortcut: Start at bottom-most step of continued fraction and invert upward!',
+          },
+          {
+            'level': 'LEVEL 3 • ALGEBRAIC IDENTITIES IN ARITHMETIC',
+            'title': 'Identities (a³+b³, a³−b³, (a+b)²−(a−b)²)',
+            'desc': 'Types V, VI & VII: Large number cancellation through algebra.',
+            'formula': '(a³ + b³) / (a² − ab + b²) = a + b  |  (a + b)² − (a − b)² = 4ab',
+            'trick': '⚡ Pattern Spotting: Never multiply three-digit decimals! Always recognize algebraic cancellation.',
+          },
+          {
+            'level': 'LEVEL 4 • FULL SPRINT (ALL 7 TYPES)',
+            'title': 'All 83 Verified Simplification PYQs',
+            'desc': 'Complete randomized simplification & VBODMAS speed test.',
+            'formula': 'All 7 Verified Types: Complete VBODMAS Mastery',
+            'trick': '⚡ Speed Blitz: Calculate division and multiplication simultaneously left-to-right!',
+          },
+        ];
+
+      case TopicType.simpleInterest:
+        return [
+          {
+            'level': 'LEVEL 1 • DIRECT SI & AMOUNT',
+            'title': 'Core SI = PRT / 100 & Amount Formula',
+            'desc': 'Types I, II & III: Principal, rate percent per annum, and total amount.',
+            'formula': 'SI = (P × R × T) / 100  |  Amount = P + SI = P(1 + RT/100)',
+            'trick': '⚡ Effective Rate: SI is purely linear! R% for T years = (R × T)% of Principal.',
+          },
+          {
+            'level': 'LEVEL 2 • TIMES SUM PATTERNS',
+            'title': 'Sum Becomes "n Times" in T Years',
+            'desc': 'Types IV, V & VI: Money doubles, triples, or becomes n times.',
+            'formula': 'R = (n − 1) / T × 100%  |  T = (n − 1) / R × 100',
+            'trick': '⚡ n − 1 Hack: If sum triples (3x), Interest is 2x! Rate = 2 / T × 100%.',
+          },
+          {
+            'level': 'LEVEL 3 • RATE CHANGES & SPLIT PRINCIPAL',
+            'title': 'Rate Variations & Equal Amount Schemes',
+            'desc': 'Types VII, VIII, IX & X: Delta R increases and splitting P into parts.',
+            'formula': 'ΔSI = P × ΔR × T / 100  |  P1 : P2 = (1 / R1·T1) : (1 / R2·T2)',
+            'trick': '⚡ Rate Diff Trick: Never compute two separate SIs! Just multiply P by difference in rates.',
+          },
+          {
+            'level': 'LEVEL 4 • FULL SPRINT (ALL 10 TYPES)',
+            'title': 'All 138 Verified Simple Interest PYQs',
+            'desc': 'Complete randomized SI practice bank covering all competitive patterns.',
+            'formula': 'All 10 Verified Types: Complete Simple Interest Mastery',
+            'trick': '⚡ Exam Blitz: Linear interest allows instant ratio breakdown without algebra!',
+          },
+        ];
+
+      case TopicType.ratioProportion:
+        return [
+          {
+            'level': 'LEVEL 1 • COMBINING RATIOS (A:B:C:D)',
+            'title': 'Combining Split Ratios & Continued Proportions',
+            'desc': 'Types I & II: Merging A:B, B:C and C:D into single continuous ratio.',
+            'formula': 'A:B = a:b, B:C = c:d ➔ A:B:C = (a·c) : (b·c) : (b·d)',
+            'trick': '⚡ N-Method: Multiply downwards (a×c), cross (b×c), downwards (b×d) for instant A:B:C!',
+          },
+          {
+            'level': 'LEVEL 2 • PROPORTIONALS (MEAN, 3RD, 4TH)',
+            'title': 'Mean, Third & Fourth Proportional',
+            'desc': 'Types III, IV & V: Continued proportions and geometric extremes.',
+            'formula': 'Mean = √(a · b)  |  Third = b² / a  |  Fourth = (b · c) / a',
+            'trick': '⚡ Direct Formulas: Mean Proportional is square root of product; 3rd is square of second ÷ first!',
+          },
+          {
+            'level': 'LEVEL 3 • COINS & INCOME-EXPENDITURE',
+            'title': 'Coins in Bag & Cross Multiplication Method',
+            'desc': 'Types VI, VII & VIII: Value ratios and income − expenditure = savings.',
+            'formula': 'Total Coins Value = Σ(Count Ratio × Coin Value)  |  Cross Multiplication',
+            'trick': '⚡ Coin Unit Value: Multiply ratio of coins by rupee value (₹1=1, 50p=0.5, 25p=0.25) to get value units!',
+          },
+          {
+            'level': 'LEVEL 4 • FULL SPRINT (ALL 8 TYPES)',
+            'title': 'All 142 Verified Ratio & Proportion PYQs',
+            'desc': 'Complete randomized Ratio & Proportion PYQ mastery sprint.',
+            'formula': 'All 8 Verified Types: Complete Ratio Mastery',
+            'trick': '⚡ Speed Blitz: Solve income-savings problems via cross multiplication in under 15 seconds!',
+          },
+        ];
+
       default:
         return [
           {
@@ -1154,6 +1498,30 @@ class _TopicDrillSelectionScreenState extends State<TopicDrillSelectionScreen> {
 
       case TopicType.discount:
         return _getDiscountCategoryQuestions(categoryIndex, count);
+
+      case TopicType.train:
+        return _getTrainCategoryQuestions(categoryIndex, count);
+
+      case TopicType.timeSpeedDistance:
+        return _getTimeSpeedDistanceCategoryQuestions(categoryIndex, count);
+
+      case TopicType.timeAndWork:
+        return _getTimeWorkCategoryQuestions(categoryIndex, count);
+
+      case TopicType.surdsIndices:
+        return _getSurdsIndicesCategoryQuestions(categoryIndex, count);
+
+      case TopicType.statistics:
+        return _getStatisticsCategoryQuestions(categoryIndex, count);
+
+      case TopicType.simplification:
+        return _getSimplificationCategoryQuestions(categoryIndex, count);
+
+      case TopicType.simpleInterest:
+        return _getSimpleInterestCategoryQuestions(categoryIndex, count);
+
+      case TopicType.ratioProportion:
+        return _getRatioProportionCategoryQuestions(categoryIndex, count);
 
       default:
         return DynamicQuestionEngine.generateUniqueQuestions(type: widget.type, count: count);
@@ -1463,6 +1831,134 @@ class _TopicDrillSelectionScreenState extends State<TopicDrillSelectionScreen> {
       pool = List<QuestionModel>.from(ProbabilityPyqData.allQuestions);
     }
     if (pool.isEmpty) pool = List<QuestionModel>.from(ProbabilityPyqData.allQuestions);
+    pool.shuffle();
+    return pool.take(count).toList();
+  }
+
+  List<QuestionModel> _getTrainCategoryQuestions(int categoryIndex, int count) {
+    List<QuestionModel> pool;
+    if (categoryIndex == 0) {
+      pool = TrainPyqData.allQuestions.where((q) => q.topicId == 'type_i' || q.topicId == 'type_ii').toList();
+    } else if (categoryIndex == 1) {
+      pool = TrainPyqData.allQuestions.where((q) => q.topicId == 'type_iii' || q.topicId == 'type_iv').toList();
+    } else if (categoryIndex == 2) {
+      pool = TrainPyqData.allQuestions.where((q) => q.topicId == 'type_v' || q.topicId == 'type_vi').toList();
+    } else {
+      pool = List<QuestionModel>.from(TrainPyqData.allQuestions);
+    }
+    if (pool.isEmpty) pool = List<QuestionModel>.from(TrainPyqData.allQuestions);
+    pool.shuffle();
+    return pool.take(count).toList();
+  }
+
+  List<QuestionModel> _getTimeSpeedDistanceCategoryQuestions(int categoryIndex, int count) {
+    List<QuestionModel> pool;
+    if (categoryIndex == 0) {
+      pool = TimeSpeedDistancePyqData.allQuestions.where((q) => q.topicId == 'type_i' || q.topicId == 'type_ii' || q.topicId == 'type_iii').toList();
+    } else if (categoryIndex == 1) {
+      pool = TimeSpeedDistancePyqData.allQuestions.where((q) => q.topicId == 'type_iv' || q.topicId == 'type_v' || q.topicId == 'type_vi').toList();
+    } else if (categoryIndex == 2) {
+      pool = TimeSpeedDistancePyqData.allQuestions.where((q) => q.topicId == 'type_vii' || q.topicId == 'type_viii' || q.topicId == 'type_ix' || q.topicId == 'type_x').toList();
+    } else {
+      pool = List<QuestionModel>.from(TimeSpeedDistancePyqData.allQuestions);
+    }
+    if (pool.isEmpty) pool = List<QuestionModel>.from(TimeSpeedDistancePyqData.allQuestions);
+    pool.shuffle();
+    return pool.take(count).toList();
+  }
+
+  List<QuestionModel> _getTimeWorkCategoryQuestions(int categoryIndex, int count) {
+    List<QuestionModel> pool;
+    if (categoryIndex == 0) {
+      pool = TimeWorkPyqData.allQuestions.where((q) => q.topicId == 'type_i' || q.topicId == 'type_ii' || q.topicId == 'type_iii').toList();
+    } else if (categoryIndex == 1) {
+      pool = TimeWorkPyqData.allQuestions.where((q) => q.topicId == 'type_iv' || q.topicId == 'type_v' || q.topicId == 'type_vi').toList();
+    } else if (categoryIndex == 2) {
+      pool = TimeWorkPyqData.allQuestions.where((q) => q.topicId == 'type_vii' || q.topicId == 'type_viii' || q.topicId == 'type_ix' || q.topicId == 'type_x' || q.topicId == 'type_xi').toList();
+    } else {
+      pool = List<QuestionModel>.from(TimeWorkPyqData.allQuestions);
+    }
+    if (pool.isEmpty) pool = List<QuestionModel>.from(TimeWorkPyqData.allQuestions);
+    pool.shuffle();
+    return pool.take(count).toList();
+  }
+
+  List<QuestionModel> _getSurdsIndicesCategoryQuestions(int categoryIndex, int count) {
+    List<QuestionModel> pool;
+    if (categoryIndex == 0) {
+      pool = SurdsIndicesPyqData.allQuestions.where((q) => q.topicId == 'type_i').toList();
+    } else if (categoryIndex == 1) {
+      pool = SurdsIndicesPyqData.allQuestions.where((q) => q.topicId == 'type_ii').toList();
+    } else if (categoryIndex == 2) {
+      pool = SurdsIndicesPyqData.allQuestions.where((q) => q.topicId == 'type_i' || q.topicId == 'type_ii').toList();
+    } else {
+      pool = List<QuestionModel>.from(SurdsIndicesPyqData.allQuestions);
+    }
+    if (pool.isEmpty) pool = List<QuestionModel>.from(SurdsIndicesPyqData.allQuestions);
+    pool.shuffle();
+    return pool.take(count).toList();
+  }
+
+  List<QuestionModel> _getStatisticsCategoryQuestions(int categoryIndex, int count) {
+    List<QuestionModel> pool;
+    if (categoryIndex == 0) {
+      pool = StatisticsPyqData.allQuestions.where((q) => q.topicId == 'type_i' || q.topicId == 'type_ii').toList();
+    } else if (categoryIndex == 1) {
+      pool = StatisticsPyqData.allQuestions.where((q) => q.topicId == 'type_iii' || q.topicId == 'type_iv').toList();
+    } else if (categoryIndex == 2) {
+      pool = StatisticsPyqData.allQuestions.where((q) => q.topicId == 'type_v' || q.topicId == 'type_vi' || q.topicId == 'type_vii' || q.topicId == 'type_viii').toList();
+    } else {
+      pool = List<QuestionModel>.from(StatisticsPyqData.allQuestions);
+    }
+    if (pool.isEmpty) pool = List<QuestionModel>.from(StatisticsPyqData.allQuestions);
+    pool.shuffle();
+    return pool.take(count).toList();
+  }
+
+  List<QuestionModel> _getSimplificationCategoryQuestions(int categoryIndex, int count) {
+    List<QuestionModel> pool;
+    if (categoryIndex == 0) {
+      pool = SimplificationPyqData.allQuestions.where((q) => q.topicId == 'type_i' || q.topicId == 'type_ii').toList();
+    } else if (categoryIndex == 1) {
+      pool = SimplificationPyqData.allQuestions.where((q) => q.topicId == 'type_iii' || q.topicId == 'type_iv').toList();
+    } else if (categoryIndex == 2) {
+      pool = SimplificationPyqData.allQuestions.where((q) => q.topicId == 'type_v' || q.topicId == 'type_vi' || q.topicId == 'type_vii').toList();
+    } else {
+      pool = List<QuestionModel>.from(SimplificationPyqData.allQuestions);
+    }
+    if (pool.isEmpty) pool = List<QuestionModel>.from(SimplificationPyqData.allQuestions);
+    pool.shuffle();
+    return pool.take(count).toList();
+  }
+
+  List<QuestionModel> _getSimpleInterestCategoryQuestions(int categoryIndex, int count) {
+    List<QuestionModel> pool;
+    if (categoryIndex == 0) {
+      pool = SimpleInterestPyqData.allQuestions.where((q) => q.topicId == 'type_i' || q.topicId == 'type_ii' || q.topicId == 'type_iii').toList();
+    } else if (categoryIndex == 1) {
+      pool = SimpleInterestPyqData.allQuestions.where((q) => q.topicId == 'type_iv' || q.topicId == 'type_v' || q.topicId == 'type_vi').toList();
+    } else if (categoryIndex == 2) {
+      pool = SimpleInterestPyqData.allQuestions.where((q) => q.topicId == 'type_vii' || q.topicId == 'type_viii' || q.topicId == 'type_ix' || q.topicId == 'type_x').toList();
+    } else {
+      pool = List<QuestionModel>.from(SimpleInterestPyqData.allQuestions);
+    }
+    if (pool.isEmpty) pool = List<QuestionModel>.from(SimpleInterestPyqData.allQuestions);
+    pool.shuffle();
+    return pool.take(count).toList();
+  }
+
+  List<QuestionModel> _getRatioProportionCategoryQuestions(int categoryIndex, int count) {
+    List<QuestionModel> pool;
+    if (categoryIndex == 0) {
+      pool = RatioProportionPyqData.allQuestions.where((q) => q.topicId == 'type_i' || q.topicId == 'type_ii').toList();
+    } else if (categoryIndex == 1) {
+      pool = RatioProportionPyqData.allQuestions.where((q) => q.topicId == 'type_iii' || q.topicId == 'type_iv' || q.topicId == 'type_v').toList();
+    } else if (categoryIndex == 2) {
+      pool = RatioProportionPyqData.allQuestions.where((q) => q.topicId == 'type_vi' || q.topicId == 'type_vii' || q.topicId == 'type_viii').toList();
+    } else {
+      pool = List<QuestionModel>.from(RatioProportionPyqData.allQuestions);
+    }
+    if (pool.isEmpty) pool = List<QuestionModel>.from(RatioProportionPyqData.allQuestions);
     pool.shuffle();
     return pool.take(count).toList();
   }

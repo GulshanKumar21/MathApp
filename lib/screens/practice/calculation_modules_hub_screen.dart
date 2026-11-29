@@ -53,6 +53,14 @@ class _CalculationModulesHubScreenState extends State<CalculationModulesHubScree
     'P & C',
     'Pipe & Cistern',
     'Probability',
+    'Train',
+    'Time & Distance',
+    'Time & Work',
+    'Surds & Indices',
+    'Statistics',
+    'Simplification',
+    'Simple Interest',
+    'Ratio & Proportion',
   ];
 
   @override
@@ -225,6 +233,30 @@ class _CalculationModulesHubScreenState extends State<CalculationModulesHubScree
     }
     if (_selectedCategory == 'Probability') {
       return allTopics.where((t) => t.type == TopicType.probability).toList();
+    }
+    if (_selectedCategory == 'Train') {
+      return allTopics.where((t) => t.type == TopicType.train).toList();
+    }
+    if (_selectedCategory == 'Time & Distance') {
+      return allTopics.where((t) => t.type == TopicType.timeSpeedDistance).toList();
+    }
+    if (_selectedCategory == 'Time & Work') {
+      return allTopics.where((t) => t.type == TopicType.timeAndWork).toList();
+    }
+    if (_selectedCategory == 'Surds & Indices') {
+      return allTopics.where((t) => t.type == TopicType.surdsIndices).toList();
+    }
+    if (_selectedCategory == 'Statistics') {
+      return allTopics.where((t) => t.type == TopicType.statistics).toList();
+    }
+    if (_selectedCategory == 'Simplification') {
+      return allTopics.where((t) => t.type == TopicType.simplification).toList();
+    }
+    if (_selectedCategory == 'Simple Interest') {
+      return allTopics.where((t) => t.type == TopicType.simpleInterest).toList();
+    }
+    if (_selectedCategory == 'Ratio & Proportion') {
+      return allTopics.where((t) => t.type == TopicType.ratioProportion).toList();
     }
     return allTopics;
   }
@@ -610,7 +642,15 @@ class _CalculationModulesHubScreenState extends State<CalculationModulesHubScree
                           topic.type == TopicType.partnership ||
                           topic.type == TopicType.permutationCombination ||
                           topic.type == TopicType.pipeCistern ||
-                          topic.type == TopicType.probability) {
+                          topic.type == TopicType.probability ||
+                          topic.type == TopicType.train ||
+                          topic.type == TopicType.timeSpeedDistance ||
+                          topic.type == TopicType.timeAndWork ||
+                          topic.type == TopicType.surdsIndices ||
+                          topic.type == TopicType.statistics ||
+                          topic.type == TopicType.simplification ||
+                          topic.type == TopicType.simpleInterest ||
+                          topic.type == TopicType.ratioProportion) {
                         Navigator.push(
                           context,
                           MaterialPageRoute(
@@ -717,6 +757,22 @@ class _CalculationModulesHubScreenState extends State<CalculationModulesHubScree
         return const Color(0xFF0EA5E9);
       case TopicType.probability:
         return const Color(0xFFA855F7);
+      case TopicType.train:
+        return const Color(0xFFF43F5E); // Rose
+      case TopicType.timeSpeedDistance:
+        return const Color(0xFF3B82F6); // Blue
+      case TopicType.timeAndWork:
+        return const Color(0xFF10B981); // Emerald
+      case TopicType.surdsIndices:
+        return const Color(0xFFF97316); // Orange
+      case TopicType.statistics:
+        return const Color(0xFFE11D48); // Crimson
+      case TopicType.simplification:
+        return const Color(0xFF06B6D4); // Cyan
+      case TopicType.simpleInterest:
+        return const Color(0xFFEAB308); // Amber
+      case TopicType.ratioProportion:
+        return const Color(0xFF8B5CF6); // Purple
       case TopicType.custom:
         return const Color(0xFF06B6D4);
     }
@@ -786,6 +842,22 @@ class _CalculationModulesHubScreenState extends State<CalculationModulesHubScree
         return Icons.water_drop_rounded;
       case TopicType.probability:
         return Icons.casino_rounded;
+      case TopicType.train:
+        return Icons.train_rounded;
+      case TopicType.timeSpeedDistance:
+        return Icons.speed_rounded;
+      case TopicType.timeAndWork:
+        return Icons.engineering_rounded;
+      case TopicType.surdsIndices:
+        return Icons.square_foot_rounded;
+      case TopicType.statistics:
+        return Icons.bar_chart_rounded;
+      case TopicType.simplification:
+        return Icons.calculate_rounded;
+      case TopicType.simpleInterest:
+        return Icons.payments_rounded;
+      case TopicType.ratioProportion:
+        return Icons.balance_rounded;
       case TopicType.custom:
         return Icons.calculate_rounded;
     }

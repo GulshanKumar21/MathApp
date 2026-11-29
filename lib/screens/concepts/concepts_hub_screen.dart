@@ -138,6 +138,8 @@ class _ConceptsHubScreenState extends State<ConceptsHubScreen> {
         return const Color(0xFF10B981); // Emerald Green
       case ConceptPillar.coordinateGeometry:
         return const Color(0xFF6366F1); // Indigo / Violet
+      case ConceptPillar.statistics:
+        return const Color(0xFFE11D48); // Rose Crimson
     }
   }
 
@@ -169,6 +171,8 @@ class _ConceptsHubScreenState extends State<ConceptsHubScreen> {
         return Icons.tag_rounded;
       case ConceptPillar.coordinateGeometry:
         return Icons.timeline_rounded;
+      case ConceptPillar.statistics:
+        return Icons.bar_chart_rounded;
     }
   }
 
@@ -901,6 +905,8 @@ class _ConceptsHubScreenState extends State<ConceptsHubScreen> {
         return 'संख्या पद्धति';
       case ConceptPillar.coordinateGeometry:
         return 'निर्देशांक ज्यामिति';
+      case ConceptPillar.statistics:
+        return 'सांख्यिकी';
     }
   }
 

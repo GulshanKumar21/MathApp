@@ -32,6 +32,14 @@ enum TopicType {
   permutationCombination, // 🎲 Permutation & Combination (2 Types, 34 Verified PYQs)
   pipeCistern, // 🚰 Pipe & Cistern (6 Types, 81 Verified PYQs)
   probability, // 🎯 Probability (7 Types, 79 Verified PYQs)
+  train, // 🚂 Train (6 Types, 72 Verified PYQs)
+  timeSpeedDistance, // ⏱️ Time Speed & Distance (10 Types, 154 Verified PYQs)
+  timeAndWork, // ⏳ Time & Work (11 Types, 183 Verified PYQs)
+  surdsIndices, // 📐 Surds & Indices (2 Types, 43 Verified PYQs)
+  statistics, // 📊 Statistics (8 Types, 86 Verified PYQs)
+  simplification, // 🔢 Simplification (7 Types, 83 Verified PYQs)
+  simpleInterest, // 💵 Simple Interest (10 Types, 138 Verified PYQs)
+  ratioProportion, // ⚖️ Ratio & Proportion (8 Types, 142 Verified PYQs)
   custom,
 }
 
