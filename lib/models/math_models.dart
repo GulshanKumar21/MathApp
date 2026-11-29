@@ -78,23 +78,23 @@ class QuestionModel {
         explanation = formatMathSuperscripts(explanation),
         examBadge = _extractExamBadge(prompt, examBadge);
 
-  /// Converts common mathematical notation shortcuts (e.g. 28^2, cm2, sin2 30°)
+  /// Converts common mathematical notation shortcuts (e.g. 28², cm², sin² 30°)
   /// into proper unicode mathematical superscripts (28², cm², sin² 30°).
   static String formatMathSuperscripts(String raw) {
     if (raw.isEmpty) return raw;
     var s = raw;
 
-    // Caret powers: 28^2 -> 28², 10^3 -> 10³, x^4 -> x⁴, ^n -> ⁿ
+    // Caret powers: 28² -> 28², 10³ -> 10³, x⁴ -> x⁴, ^n -> ⁿ
     s = s.replaceAll(RegExp(r'\^2\b'), '²');
     s = s.replaceAll(RegExp(r'\^3\b'), '³');
     s = s.replaceAll(RegExp(r'\^4\b'), '⁴');
     s = s.replaceAll(RegExp(r'\^n\b'), 'ⁿ');
 
-    // Units: cm2 -> cm², m2 -> m², cm3 -> cm³, m3 -> m³, km2 -> km², mm2 -> mm²
+    // Units: cm² -> cm², m² -> m², cm³ -> cm³, m³ -> m³, km² -> km², mm² -> mm²
     s = s.replaceAll(RegExp(r'\b(cm|m|km|mm)2\b'), r'$1²');
     s = s.replaceAll(RegExp(r'\b(cm|m|km|mm)3\b'), r'$1³');
 
-    // Trig powers: sin2 -> sin², cos2 -> cos², tan2 -> tan², sec2 -> sec², cosec2 -> cosec², cot2 -> cot²
+    // Trig powers: sin² -> sin², cos² -> cos², tan² -> tan², sec² -> sec², cosec² -> cosec², cot² -> cot²
     s = s.replaceAll(RegExp(r'\b(sin|cos|tan|sec|cosec|cot)2\b'), r'$1²');
     s = s.replaceAll(RegExp(r'\b(sin|cos|tan|sec|cosec|cot)3\b'), r'$1³');
 
@@ -126,6 +126,21 @@ class QuestionModel {
     s = s.replaceAll('112 − 2(28)', '11² − 2(28)');
     s = s.replaceAll('72 + 2(18)', '7² + 2(18)');
     s = s.replaceAll('92 + 52', '9² + 5²');
+    s = s.replaceAll('6 × 102 = 600', '6 × 10² = 600');
+    s = s.replaceAll('202 − 122', '20² − 12²');
+    s = s.replaceAll('102 + 242 = 676', '10² + 24² = 676');
+    s = s.replaceAll('142 + 482 =', '14² + 48² =');
+    s = s.replaceAll('402 + 92 =', '40² + 9² =');
+    s = s.replaceAll('02 = a²', '0² = a²');
+    s = s.replaceAll('9yd2 =', '9yd² =');
+    s = s.replaceAll('d2 + TSA', 'd² + TSA');
+
+    // Variables with power digits
+    s = s.replaceAll(RegExp(r'\b([abcxyzpdhklrqsR])2\b'), r'$1²');
+    s = s.replaceAll(RegExp(r'\b([abcxyzpdhklrqsR])3\b'), r'$1³');
+    s = s.replaceAll(RegExp(r'\b([abcxyzpdhklrqsR])4\b'), r'$1⁴');
+    s = s.replaceAll(RegExp(r'\b([αβγθ])2\b'), r'$1²');
+    s = s.replaceAll(RegExp(r'\b([αβγθ])3\b'), r'$1³');
 
     return s;
   }
@@ -666,5 +681,11 @@ class RevisionItemModel {
     );
   }
 }
+
+/// Utility for clean mathematical typography and formatting across screens.
+class MathTextFormatter {
+  static String formatPowers(String text) => QuestionModel.formatMathSuperscripts(text);
+}
+
 
 

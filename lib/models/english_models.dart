@@ -307,11 +307,11 @@ class BlackbookHomonymPair {
       hindi1: (j['h1'] ?? '').toString(),
       word2: (j['w2'] ?? '').toString(),
       pos2: (j['p2'] ?? 'N.').toString(),
-      meaning2: (j['m2'] ?? '').toString(),
+      meaning2: (j['m²'] ?? '').toString(),
       hindi2: (j['h2'] ?? '').toString(),
       word3: j['w3']?.toString(),
       pos3: j['p3']?.toString(),
-      meaning3: j['m3']?.toString(),
+      meaning3: j['m³']?.toString(),
       hindi3: j['h3']?.toString(),
       repetitionCount: (j['rep'] as num?)?.toInt() ?? 2,
     );

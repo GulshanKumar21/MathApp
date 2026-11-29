@@ -1313,6 +1313,27 @@ class DiagramStepInfo {
             examTip: 'Distance moved x = h(cot θ₁ − cot θ₂)! [SSC CGL Tier-II 10-second rule]',
           ),
         ];
+      case 'geometry':
+        return const [
+          DiagramStepInfo(
+            title: 'Geometric Structure & Vertices',
+            descriptionHindi: 'Triangle ke vertices aur base lines construct karte hain.',
+            descriptionEnglish: 'Construct vertices and foundational reference lines.',
+            examTip: 'Check vertex coordinates and angle boundaries before applying theorems.',
+          ),
+          DiagramStepInfo(
+            title: 'Incircle & Circumcircle Centres',
+            descriptionHindi: 'Incenter (Angle bisectors) aur Circumcenter (Perpendicular bisectors) locate karte hain.',
+            descriptionEnglish: 'Locate Incenter (angle bisectors) and Circumcenter (perpendicular bisectors).',
+            examTip: 'Angle at Incenter = 90° + A/2; Angle at Circumcenter = 2A!',
+          ),
+          DiagramStepInfo(
+            title: 'Radii Relationships & Exam Shortcuts',
+            descriptionHindi: 'Inradius r = Δ/s aur Circumradius R = abc/(4Δ) apply karte hain.',
+            descriptionEnglish: 'Apply Inradius r = Δ/s and Circumradius R = abc/(4Δ).',
+            examTip: 'Distance between Incenter and Circumcenter d² = R² − 2Rr [Euler Theorem]!',
+          ),
+        ];
       default:
         return const [
           DiagramStepInfo(
@@ -2056,6 +2077,9 @@ class _GeometryVectorPainter extends CustomPainter {
         break;
       case 'height_distance':
         _drawHeightAndDistance(canvas, size, step: currentStep);
+        break;
+      case 'geometry':
+        _drawIncenterCircumcenter(canvas, size, step: currentStep);
         break;
       default:
         _drawParallelLinesTransversal(canvas, size, step: currentStep);

@@ -774,7 +774,10 @@ class _PracticeQuizScreenState extends State<PracticeQuizScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Problem: ${currentQ.prompt}', style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: AppTheme.cyan)),
+                    Text(
+                      'Problem: ${MathTextFormatter.formatPowers(currentQ.prompt.replaceAll(RegExp(r'^\s*\[[^\]]+\]\s*'), ''))}',
+                      style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: AppTheme.cyan),
+                    ),
                     const SizedBox(height: 8),
                     Text(trick, style: const TextStyle(fontSize: 13.5, color: Colors.white70, height: 1.4)),
                   ],
@@ -1244,7 +1247,7 @@ class _PracticeQuizScreenState extends State<PracticeQuizScreen> {
           'trick': '⚡ Key Coordinate Formulas:\n'
               '• Distance = √((x2 − x1)² + (y2 − y1)²).\n'
               '• Section Formula (internal m:n): ((mx2+nx1)/(m+n), (my2+ny1)/(m+n)).\n'
-              '• Slope m = (y2 − y1) / (x2 − x1). Perpendicular lines have m1 × m2 = −1.\n'
+              '• Slope m = (y2 − y1) / (x2 − x1). Perpendicular lines have m1 × m² = −1.\n'
               '• Area of Triangle = ½ |x1(y2 − y3) + x2(y3 − y1) + x3(y1 − y2)|.',
         };
       case TopicType.linearCircularRace:
@@ -1768,7 +1771,7 @@ class _PracticeQuizScreenState extends State<PracticeQuizScreen> {
                       children: [
                         Flexible(
                           child: Text(
-                            currentQ.prompt,
+                            MathTextFormatter.formatPowers(currentQ.prompt.replaceAll(RegExp(r'^\s*\[[^\]]+\]\s*'), '')),
                             textAlign: TextAlign.center,
                             style: TextStyle(
                               fontSize: currentQ.prompt.length > 90

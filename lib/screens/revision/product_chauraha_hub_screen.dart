@@ -366,7 +366,7 @@ class _ProductChaurahaHubScreenState extends State<ProductChaurahaHubScreen>
         scrollDirection: Axis.horizontal,
         physics: const BouncingScrollPhysics(),
         itemCount: list.length,
-        separatorBuilder: (_, __) => const SizedBox(width: 8),
+        separatorBuilder: (context, index) => const SizedBox(width: 8),
         itemBuilder: (context, idx) {
           final item = list[idx];
           final isSelected = _selectedChaurahaIndex == idx;

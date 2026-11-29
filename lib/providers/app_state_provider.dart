@@ -1358,8 +1358,8 @@ class AppStateProvider extends ChangeNotifier {
   List<TopicModel> get topics => _topics;
 
   // Stats
-  int get totalQuestionsAttempted => _history.fold(0, (sum, item) => sum + item.totalQuestions);
-  int get totalCorrectAnswers => _history.fold(0, (sum, item) => sum + item.correctCount);
+  int get totalQuestionsAttempted => _history.fold(0, (total, item) => total + item.totalQuestions);
+  int get totalCorrectAnswers => _history.fold(0, (total, item) => total + item.correctCount);
   double get overallAccuracy => totalQuestionsAttempted == 0
       ? 0.0
       : (totalCorrectAnswers / totalQuestionsAttempted) * 100;

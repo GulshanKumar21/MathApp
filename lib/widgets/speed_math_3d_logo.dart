@@ -98,7 +98,7 @@ class _SpeedMath3DLogoState extends State<SpeedMath3DLogo> with SingleTickerProv
               width: s,
               height: s,
               fit: BoxFit.cover,
-              errorBuilder: (_, __, ___) => CustomPaint(
+              errorBuilder: (context, error, stackTrace) => CustomPaint(
                 size: Size(s * 0.72, s * 0.72),
                 painter: _Math3DCrestPainter(),
               ),

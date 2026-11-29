@@ -650,7 +650,7 @@ class _InteractiveVedicSimulatorScreenState extends State<InteractiveVedicSimula
         if (!endsIn5)
           _stepData('!', '⚠️ Note: $a does not end in 5', [
             'This shortcut applies strictly to numbers ending in 5 (e.g. 15, 25, 35, 65, 85...).',
-            'Showing the step-by-step breakdown for ${baseNum}² instead:',
+            'Showing the step-by-step breakdown for $baseNum² instead:',
           ]),
         _stepData('1', 'Multiply the leading digit by the next integer:', [
           '• Leading digit = $tens',

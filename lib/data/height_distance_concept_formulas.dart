@@ -513,7 +513,7 @@ class HeightDistanceConceptFormulas {
           prompt: 'From two points at distances a and b on the same line, the angles of\nelevation are complementary. If a = 18 m and h = 12 m, find b.\nएक ही रेखा पर a और b दूरी पर स्थित दो बिंदुओं से उन्नयन कोण पूरक हैं। यदि a = 18 मीटर और h = 12 मीटर है, तो b ज्ञात\nकीजिए।',
           options: ['6 m', '8 m', '9 m', '10 m'],
           correctAnswer: '8 m',
-          explanation: 'Solution / हल: h2 = ab ⇒ 144 = 18b ⇒ b = 8 m. Ans: (B)',
+          explanation: 'Solution / हल: h² = ab ⇒ 144 = 18b ⇒ b = 8 m. Ans: (B)',
         ),
         QuestionModel(
           id: 'hd_q42',
@@ -658,7 +658,7 @@ class HeightDistanceConceptFormulas {
           prompt: 'From a point P on a level ground, the angle of elevation of the top of\na tower is 30°. If the tower is 270 m high, and a man walks towards the tower until the\nelevation becomes 60°, then walks further until it becomes 75°? No: if he walks from 30°\nto 45° and then to 60°, find the ratio of the two distances walked.\nसमतल जमीन पर एक व्यक्ति मीनार की ओर चलता है जिससे उन्नयन कोण पहले 30° से 45° और फिर 45° से 60° हो जाता\nहै। दोनों चली गई दूरियों का अनुपात ज्ञात कीजिए।',
           options: ['√3 : 1', '(√3 − 1) : 1', '2 : 1', '3 : 1'],
           correctAnswer: '√3 : 1',
-          explanation: 'Solution / हल: d1 = h(√3 − 1); d2 = h(1 − 1/√3) = h(√3 − 1)/√3. Ratio d1 : d2 = √3 : 1. Ans: (A)',
+          explanation: 'Solution / हल: d1 = h(√3 − 1); d² = h(1 − 1/√3) = h(√3 − 1)/√3. Ratio d1 : d² = √3 : 1. Ans: (A)',
         ),
         QuestionModel(
           id: 'hd_q53',
@@ -698,7 +698,7 @@ class HeightDistanceConceptFormulas {
           prompt: 'A tower stands vertically on a horizontal plane. From a point due\nSouth of the tower, its elevation is 60°, and from a point due East of the tower, its\nelevation is 45°. If the distance between the two points is 20 m, find the height of the\ntower.\nएक मीनार क्षैतिज तल पर खड़ी है। इसके ठीक दक्षिण में एक बिंदु से उन्नयन कोण 60° और ठीक पूर्व में एक बिंदु से 45° है। यदि\nदोनों बिंदुओं के बीच की दूरी 20 मीटर है, तो मीनार की ऊँचाई ज्ञात कीजिए।',
           options: ['10√3 m', '10 m', '15 m', '20/√3 m'],
           correctAnswer: '10√3 m',
-          explanation: 'Solution / हल: South dist = h/√3; East dist = h. By Pythagoras (90° between S & E): (h/√3)² + h2 = 202 ⇒\n(4/3)h2 = 400 ⇒ h2 = 300 ⇒ h = 10√3 m. Ans: (A)',
+          explanation: 'Solution / हल: South dist = h/√3; East dist = h. By Pythagoras (90° between S & E): (h/√3)² + h² = 202 ⇒\n(4/3)h² = 400 ⇒ h² = 300 ⇒ h = 10√3 m. Ans: (A)',
         ),
         QuestionModel(
           id: 'hd_q57',

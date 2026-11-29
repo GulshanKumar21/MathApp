@@ -776,6 +776,9 @@ class _ConceptDetailScreenState extends State<ConceptDetailScreen> {
       }
     }
 
+    englishPart = MathTextFormatter.formatPowers(englishPart.replaceAll(RegExp(r'^\s*\[[^\]]+\]\s*'), '').trim());
+    hindiPart = MathTextFormatter.formatPowers(hindiPart.replaceAll(RegExp(r'^\s*\[[^\]]+\]\s*'), '').trim());
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [

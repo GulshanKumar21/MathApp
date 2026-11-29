@@ -479,6 +479,7 @@ final List<ConceptFormulaModel> coordinateGeometryConceptFormulas = [
   ),
   ConceptFormulaModel(
     id: 'coord_slope_formula',
+    diagramType: 'coord_reflection',
     pillar: ConceptPillar.coordinateGeometry,
     title: 'Concept 5: Slope & Parallel / Perpendicular Lines (ढाल / प्रवणता)',
     subtitle: 'Gradient m = tan θ and relationship between lines',
@@ -598,6 +599,7 @@ final List<ConceptFormulaModel> coordinateGeometryConceptFormulas = [
   ),
   ConceptFormulaModel(
     id: 'coord_parallel_distance',
+    diagramType: 'parallel_lines',
     pillar: ConceptPillar.coordinateGeometry,
     title: 'Concept 6: Distance Between Parallel Lines (समांतर रेखाओं के बीच की दूरी)',
     subtitle: 'Distance between ax + by + c₁ = 0 and ax + by + c₂ = 0',
@@ -713,6 +715,7 @@ final List<ConceptFormulaModel> coordinateGeometryConceptFormulas = [
   ),
   ConceptFormulaModel(
     id: 'coord_perp_distance',
+    diagramType: 'right_triangle_altitudes',
     pillar: ConceptPillar.coordinateGeometry,
     title: 'Concept 7: Perpendicular Distance from Point (लम्बवत दूरी)',
     subtitle: 'Distance from (x₁, y₁) to ax + by + c = 0',
@@ -828,6 +831,7 @@ final List<ConceptFormulaModel> coordinateGeometryConceptFormulas = [
   ),
   ConceptFormulaModel(
     id: 'coord_orthocenter',
+    diagramType: 'tri_centres_properties',
     pillar: ConceptPillar.coordinateGeometry,
     title: 'Concept 8: Orthocenter of Triangle (लम्बकेन्द्र)',
     subtitle: 'Intersection of altitudes',
@@ -945,6 +949,7 @@ final List<ConceptFormulaModel> coordinateGeometryConceptFormulas = [
   ),
   ConceptFormulaModel(
     id: 'coord_incenter',
+    diagramType: 'incenter_circumcenter',
     pillar: ConceptPillar.coordinateGeometry,
     title: 'Concept 9: Incenter of Triangle (अंतःकेन्द्र)',
     subtitle: 'Center of incircle & angle bisectors intersection',
@@ -1064,6 +1069,7 @@ final List<ConceptFormulaModel> coordinateGeometryConceptFormulas = [
   ),
   ConceptFormulaModel(
     id: 'coord_shoelace_area',
+    diagramType: 'coord_reflection',
     pillar: ConceptPillar.coordinateGeometry,
     title: 'Concept 10: Area of Triangle (Shoelace Formula) (त्रिभुज का क्षेत्रफल)',
     subtitle: 'Area given coordinates of 3 vertices',
@@ -1182,6 +1188,7 @@ final List<ConceptFormulaModel> coordinateGeometryConceptFormulas = [
   ),
   ConceptFormulaModel(
     id: 'coord_reflection',
+    diagramType: 'coord_reflection',
     pillar: ConceptPillar.coordinateGeometry,
     title: 'Concept 11: Reflection of Point (बिंदु का प्रतिबिंब)',
     subtitle: 'Mirror images across axes and straight lines',
@@ -1300,6 +1307,7 @@ final List<ConceptFormulaModel> coordinateGeometryConceptFormulas = [
   ),
   ConceptFormulaModel(
     id: 'coord_graph_solutions',
+    diagramType: 'parallel_lines',
     pillar: ConceptPillar.coordinateGeometry,
     title: 'Concept 12: Intercepts & System of Linear Equations (ग्राफ एवं हल)',
     subtitle: 'Unique, Infinite & No Solution conditions',

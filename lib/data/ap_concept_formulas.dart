@@ -225,7 +225,7 @@ class APConceptFormulas {
         'Fundamental Count Formula: n = [(Last Term − First Term) / Common Difference] + 1.',
         'Divisible between two limits: First find the smallest multiple (a) ≥ lower limit, and largest multiple (l) ≤ upper limit. Then apply the count formula.',
         'Divisible by multiple numbers (e.g. divisible by 4, 5, and 6): Find numbers divisible by LCM(4, 5, 6) = 60.',
-        'Wordings matter: \"Between A and B\" excludes boundary values A and B; \"From A to B\" includes both ends if eligible.',
+        'Wordings matter: "Between A and B" excludes boundary values A and B; "From A to B" includes both ends if eligible.',
         'Remainder r when divided by k: Terms form an A.P. with common difference d = k, and each term of the form k · m + r.',
       ],
       explanation:

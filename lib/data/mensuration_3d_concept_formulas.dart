@@ -47,7 +47,7 @@ class Mensuration3DConceptFormulas {
           prompt: 'The total surface area of a cube is 726 cm². Find its volume.\nएक घन का संपूर्ण पृष्ठीय क्षेत्रफल 726 सेमी2 है। इसका आयतन ज्ञात कीजिए।',
           options: ['1000 cm³', '1331 cm³', '1728 cm³', '1210 cm³'],
           correctAnswer: '1331 cm³',
-          explanation: 'Solution / हल: 6a2 = 726 ⇒ a2 = 121 ⇒ a = 11 cm. Volume = 113 = 1331 cm³. Ans: (B)',
+          explanation: 'Solution / हल: 6a2 = 726 ⇒ a² = 121 ⇒ a = 11 cm. Volume = 113 = 1331 cm³. Ans: (B)',
         ),
         QuestionModel(
           id: 'mens_3d_cube_q2',
@@ -80,7 +80,7 @@ class Mensuration3DConceptFormulas {
           prompt: 'If each edge of a cube is increased by 20%, find the percentage increase in\nits TSA.\nयदि एक घन की प्रत्येक भुजा 20% बढ़ा दी जाए, तो उसके संपूर्ण पृष्ठीय क्षेत्रफल में प्रतिशत वृद्धि ज्ञात कीजिए।',
           options: ['40%', '44%', '60%', '72.8%'],
           correctAnswer: '44%',
-          explanation: 'Solution / हल: TSA ∝ a2 ⇒ 20 + 20 + (20×20)/100 = 44%. Ans: (B)',
+          explanation: 'Solution / हल: TSA ∝ a² ⇒ 20 + 20 + (20×20)/100 = 44%. Ans: (B)',
         ),
         QuestionModel(
           id: 'mens_3d_cube_q5',
@@ -113,7 +113,7 @@ class Mensuration3DConceptFormulas {
           prompt: 'If the numerical value of the volume of a cube equals its total surface\narea, find its edge.\nयदि एक घन के आयतन का संख्यात्मक मान उसके संपूर्ण पृष्ठीय क्षेत्रफल के बराबर है, तो उसकी भुजा ज्ञात कीजिए।',
           options: ['4 units', '6 units', '8 units', '12 units'],
           correctAnswer: '6 units',
-          explanation: 'Solution / हल: a3 = 6a2 ⇒ a = 6 units. Ans: (B)',
+          explanation: 'Solution / हल: a³ = 6a2 ⇒ a = 6 units. Ans: (B)',
         ),
         QuestionModel(
           id: 'mens_3d_cube_q8',
@@ -135,7 +135,7 @@ class Mensuration3DConceptFormulas {
           prompt: 'Find the cost of painting the outer surface of a closed cube of side 10 cm at\n₹5 per cm².\n10 सेमी भुजा वाले एक बंद घन की बाहरी सतह को ₹5 प्रति सेमी2 की दर से पेंट करने की लागत ज्ञात कीजिए।',
           options: ['₹2,000', '₹2,500', '₹3,000', '₹3,500'],
           correctAnswer: '₹3,000',
-          explanation: 'Solution / हल: TSA = 6 × 102 = 600 cm². Cost = 600 × 5 = ₹3,000. Ans: (C)',
+          explanation: 'Solution / हल: TSA = 6 × 10² = 600 cm². Cost = 600 × 5 = ₹3,000. Ans: (C)',
         ),
         QuestionModel(
           id: 'mens_3d_cube_q10',
@@ -215,7 +215,7 @@ class Mensuration3DConceptFormulas {
           prompt: 'A cuboid of dimensions 18 cm × 12 cm × 8 cm is melted to form a cube.\nFind the side of the cube.\n18 सेमी × 12 सेमी × 8 सेमी विमाओं वाले एक घनाभ को पिघलाकर एक घन बनाया जाता है। घन की भुजा ज्ञात कीजिए।',
           options: ['10 cm', '12 cm', '14 cm', '16 cm'],
           correctAnswer: '12 cm',
-          explanation: 'Solution / हल: a3 = 18 × 12 × 8 = 1728 ⇒ a = 12 cm. Ans: (B)',
+          explanation: 'Solution / हल: a³ = 18 × 12 × 8 = 1728 ⇒ a = 12 cm. Ans: (B)',
         ),
         QuestionModel(
           id: 'mens_3d_cuboid_q4',
@@ -226,7 +226,7 @@ class Mensuration3DConceptFormulas {
           prompt: 'The sum of length, breadth, and height of a cuboid is 20 cm and its diagonal\nis 12 cm. Find its TSA.\nएक घनाभ की लंबाई, चौड़ाई और ऊँचाई का योग 20 सेमी है और इसका विकर्ण 12 सेमी है। इसका TSA ज्ञात कीजिए।',
           options: ['224 cm²', '256 cm²', '288 cm²', '312 cm²'],
           correctAnswer: '256 cm²',
-          explanation: 'Solution / हल: (l + b + h)² = d2 + TSA ⇒ TSA = 202 − 122 = 400 − 144 = 256 cm². Ans: (B)',
+          explanation: 'Solution / हल: (l + b + h)² = d² + TSA ⇒ TSA = 20² − 12² = 400 − 144 = 256 cm². Ans: (B)',
         ),
         QuestionModel(
           id: 'mens_3d_cuboid_q5',
@@ -427,7 +427,7 @@ class Mensuration3DConceptFormulas {
           prompt: 'A metallic cylinder of radius 6 cm and height 16 cm is melted into a sphere.\nFind the radius of the sphere.\n6 सेमी त्रिज्या और 16 सेमी ऊँचाई वाले धातु के बेलन को पिघलाकर एक गोला बनाया जाता है। गोले की त्रिज्या ज्ञात कीजिए।',
           options: ['6 cm', '7 cm', '8 cm', '9 cm'],
           correctAnswer: '6 cm',
-          explanation: 'Solution / हल: (4/3)πR³ = π(36)(16) ⇒ R3 = 432? Wait: (36×16×3)/4 = 432; for h=8, R=6. Here R = 6∛2 cm (if\nh = 8 cm, R = 6 cm). Ans: (A)',
+          explanation: 'Solution / हल: (4/3)πR³ = π(36)(16) ⇒ R³ = 432? Wait: (36×16×3)/4 = 432; for h=8, R=6. Here R = 6∛2 cm (if\nh = 8 cm, R = 6 cm). Ans: (A)',
         ),
         QuestionModel(
           id: 'mens_3d_cylinder_q10',
@@ -675,7 +675,7 @@ class Mensuration3DConceptFormulas {
           prompt: 'A solid cone of radius 6 cm and height 24 cm is melted into a sphere. Find\nthe radius of the sphere.\n6 सेमी त्रिज्या और 24 सेमी ऊँचाई वाले ठोस शंकु को पिघलाकर एक गोला बनाया जाता है। गोले की त्रिज्या ज्ञात कीजिए।',
           options: ['4 cm', '6 cm', '8 cm', '12 cm'],
           correctAnswer: '6 cm',
-          explanation: 'Solution / हल: (4/3)πR³ = (1/3)π(36)(24) ⇒ R3 = 216 ⇒ R = 6 cm. Ans: (B)',
+          explanation: 'Solution / हल: (4/3)πR³ = (1/3)π(36)(24) ⇒ R³ = 216 ⇒ R = 6 cm. Ans: (B)',
         ),
         QuestionModel(
           id: 'mens_3d_cone_q6',
@@ -922,7 +922,7 @@ class Mensuration3DConceptFormulas {
           prompt: 'Find the surface area of a sphere whose volume is 38808 cm³ (π = 22/7).\nउस गोले का पृष्ठीय क्षेत्रफल ज्ञात कीजिए जिसका आयतन 38808 सेमी3 है।',
           options: ['5144 cm²', '5544 cm²', '5844 cm²', '6144 cm²'],
           correctAnswer: '5544 cm²',
-          explanation: 'Solution / हल: (4/3)(22/7)r3 = 38808 ⇒ r3 = 9261 ⇒ r = 21 cm. SA = 4(22/7)(441) = 5544 cm². Ans: (B)',
+          explanation: 'Solution / हल: (4/3)(22/7)r³ = 38808 ⇒ r³ = 9261 ⇒ r = 21 cm. SA = 4(22/7)(441) = 5544 cm². Ans: (B)',
         ),
         QuestionModel(
           id: 'mens_3d_sphere_q2',
@@ -933,7 +933,7 @@ class Mensuration3DConceptFormulas {
           prompt: 'Three spheres of radii 3 cm, 4 cm, and 5 cm are melted into a single sphere.\nFind its radius.\n3 सेमी, 4 सेमी और 5 सेमी त्रिज्या के तीन गोलों को पिघलाकर एक बड़ा गोला बनाया जाता है। इसकी त्रिज्या ज्ञात कीजिए।',
           options: ['6 cm', '7 cm', '8 cm', '9 cm'],
           correctAnswer: '6 cm',
-          explanation: 'Solution / हल: R3 = 33 + 43 + 53 = 216 ⇒ R = 6 cm. Ans: (A)',
+          explanation: 'Solution / हल: R³ = 33 + 43 + 53 = 216 ⇒ R = 6 cm. Ans: (A)',
         ),
         QuestionModel(
           id: 'mens_3d_sphere_q3',
@@ -966,7 +966,7 @@ class Mensuration3DConceptFormulas {
           prompt: 'If the radius of a sphere is increased by 50%, find the percentage increase\nin its surface area.\nयदि एक गोले की त्रिज्या 50% बढ़ा दी जाए, तो उसके पृष्ठीय क्षेत्रफल में प्रतिशत वृद्धि ज्ञात कीजिए।',
           options: ['100%', '125%', '150%', '225%'],
           correctAnswer: '125%',
-          explanation: 'Solution / हल: SA ∝ r2 ⇒ 50 + 50 + (50×50)/100 = 125%. Ans: (B)',
+          explanation: 'Solution / हल: SA ∝ r² ⇒ 50 + 50 + (50×50)/100 = 125%. Ans: (B)',
         ),
         QuestionModel(
           id: 'mens_3d_sphere_q6',
@@ -1223,7 +1223,7 @@ class Mensuration3DConceptFormulas {
           prompt: 'The TSA of a solid hemisphere is 1848 cm². Find its radius (π = 22/7).\nएक ठोस अर्धगोले का TSA 1848 सेमी2 है। इसकी त्रिज्या ज्ञात कीजिए।',
           options: ['7 cm', '14 cm', '21 cm', '28 cm'],
           correctAnswer: '14 cm',
-          explanation: 'Solution / हल: 3(22/7)r2 = 1848 ⇒ r2 = 196 ⇒ r = 14 cm. Ans: (B)',
+          explanation: 'Solution / हल: 3(22/7)r² = 1848 ⇒ r² = 196 ⇒ r = 14 cm. Ans: (B)',
         ),
         QuestionModel(
           id: 'mens_3d_hemisphere_q3',
@@ -1311,7 +1311,7 @@ class Mensuration3DConceptFormulas {
           prompt: 'A solid hemisphere of radius 10 cm is melted into 8 equal small\nspheres. Find the radius of each small sphere.\n10 सेमी त्रिज्या वाले ठोस अर्धगोले को पिघलाकर 8 समान छोटे गोले बनाए जाते हैं। प्रत्येक छोटे गोले की त्रिज्या ज्ञात कीजिए।',
           options: ['2.5 cm', '5/∛2 cm', '5 cm', '2.5∛4 cm'],
           correctAnswer: '5/∛2 cm',
-          explanation: 'Solution / हल: 8(4/3)πr³ = (2/3)π(1000) ⇒ 16r3 = 1000 ⇒ r3 = 125/2 ⇒ r = 5/∛2 cm. Ans: (B)',
+          explanation: 'Solution / हल: 8(4/3)πr³ = (2/3)π(1000) ⇒ 16r3 = 1000 ⇒ r³ = 125/2 ⇒ r = 5/∛2 cm. Ans: (B)',
         ),
       ],
     ),
@@ -1369,7 +1369,7 @@ class Mensuration3DConceptFormulas {
           prompt: 'A hemispherical bowl has outer radius 5 cm and inner radius 4 cm. Find its\nTSA (in terms of π).\nएक अर्धगोलाकार कटोरे की बाहरी त्रिज्या 5 सेमी और आंतरिक त्रिज्या 4 सेमी है। इसका TSA (π के रूप में) ज्ञात कीजिए।',
           options: ['81π cm²', '91π cm²', '101π cm²', '111π cm²'],
           correctAnswer: '91π cm²',
-          explanation: 'Solution / हल: TSA = π(3R2 + r2) = π(75 + 16) = 91π cm². Ans: (B)',
+          explanation: 'Solution / हल: TSA = π(3R2 + r²) = π(75 + 16) = 91π cm². Ans: (B)',
         ),
         QuestionModel(
           id: 'mens_3d_hemispherical_bowl_q3',
@@ -1698,7 +1698,7 @@ class Mensuration3DConceptFormulas {
           prompt: 'Find the volume of a regular tetrahedron (pyramid with 4 equilateral faces)\nof edge 6 cm.\n6 सेमी भुजा वाले समचतुष्फलक (regular tetrahedron) का आयतन ज्ञात कीजिए।',
           options: ['12√2 cm³', '18√2 cm³', '24√2 cm³', '36√2 cm³'],
           correctAnswer: '18√2 cm³',
-          explanation: 'Solution / हल: Vol = (√2/12)a3 = (√2/12)(216) = 18√2 cm³. Ans: (B)',
+          explanation: 'Solution / हल: Vol = (√2/12)a³ = (√2/12)(216) = 18√2 cm³. Ans: (B)',
         ),
         QuestionModel(
           id: 'mens_3d_pyramid_q6',
@@ -1709,7 +1709,7 @@ class Mensuration3DConceptFormulas {
           prompt: 'Find the TSA of a regular tetrahedron of edge 8 cm.\n8 सेमी भुजा वाले समचतुष्फलक का संपूर्ण पृष्ठीय क्षेत्रफल ज्ञात कीजिए।',
           options: ['32√3 cm²', '48√3 cm²', '64√3 cm²', '72√3 cm²'],
           correctAnswer: '64√3 cm²',
-          explanation: 'Solution / हल: TSA = √3 a2 = 64√3 cm². Ans: (C)',
+          explanation: 'Solution / हल: TSA = √3 a² = 64√3 cm². Ans: (C)',
         ),
         QuestionModel(
           id: 'mens_3d_pyramid_q7',

@@ -78,7 +78,7 @@ class AiTutorEngine {
     }
 
     // -------------------------------------------------------------
-    // PRIORITY 3: Squares & Cubes (e.g. "square of 45", "45^2", "cube of 12")
+    // PRIORITY 3: Squares & Cubes (e.g. "square of 45", "45²", "cube of 12")
     // -------------------------------------------------------------
     final sqMatch = RegExp(r'(?:square\s+(?:of\s+)?(\d+)|(\d+)\s*(?:\^2|²))', caseSensitive: false).firstMatch(lower);
     if (sqMatch != null) {

@@ -29,7 +29,7 @@ class _AiTutorScreenState extends State<AiTutorScreen> {
     'Rectangle with length 12 and breadth 5',
     'Radius of circle is 14: find area & circumference',
     'Cone with radius 7 and height 24: find slant height & curved surface area',
-    'x + 1/x = 3, find x^2 + 1/x^2 and x^3 + 1/x^3',
+    'x + 1/x = 3, find x² + 1/x² and x³ + 1/x³',
     'Diagonals of rhombus are 16 cm and 30 cm, find its perimeter',
     'LCM of 24 and 36',
     'HCF of 48 and 72',

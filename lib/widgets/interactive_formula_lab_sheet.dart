@@ -223,7 +223,7 @@ class _InteractiveFormulaLabSheetState extends State<InteractiveFormulaLabSheet>
                   _buildResultPill('Perimeter (परिमाप = 2(l + b))', '2($a + $b) = ${2 * (a + b)} cm', const Color(0xFF38BDF8)),
                   _buildResultPill(
                     'Diagonal (विकर्ण = √(l² + b²))',
-                    '√($a² + $b²) = √${a * a + b * b} ≈ ${diagRaw.toStringAsFixed(2)} cm' + (hasTriplet ? ' (Exact $diagInt cm ⭐)' : ''),
+                    '√($a² + $b²) = √${a * a + b * b} ≈ ${diagRaw.toStringAsFixed(2)} cm${hasTriplet ? ' (Exact $diagInt cm ⭐)' : ''}',
                     const Color(0xFFF59E0B),
                   ),
                   _buildResultPill(
@@ -239,7 +239,7 @@ class _InteractiveFormulaLabSheetState extends State<InteractiveFormulaLabSheet>
                   _buildResultPill('Base (आधार)', '$a cm', const Color(0xFF38BDF8)),
                   _buildResultPill('Perpendicular (लम्ब)', '$b cm', const Color(0xFFEC4899)),
                   _buildResultPill('Area (क्षेत्रफल = ½ × b × h)', '½ × $a × $b = ${(0.5 * a * b).toStringAsFixed(1)} cm²', const Color(0xFF10B981)),
-                  _buildResultPill('Hypotenuse (कर्ण = √(b² + p²))', '√($a² + $b²) ≈ ${diagRaw.toStringAsFixed(2)} cm' + (hasTriplet ? ' (Exact $diagInt cm ⭐)' : ''), const Color(0xFFF59E0B)),
+                  _buildResultPill('Hypotenuse (कर्ण = √(b² + p²))', '√($a² + $b²) ≈ ${diagRaw.toStringAsFixed(2)} cm${hasTriplet ? ' (Exact $diagInt cm ⭐)' : ''}', const Color(0xFFF59E0B)),
                 ] else ...[
                   _buildResultPill('Input Value 1', '$a units', const Color(0xFF38BDF8)),
                   _buildResultPill('Input Value 2', '$b units', const Color(0xFF10B981)),

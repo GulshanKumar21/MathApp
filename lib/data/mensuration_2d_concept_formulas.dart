@@ -56,7 +56,7 @@ class Mensuration2DConceptFormulas {
           prompt: 'The diagonal of a rectangular field is 29 m and its area is 420 m². What is the perimeter of\nthe field?\nएक आयताकार मैदान का विकर्ण 29 मीटर है और इसका क्षेत्रफल 420 वर्ग मीटर है। मैदान का परिमाप क्या है?',
           options: ['82 m', '84 m', '86 m', '88 m'],
           correctAnswer: '82 m',
-          explanation: 'Solution / हल: l2 + b2 = 29² = 841, lb = 420. (l + b)² = 841 + 840 = 1681 ⇒ l + b = 41. Perimeter = 2(41) =\n82 m. Ans: (A)',
+          explanation: 'Solution / हल: l² + b² = 29² = 841, lb = 420. (l + b)² = 841 + 840 = 1681 ⇒ l + b = 41. Perimeter = 2(41) =\n82 m. Ans: (A)',
         ),
         QuestionModel(
           id: 'mens_2d_rectangle_q3',
@@ -628,7 +628,7 @@ class Mensuration2DConceptFormulas {
           prompt: 'If the height of an equilateral triangle is 12 cm, find its area.\nयदि एक समबाहु त्रिभुज की ऊँचाई 12 सेमी है, तो इसका क्षेत्रफल ज्ञात कीजिए।',
           options: ['36√3 cm²', '48√3 cm²', '64√3 cm²', '72√3 cm²'],
           correctAnswer: '48√3 cm²',
-          explanation: 'Solution / हल: Area = h2/√3 = 144/√3 = 48√3 cm². Ans: (B)',
+          explanation: 'Solution / हल: Area = h²/√3 = 144/√3 = 48√3 cm². Ans: (B)',
         ),
         QuestionModel(
           id: 'mens_2d_equilateral_triangle_q2',
@@ -639,7 +639,7 @@ class Mensuration2DConceptFormulas {
           prompt: 'The area of an equilateral triangle is 81√3 cm². Find its perimeter.\nएक समबाहु त्रिभुज का क्षेत्रफल 81√3 वर्ग सेमी है। इसका परिमाप ज्ञात कीजिए।',
           options: ['36 cm', '45 cm', '54 cm', '63 cm'],
           correctAnswer: '54 cm',
-          explanation: 'Solution / हल: (√3/4)a2 = 81√3 ⇒ a = 18 cm. Perimeter = 3 × 18 = 54 cm. Ans: (C)',
+          explanation: 'Solution / हल: (√3/4)a² = 81√3 ⇒ a = 18 cm. Perimeter = 3 × 18 = 54 cm. Ans: (C)',
         ),
         QuestionModel(
           id: 'mens_2d_equilateral_triangle_q3',
@@ -650,7 +650,7 @@ class Mensuration2DConceptFormulas {
           prompt: 'Find the ratio of the area of the circumcircle to the area of the incircle of an equilateral\ntriangle.\nएक समबाहु त्रिभुज के परिवृत्त और अंतःवृत्त के क्षेत्रफलों का अनुपात ज्ञात कीजिए।',
           options: ['2 : 1', '3 : 1', '4 : 1', '4 : 3'],
           correctAnswer: '4 : 1',
-          explanation: 'Solution / हल: R : r = 2 : 1 ⇒ Area ratio = R2 : r2 = 4 : 1. Ans: (C)',
+          explanation: 'Solution / हल: R : r = 2 : 1 ⇒ Area ratio = R² : r² = 4 : 1. Ans: (C)',
         ),
         QuestionModel(
           id: 'mens_2d_equilateral_triangle_q4',
@@ -672,7 +672,7 @@ class Mensuration2DConceptFormulas {
           prompt: 'If the numerical value of the area of an equilateral triangle equals 3 times its perimeter,\nfind its side.\nयदि एक समबाहु त्रिभुज के क्षेत्रफल का संख्यात्मक मान उसके परिमाप के 3 गुने के बराबर है, तो उसकी भुजा ज्ञात कीजिए।',
           options: ['12√3', '6√3', '9√3', '18√3'],
           correctAnswer: '12√3',
-          explanation: 'Solution / हल: (√3/4)a2 = 9a ⇒ a = 36/√3 = 12√3. Ans: (A)',
+          explanation: 'Solution / हल: (√3/4)a² = 9a ⇒ a = 36/√3 = 12√3. Ans: (A)',
         ),
         QuestionModel(
           id: 'mens_2d_equilateral_triangle_q6',
@@ -727,7 +727,7 @@ class Mensuration2DConceptFormulas {
           prompt: 'The midpoints of the sides of an equilateral triangle of area 64√3 cm² are joined to form a\nsmaller triangle. Find the side of the smaller triangle.\n64√3 वर्ग सेमी क्षेत्रफल वाले समबाहु त्रिभुज की भुजाओं के मध्यबिंदुओं को मिलाकर बने छोटे त्रिभुज की भुजा ज्ञात कीजिए।',
           options: ['6 cm', '8 cm', '10 cm', '12 cm'],
           correctAnswer: '8 cm',
-          explanation: 'Solution / हल: (√3/4)a2 = 64√3 ⇒ a = 16 cm. Medial triangle side = a/2 = 8 cm. Ans: (B)',
+          explanation: 'Solution / हल: (√3/4)a² = 64√3 ⇒ a = 16 cm. Medial triangle side = a/2 = 8 cm. Ans: (B)',
         ),
       ],
     ),
@@ -941,7 +941,7 @@ class Mensuration2DConceptFormulas {
           prompt: 'Two adjacent sides of a parallelogram are 36 cm and 27 cm. If the distance between\nlonger sides is 12 cm, find the distance between shorter sides.\nएक समांतर चतुर्भुज की दो आसन्न भुजाएँ 36 सेमी और 27 सेमी हैं। लंबी भुजाओं के बीच की दूरी 12 सेमी है, तो छोटी भुजाओं\nके बीच की दूरी ज्ञात कीजिए।',
           options: ['14 cm', '15 cm', '16 cm', '18 cm'],
           correctAnswer: '16 cm',
-          explanation: 'Solution / हल: 36 × 12 = 27 × h2 ⇒ h2 = 16 cm. Ans: (C)',
+          explanation: 'Solution / हल: 36 × 12 = 27 × h² ⇒ h² = 16 cm. Ans: (C)',
         ),
         QuestionModel(
           id: 'mens_2d_parallelogram_q4',
@@ -952,7 +952,7 @@ class Mensuration2DConceptFormulas {
           prompt: 'The adjacent sides of a parallelogram are 10 cm and 12 cm, and one diagonal is 14 cm.\nFind the other diagonal.\nएक समांतर चतुर्भुज की आसन्न भुजाएँ 10 सेमी और 12 सेमी हैं, और एक विकर्ण 14 सेमी है। दूसरा विकर्ण ज्ञात कीजिए।',
           options: ['16 cm', '√292 cm', '18 cm', '√312 cm'],
           correctAnswer: '√292 cm',
-          explanation: 'Solution / हल: 142 + d2\n2 = 2(100 + 144) = 488 ⇒ d2 = √292 cm. Ans: (B)',
+          explanation: 'Solution / हल: 142 + d²\n2 = 2(100 + 144) = 488 ⇒ d² = √292 cm. Ans: (B)',
         ),
         QuestionModel(
           id: 'mens_2d_parallelogram_q5',
@@ -1075,7 +1075,7 @@ class Mensuration2DConceptFormulas {
           prompt: 'The perimeter of a rhombus is 100 cm and one diagonal is 48 cm. Find its area.\nएक समचतुर्भुज का परिमाप 100 सेमी है और एक विकर्ण 48 सेमी है। इसका क्षेत्रफल ज्ञात कीजिए।',
           options: ['336 cm²', '480 cm²', '560 cm²', '672 cm²'],
           correctAnswer: '336 cm²',
-          explanation: 'Solution / हल: a = 25, d1/2 = 24 ⇒ d2/2 = 7 ⇒ d2 = 14. Area = ½ × 48 × 14 = 336 cm². Ans: (A)',
+          explanation: 'Solution / हल: a = 25, d1/2 = 24 ⇒ d²/2 = 7 ⇒ d² = 14. Area = ½ × 48 × 14 = 336 cm². Ans: (A)',
         ),
         QuestionModel(
           id: 'mens_2d_rhombus_q3',
@@ -1086,7 +1086,7 @@ class Mensuration2DConceptFormulas {
           prompt: 'The area of a rhombus is 216 cm² and one diagonal is 24 cm. Find the side of the rhombus.\nएक समचतुर्भुज का क्षेत्रफल 216 वर्ग सेमी और एक विकर्ण 24 सेमी है। समचतुर्भुज की भुजा ज्ञात कीजिए।',
           options: ['12 cm', '15 cm', '18 cm', '20 cm'],
           correctAnswer: '15 cm',
-          explanation: 'Solution / हल: d2 = 18 cm. Half-diagonals = 12, 9 ⇒ a = 15 cm. Ans: (B)',
+          explanation: 'Solution / हल: d² = 18 cm. Half-diagonals = 12, 9 ⇒ a = 15 cm. Ans: (B)',
         ),
         QuestionModel(
           id: 'mens_2d_rhombus_q4',
@@ -1097,7 +1097,7 @@ class Mensuration2DConceptFormulas {
           prompt: 'The side of a rhombus is 13 cm and one diagonal is 10 cm. Find its altitude.\nएक समचतुर्भुज की भुजा 13 सेमी और एक विकर्ण 10 सेमी है। इसकी ऊँचाई ज्ञात कीजिए।',
           options: ['120/13 cm', '60/13 cm', '10 cm', '12 cm'],
           correctAnswer: '120/13 cm',
-          explanation: 'Solution / हल: d2 = 24 cm, Area = 120 cm². Height = 120/13 cm. Ans: (A)',
+          explanation: 'Solution / हल: d² = 24 cm, Area = 120 cm². Height = 120/13 cm. Ans: (A)',
         ),
         QuestionModel(
           id: 'mens_2d_rhombus_q5',
@@ -1108,7 +1108,7 @@ class Mensuration2DConceptFormulas {
           prompt: 'One angle of a rhombus is 60° and its side is 16 cm. Find the lengths of its two diagonals.\nएक समचतुर्भुज का एक कोण 60° है और भुजा 16 सेमी है। दोनों विकर्णों की लंबाई ज्ञात कीजिए।',
           options: ['16 cm, 16√3 cm', '16 cm, 8√3 cm', '8 cm, 8√3 cm', '16√2 cm, 16 cm'],
           correctAnswer: '16 cm, 16√3 cm',
-          explanation: 'Solution / हल: d1 = a = 16 cm; d2 = a√3 = 16√3 cm. Ans: (A)',
+          explanation: 'Solution / हल: d1 = a = 16 cm; d² = a√3 = 16√3 cm. Ans: (A)',
         ),
         QuestionModel(
           id: 'mens_2d_rhombus_q6',
@@ -1119,7 +1119,7 @@ class Mensuration2DConceptFormulas {
           prompt: 'The sum of the squares of the diagonals of a rhombus is 1600 cm². Find its side.\nएक समचतुर्भुज के विकर्णों के वर्गों का योग 1600 वर्ग सेमी है। इसकी भुजा ज्ञात कीजिए।',
           options: ['15 cm', '20 cm', '25 cm', '40 cm'],
           correctAnswer: '20 cm',
-          explanation: 'Solution / हल: 4a2 = 1600 ⇒ a2 = 400 ⇒ a = 20 cm. Ans: (B)',
+          explanation: 'Solution / हल: 4a2 = 1600 ⇒ a² = 400 ⇒ a = 20 cm. Ans: (B)',
         ),
         QuestionModel(
           id: 'mens_2d_rhombus_q7',
@@ -1130,7 +1130,7 @@ class Mensuration2DConceptFormulas {
           prompt: 'The diagonals of a rhombus are in the ratio 3 : 4 and its area is 384 cm². Find its perimeter.\nएक समचतुर्भुज के विकर्ण 3 : 4 के अनुपात में हैं और क्षेत्रफल 384 वर्ग सेमी है। इसका परिमाप ज्ञात कीजिए।',
           options: ['60 cm', '80 cm', '100 cm', '120 cm'],
           correctAnswer: '80 cm',
-          explanation: 'Solution / हल: 6x2 = 384 ⇒ x = 8. d1 = 24, d2 = 32 ⇒ a = 20 ⇒ Perimeter = 80 cm. Ans: (B)',
+          explanation: 'Solution / हल: 6x2 = 384 ⇒ x = 8. d1 = 24, d² = 32 ⇒ a = 20 ⇒ Perimeter = 80 cm. Ans: (B)',
         ),
         QuestionModel(
           id: 'mens_2d_rhombus_q8',
@@ -1152,7 +1152,7 @@ class Mensuration2DConceptFormulas {
           prompt: 'A rhombus has a perimeter of 148 cm and one diagonal of 70 cm. Find the other diagonal.\nएक समचतुर्भुज का परिमाप 148 सेमी और एक विकर्ण 70 सेमी है। दूसरा विकर्ण ज्ञात कीजिए।',
           options: ['12 cm', '24 cm', '35 cm', '48 cm'],
           correctAnswer: '24 cm',
-          explanation: 'Solution / हल: a = 37, d1/2 = 35 ⇒ d2/2 = 12 ⇒ d2 = 24 cm. Ans: (B)',
+          explanation: 'Solution / हल: a = 37, d1/2 = 35 ⇒ d²/2 = 12 ⇒ d² = 24 cm. Ans: (B)',
         ),
         QuestionModel(
           id: 'mens_2d_rhombus_q10',
@@ -1163,7 +1163,7 @@ class Mensuration2DConceptFormulas {
           prompt: 'If the perimeter of a rhombus is 68 cm and its area is 240 cm², find the sum of its two\ndiagonals.\nयदि एक समचतुर्भुज का परिमाप 68 सेमी और क्षेत्रफल 240 वर्ग सेमी है, तो दोनों विकर्णों की लंबाई का योग ज्ञात कीजिए।',
           options: ['42 cm', '46 cm', '48 cm', '52 cm'],
           correctAnswer: '46 cm',
-          explanation: 'Solution / हल: d1\n2 + d2\n2 = 4(172) = 1156; 2d1d2 = 960 ⇒ (d1 + d2)² = 2116 ⇒ d1 + d2 = 46 cm. Ans: (B)',
+          explanation: 'Solution / हल: d1\n2 + d²\n2 = 4(172) = 1156; 2d1d2 = 960 ⇒ (d1 + d²)² = 2116 ⇒ d1 + d² = 46 cm. Ans: (B)',
         ),
       ],
     ),
@@ -1384,7 +1384,7 @@ class Mensuration2DConceptFormulas {
           prompt: 'The sum of areas of two externally touching circles is 153π cm² and distance between\ncentres is 15 cm. Find the larger radius.\nबाह्य स्पर्श करने वाले दो वृत्तों के क्षेत्रफलों का योग 153π वर्ग सेमी और केंद्रों की दूरी 15 सेमी है। बड़े वृत्त की त्रिज्या ज्ञात\nकीजिए।',
           options: ['9 cm', '10 cm', '12 cm', '13 cm'],
           correctAnswer: '12 cm',
-          explanation: 'Solution / हल: R + r = 15, R2 + r2 = 153 ⇒ R = 12 cm, r = 3 cm. Ans: (C)',
+          explanation: 'Solution / हल: R + r = 15, R² + r² = 153 ⇒ R = 12 cm, r = 3 cm. Ans: (C)',
         ),
         QuestionModel(
           id: 'mens_2d_circle_q5',
@@ -1395,7 +1395,7 @@ class Mensuration2DConceptFormulas {
           prompt: 'The area of a circle equals the sum of areas of two circles of diameters 10 cm and 24 cm.\nFind its diameter.\nएक वृत्त का क्षेत्रफल 10 सेमी और 24 सेमी व्यास वाले दो वृत्तों के क्षेत्रफलों के योग के बराबर है। इसका व्यास ज्ञात कीजिए।',
           options: ['26 cm', '30 cm', '34 cm', '28 cm'],
           correctAnswer: '26 cm',
-          explanation: 'Solution / हल: d2 = 102 + 242 = 676 ⇒ d = 26 cm. Ans: (A)',
+          explanation: 'Solution / हल: d² = 102 + 242 = 676 ⇒ d = 26 cm. Ans: (A)',
         ),
         QuestionModel(
           id: 'mens_2d_circle_q6',
@@ -1517,7 +1517,7 @@ class Mensuration2DConceptFormulas {
           prompt: 'What is the area of the largest triangle inscribed in a semicircle of radius 14 cm?\n14 सेमी त्रिज्या वाले अर्धवृत्त के अंदर बने सबसे बड़े त्रिभुज का क्षेत्रफल क्या है?',
           options: ['98 cm²', '154 cm²', '196 cm²', '308 cm²'],
           correctAnswer: '196 cm²',
-          explanation: 'Solution / हल: Area = r2 = 14² = 196 cm². Ans: (C)',
+          explanation: 'Solution / हल: Area = r² = 14² = 196 cm². Ans: (C)',
         ),
         QuestionModel(
           id: 'mens_2d_semicircle_q4',
@@ -1537,9 +1537,9 @@ class Mensuration2DConceptFormulas {
           examBadge: 'SSC CGL Tier-II 2025',
           difficulty: 2,
           prompt: 'What is the area of the largest square that can be inscribed in a semicircle of radius r?\nr त्रिज्या वाले अर्धवृत्त के अंदर बनाए जा सकने वाले सबसे बड़े वर्ग का क्षेत्रफल क्या है?',
-          options: ['(2/5)r2', '(4/5)r2', '(1/2)r2', '(3/5)r2'],
-          correctAnswer: '(4/5)r2',
-          explanation: 'Solution / हल: a2 + (a/2)² = r2 ⇒ a2 = (4/5)r2. Ans: (B)',
+          options: ['(2/5)r²', '(4/5)r²', '(1/2)r²', '(3/5)r²'],
+          correctAnswer: '(4/5)r²',
+          explanation: 'Solution / हल: a² + (a/2)² = r² ⇒ a² = (4/5)r². Ans: (B)',
         ),
         QuestionModel(
           id: 'mens_2d_semicircle_q6',
@@ -1674,7 +1674,7 @@ class Mensuration2DConceptFormulas {
           prompt: 'The area of a circular ring is 308 cm². If the inner radius is 7 cm, find the outer radius (π =\n22/7).\nएक वृत्ताकार वलय का क्षेत्रफल 308 वर्ग सेमी है। यदि आंतरिक त्रिज्या 7 सेमी है, तो बाहरी त्रिज्या ज्ञात कीजिए (π = 22/7)।',
           options: ['7√3 cm', '14 cm', '7√2 cm', '10.5 cm'],
           correctAnswer: '7√3 cm',
-          explanation: 'Solution / हल: R2 − 49 = 98 ⇒ R2 = 147 ⇒ R = 7√3 cm. Ans: (A)',
+          explanation: 'Solution / हल: R² − 49 = 98 ⇒ R² = 147 ⇒ R = 7√3 cm. Ans: (A)',
         ),
         QuestionModel(
           id: 'mens_2d_circular_ring_q5',
@@ -1685,7 +1685,7 @@ class Mensuration2DConceptFormulas {
           prompt: 'A chord of length 24 cm of the larger of two concentric circles touches the smaller circle.\nFind the area of the ring.\nदो संकेंद्रित वृत्तों में बड़े वृत्त की 24 सेमी लंबी जीवा छोटे वृत्त को स्पर्श करती है। वलय का क्षेत्रफल ज्ञात कीजिए।',
           options: ['121π cm²', '144π cm²', '169π cm²', '576π cm²'],
           correctAnswer: '144π cm²',
-          explanation: 'Solution / हल: R2 − r2 = 12² = 144 ⇒ Ring Area = 144π cm². Ans: (B)',
+          explanation: 'Solution / हल: R² − r² = 12² = 144 ⇒ Ring Area = 144π cm². Ans: (B)',
         ),
         QuestionModel(
           id: 'mens_2d_circular_ring_q6',
@@ -1696,7 +1696,7 @@ class Mensuration2DConceptFormulas {
           prompt: 'Four horses are tied at the 4 corners of a square field of side 28 m with 14 m ropes. Find\nthe ungrazed area (π = 22/7).\n28 मीटर भुजा वाले वर्गाकार मैदान के 4 कोनों पर 14 मीटर लंबी रस्सियों से चार घोड़े बँधे हैं। बिना चरा हुआ क्षेत्रफल ज्ञात\nकीजिए (π = 22/7)।',
           options: ['144 m²', '168 m²', '196 m²', '224 m²'],
           correctAnswer: '168 m²',
-          explanation: 'Solution / हल: 282 − 616 = 784 − 616 = 168 m². Ans: (B)',
+          explanation: 'Solution / हल: 28² − 616 = 784 − 616 = 168 m². Ans: (B)',
         ),
         QuestionModel(
           id: 'mens_2d_circular_ring_q7',
