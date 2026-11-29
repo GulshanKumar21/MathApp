@@ -64,14 +64,69 @@ class QuestionModel {
     required this.id,
     required this.topicId,
     required String prompt,
-    required this.correctAnswer,
-    required this.options,
-    this.explanation = '',
+    required String correctAnswer,
+    required List<String> options,
+    String explanation = '',
     this.difficulty = 1,
     String? examBadge,
     this.diagramType,
-  })  : prompt = _cleanPrompt(prompt),
+  })  : prompt = formatMathSuperscripts(_cleanPrompt(prompt)),
+        correctAnswer = formatMathSuperscripts(correctAnswer),
+        options = options.map(formatMathSuperscripts).toList(),
+        explanation = formatMathSuperscripts(explanation),
         examBadge = _extractExamBadge(prompt, examBadge);
+
+  /// Converts common mathematical notation shortcuts (e.g. 28^2, cm2, sin2 30°)
+  /// into proper unicode mathematical superscripts (28², cm², sin² 30°).
+  static String formatMathSuperscripts(String raw) {
+    if (raw.isEmpty) return raw;
+    var s = raw;
+
+    // Caret powers: 28^2 -> 28², 10^3 -> 10³, x^4 -> x⁴, ^n -> ⁿ
+    s = s.replaceAll(RegExp(r'\^2\b'), '²');
+    s = s.replaceAll(RegExp(r'\^3\b'), '³');
+    s = s.replaceAll(RegExp(r'\^4\b'), '⁴');
+    s = s.replaceAll(RegExp(r'\^n\b'), 'ⁿ');
+
+    // Units: cm2 -> cm², m2 -> m², cm3 -> cm³, m3 -> m³, km2 -> km², mm2 -> mm²
+    s = s.replaceAll(RegExp(r'\b(cm|m|km|mm)2\b'), r'$1²');
+    s = s.replaceAll(RegExp(r'\b(cm|m|km|mm)3\b'), r'$1³');
+
+    // Trig powers: sin2 -> sin², cos2 -> cos², tan2 -> tan², sec2 -> sec², cosec2 -> cosec², cot2 -> cot²
+    s = s.replaceAll(RegExp(r'\b(sin|cos|tan|sec|cosec|cot)2\b'), r'$1²');
+    s = s.replaceAll(RegExp(r'\b(sin|cos|tan|sec|cosec|cot)3\b'), r'$1³');
+
+    // Parentheses powers: (a + b)2 -> (a + b)², (x + 1/x)2 -> (x + 1/x)²
+    s = s.replaceAll(RegExp(r'\)(\s*)2\b'), r')$1²');
+    s = s.replaceAll(RegExp(r'\)(\s*)3\b'), r')$1³');
+
+    // Circles & Pi
+    s = s.replaceAll(RegExp(r'π\s*r2\b'), 'πr²');
+    s = s.replaceAll(RegExp(r'π\s*R2\b'), 'πR²');
+    s = s.replaceAll(RegExp(r'π\s*r3\b'), 'πr³');
+    s = s.replaceAll(RegExp(r'π\s*R3\b'), 'πR³');
+
+    // Known arithmetic square calculations
+    s = s.replaceAll('282 = 784', '28² = 784');
+    s = s.replaceAll('122 = 144', '12² = 144');
+    s = s.replaceAll('362 = 1296', '36² = 1296');
+    s = s.replaceAll('312 = 961', '31² = 961');
+    s = s.replaceAll('142 = 196', '14² = 196');
+    s = s.replaceAll('152 = 225', '15² = 225');
+    s = s.replaceAll('292 = 841', '29² = 841');
+    s = s.replaceAll('282 − 616', '28² − 616');
+    s = s.replaceAll('103 − 63', '10³ − 6³');
+    s = s.replaceAll('103 - 63', '10³ − 6³');
+    s = s.replaceAll('Area = d2/2', 'Area = d²/2');
+    s = s.replaceAll('Area = d2 / 2', 'Area = d² / 2');
+    s = s.replaceAll('d2 = 484', 'd² = 484');
+    s = s.replaceAll('d2/2 = 242', 'd²/2 = 242');
+    s = s.replaceAll('112 − 2(28)', '11² − 2(28)');
+    s = s.replaceAll('72 + 2(18)', '7² + 2(18)');
+    s = s.replaceAll('92 + 52', '9² + 5²');
+
+    return s;
+  }
 
   static String _cleanPrompt(String raw) {
     var p = raw.trim();

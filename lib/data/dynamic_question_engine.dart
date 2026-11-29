@@ -1629,7 +1629,7 @@ class DynamicQuestionEngine {
 
   /// Real SSC CGL/CHSL Exam Level Generator:
   /// - Advanced Pythagorean Triples & Missing side evaluation
-  /// - Reciprocal Algebra Speed Shortcuts (x + 1/x = k => x^2 + 1/x^2 = k^2 - 2, x^3 + 1/x^3 = k^3 - 3k)
+  /// - Reciprocal Algebra Speed Shortcuts (x + 1/x = k => x² + 1/x² = k² - 2, x³ + 1/x³ = k³ - 3k)
   /// - Number System Unit Digit cyclicity
   /// - Fractional Percentages (16.67%, 14.28%, 37.5%, 62.5%, 83.33%)
   /// - Speed Squares (12 to 50)
@@ -1883,7 +1883,7 @@ class DynamicQuestionEngine {
   /// - Speed / Distance / Time Unit Conversions (km/h <-> m/s)
   /// - Mental LCM & HCF
   /// - Divisibility Tests
-  /// - Difference of Squares (a^2 - b^2)
+  /// - Difference of Squares (a² - b²)
   static List<QuestionModel> generateRailwayExamLevelQuestions({required int count}) {
     List<QuestionModel> list = [];
 

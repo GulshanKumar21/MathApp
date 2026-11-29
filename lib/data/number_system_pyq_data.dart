@@ -113,7 +113,7 @@ class NumberSystemPyqData {
       id: 'numbersystempyqdata_i_q7',
       topicId: 'type_i',
       examBadge: 'SSC CHSL 2025 Tier-1 (Held On: 25 Nov, 2025 Shift 2)',
-      prompt: 'In a quiz, a student was asked to find a number that is: i) Irrational ii) Greater than 2 but less than 3 iii) Whose square is also irrational. Which of the following could be the number?\n\nएक प्रश्नोत्तरी में एक छात्र को ऐसी संख्या खिोजने के लिए कहा गया जो: i) अपरिमेय हो ii) 2 से बड़ी लेकिन 3 से छोटी हो iii) जिसका विगर्ग भी अपरिमेय हो। निम्नलिɤखित में से कौन-सी संख्या हो सकती है?',
+      prompt: 'In a quiz, a student was asked to find a number that is: i) Irrational ii) Greater than 2 but less than 3 iii) Whose square is also irrational. Which of the following could be the number?\n\nएक प्रश्नोत्तरी में एक छात्र को ऐसी संख्या खिोजने के लिए कहा गया जो: i) अपरिमेय हो ii) ² से बड़ी लेकिन 3 से छोटी हो iii) जिसका विगर्ग भी अपरिमेय हो। निम्नलिɤखित में से कौन-सी संख्या हो सकती है?',
       options: [
         '√5',
         '√10 - 1',
@@ -781,7 +781,7 @@ class NumberSystemPyqData {
         '2',
       ],
       correctAnswer: '2',
-      explanation: 'By Fermat\'s theorem 3^6 ≡ 1 (mod 7), so 3^8 = 3^6 × 3^2 ≡ 1 × 9 ≡ 2 (mod 7).',
+      explanation: 'By Fermat\'s theorem 3^6 ≡ 1 (mod 7), so 3^8 = 3^6 × 3² ≡ 1 × 9 ≡ 2 (mod 7).',
       difficulty: 2,
     ),
     QuestionModel(
@@ -796,7 +796,7 @@ class NumberSystemPyqData {
         '1',
       ],
       correctAnswer: '1',
-      explanation: 'By Fermat\'s theorem 2^4 ≡ 1 (mod 5), so 2^32 = (2^4)^8 ≡ 1^8 = 1 (mod 5).',
+      explanation: 'By Fermat\'s theorem 2⁴ ≡ 1 (mod 5), so 2^32 = (2⁴)^8 ≡ 1^8 = 1 (mod 5).',
       difficulty: 2,
     ),
     QuestionModel(
@@ -923,7 +923,7 @@ class NumberSystemPyqData {
       id: 'numbersystempyqdata_iv_q5',
       topicId: 'type_iv',
       examBadge: 'BPSC AEDO Phase-III (General Aptitude) Official Paper-III (Held On: 21 Apr, 2026)',
-      prompt: 'What will be the digit at the unit\'s place of 1^3 + 2^3 + 3^3 + 4^3 + 5^3 + 6^3 + 7^3 + 8^3 + 9^3?\n\n1^3 + 2^3 + 3^3 + 4^3 + 5^3 + 6^3 + 7^3 + 8^3 + 9^3 के इकाई स्थान का अंक क्या होगा?',
+      prompt: 'What will be the digit at the unit\'s place of 1³ + 2³ + 3³ + 4³ + 5³ + 6³ + 7³ + 8³ + 9³?\n\n1³ + 2³ + 3³ + 4³ + 5³ + 6³ + 7³ + 8³ + 9³ के इकाई स्थान का अंक क्या होगा?',
       options: [
         '7',
         '0',

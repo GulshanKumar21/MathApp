@@ -43,7 +43,7 @@ class HeightDistanceConceptFormulas {
           prompt: 'A vertical pole 12 m high casts a shadow 12 m long. Find the angle of\nelevation of the sun.\n12 मीटर ऊँचे एक ऊर्ध्वाधर खंभे की छाया 12 मीटर लंबी है। सूर्य का उन्नयन कोण ज्ञात कीजिए।',
           options: ['30°', '45°', '60°', '90°'],
           correctAnswer: '45°',
-          explanation: 'Solution / हल: P : B = 12 : 12 = 1 : 1 ⇒ Angle = 45°. Ans: (B)',
+          explanation: 'Solution / हल: P : B = 12 : 1² = 1 : 1 ⇒ Angle = 45°. Ans: (B)',
         ),
         QuestionModel(
           id: 'hd_q2',
@@ -698,7 +698,7 @@ class HeightDistanceConceptFormulas {
           prompt: 'A tower stands vertically on a horizontal plane. From a point due\nSouth of the tower, its elevation is 60°, and from a point due East of the tower, its\nelevation is 45°. If the distance between the two points is 20 m, find the height of the\ntower.\nएक मीनार क्षैतिज तल पर खड़ी है। इसके ठीक दक्षिण में एक बिंदु से उन्नयन कोण 60° और ठीक पूर्व में एक बिंदु से 45° है। यदि\nदोनों बिंदुओं के बीच की दूरी 20 मीटर है, तो मीनार की ऊँचाई ज्ञात कीजिए।',
           options: ['10√3 m', '10 m', '15 m', '20/√3 m'],
           correctAnswer: '10√3 m',
-          explanation: 'Solution / हल: South dist = h/√3; East dist = h. By Pythagoras (90° between S & E): (h/√3)2 + h2 = 202 ⇒\n(4/3)h2 = 400 ⇒ h2 = 300 ⇒ h = 10√3 m. Ans: (A)',
+          explanation: 'Solution / हल: South dist = h/√3; East dist = h. By Pythagoras (90° between S & E): (h/√3)² + h2 = 202 ⇒\n(4/3)h2 = 400 ⇒ h2 = 300 ⇒ h = 10√3 m. Ans: (A)',
         ),
         QuestionModel(
           id: 'hd_q57',

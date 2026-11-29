@@ -957,8 +957,8 @@ final List<ConceptFormulaModel> coordinateGeometryConceptFormulas = [
         steps: [
           'Sides opposite are a = 5, b = 3, c = 4.',
           'Perimeter P = 5 + 3 + 4 = 12.',
-          'x_I = (5×0 + 3×4 + 4×0) / 12 = 12 / 12 = 1',
-          'y_I = (5×0 + 3×0 + 4×3) / 12 = 12 / 12 = 1',
+          'x_I = (5×0 + 3×4 + 4×0) / 12 = 12 / 1² = 1',
+          'y_I = (5×0 + 3×0 + 4×3) / 12 = 12 / 1² = 1',
           'I = (1, 1).',
         ],
         answer: '(1, 1)',

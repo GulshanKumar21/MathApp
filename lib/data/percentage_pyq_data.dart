@@ -3024,7 +3024,7 @@ class PercentagePyqData {
         '13,000',
       ],
       correctAnswer: '15,000',
-      explanation: 'T × 0.9 × 0.9 × 0.12 = 1,458 ⇒ T = 1,458 / 0.0972 = 15,000.',
+      explanation: 'T × 0.9 × 0.9 × 0.1² = 1,458 ⇒ T = 1,458 / 0.0972 = 15,000.',
       difficulty: 2,
     ),
     QuestionModel(

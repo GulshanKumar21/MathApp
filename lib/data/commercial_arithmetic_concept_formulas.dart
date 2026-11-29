@@ -263,7 +263,7 @@ final List<ConceptFormulaModel> commercialArithmeticConceptFormulas = [
         ],
         answer: '25% Profit',
         shortcutTip:
-            '⚡ 2-Second Hack: Profit % = (15 - 12) / 12 × 100% = 3/12 = 1/4 = 25%!',
+            '⚡ 2-Second Hack: Profit % = (15 - 12) / 12 × 100% = 3/1² = 1/4 = 25%!',
       ),
     ],
     practiceQuestions: [

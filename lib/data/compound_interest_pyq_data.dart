@@ -475,7 +475,7 @@ class CompoundInterestPyqData {
       id: 'compoundinterestpyqdata_iii_q3',
       topicId: 'type_iii',
       examBadge: 'RRB Group D 2025 (3 Aug 2026 Shift 1)',
-      prompt: 'An amount of ₹10,000 is invested for 2 years at an annual interest rate of 20%, compounded half- yearly. Find the compound interest earned at the end of 2 years. {Use (1.10)^4 = 1.4641}\n\n₹10,000 की राशि 20% वाɷ;र्षिक दर (अधर्षवाɷ;र्षिक संयोजित) पर 2 व;र्षों के लिए निवेशि की जाती है। 2 व;र्ष के अंत में अɻजर्षित चक्रवृदि्धि ब्याज ज्ञात करें।',
+      prompt: 'An amount of ₹10,000 is invested for 2 years at an annual interest rate of 20%, compounded half- yearly. Find the compound interest earned at the end of 2 years. {Use (1.10)⁴ = 1.4641}\n\n₹10,000 की राशि 20% वाɷ;र्षिक दर (अधर्षवाɷ;र्षिक संयोजित) पर 2 व;र्षों के लिए निवेशि की जाती है। 2 व;र्ष के अंत में अɻजर्षित चक्रवृदि्धि ब्याज ज्ञात करें।',
       options: [
         '₹4,461',
         '₹4,660',
@@ -543,7 +543,7 @@ class CompoundInterestPyqData {
         '1640',
       ],
       correctAnswer: '1634',
-      explanation: 'r=15%×5÷12=1/16, n=15÷5=3 ⇒ CI=8192×(17³−16³)÷16³=2×817=1634',
+      explanation: 'r=15%×5÷1² = 1/16, n=15÷5=3 ⇒ CI=8192×(17³−16³)÷16³=2×817=1634',
       difficulty: 2,
     ),
     QuestionModel(

@@ -2046,7 +2046,7 @@ class _ConceptDetailScreenState extends State<ConceptDetailScreen> {
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(
-                        cond,
+                        QuestionModel.formatMathSuperscripts(cond),
                         style: const TextStyle(fontSize: 12.5, color: Colors.white70, height: 1.35),
                       ),
                     ),
@@ -2221,7 +2221,7 @@ class _ConceptDetailScreenState extends State<ConceptDetailScreen> {
                     const SizedBox(width: 10),
                     Expanded(
                       child: Text(
-                        cond,
+                        QuestionModel.formatMathSuperscripts(cond),
                         style: const TextStyle(fontSize: 13, color: Colors.white, height: 1.35),
                       ),
                     ),
