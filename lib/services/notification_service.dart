@@ -1,13 +1,19 @@
 // ignore_for_file: depend_on_referenced_packages
 import 'dart:async';
 import 'dart:convert';
+import 'dart:math';
 import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:timezone/timezone.dart' as tz;
 import 'package:timezone/data/latest_all.dart' as tz_data;
+import '../data/concept_formula_repository.dart';
+import '../data/english_content_bank.dart';
+import '../models/concept_formula_model.dart';
 import '../models/math_models.dart';
+import '../screens/practice/recall_solve_screen.dart';
+import '../services/vocab_dictionary_service.dart';
 
 
 @pragma('vm:entry-point')
@@ -20,6 +26,9 @@ Future<void> notificationTapBackground(NotificationResponse response) async {
     if (response.input != null && response.input!.isNotEmpty) {
       await svc.handleTypedAnswerAction(
           response.input!, response.id, response.payload);
+    } else if (response.actionId != null && response.actionId!.startsWith('STAR_OPT_')) {
+      final chosen = response.actionId!.substring(9);
+      await svc.handleStarredOptionTapAction(chosen, response.id, response.payload);
     } else if (response.actionId != null && response.actionId!.startsWith('OPT_')) {
       final chosen = response.actionId!.substring(4);
       await svc.handleOptionTapAction(chosen, response.id, response.payload);
@@ -43,6 +52,7 @@ typedef MistakeResolvedCallback = void Function(String prompt, String answer);
 
 
 const int _kStarredDailyId = 7001;
+const int _kStarredSlotIdBase = 7100; // Reserves 7100..7149 (5 slots × 5 Qs max)
 const int _kStudyPlanId = 7002;
 const int _kMathAlarmId = 7003;
 const int _kAdminBroadcastId = 7004;
@@ -68,8 +78,47 @@ const String _kDailyLimit = 'daily_notif_limit';
 const String _kMathAlarmHour = 'math_alarm_hour';
 const String _kMathAlarmMinute = 'math_alarm_minute';
 const String _kStarredTables = 'starred_tables';
+const String _kStarredFormulas = 'starred_formulas';
+const String _kStarredQuestions = 'starred_questions';
+const String _kEnglishBookmarks = 'english_bookmarks';
 const String _kRotationOffset = 'starred_daily_rotation_offset';
+const String _kStarredCursor = 'starred_practice_cursor_v2';
+const String _kStarredOrder = 'starred_practice_order_v2';
+const String _kStarredSignature = 'starred_practice_signature_v2';
+const String _kStarredSlotTimestamps = 'starred_slot_timestamps_v2';
+const String _kStarredEnglishCache = 'starred_english_resolved_cache_v2';
 const String _kActiveStudyPlan = 'active_study_plan';
+
+class StarredQuestionItem {
+  final String uniqueKey;
+  final String prompt;
+  final String correctAnswer;
+  final List<String> options;
+  final String topicName;
+  final String shortTopic;
+  final String explanation;
+  final String? diagramType;
+  final String topicId;
+
+  const StarredQuestionItem({
+    required this.uniqueKey,
+    required this.prompt,
+    required this.correctAnswer,
+    required this.options,
+    required this.topicName,
+    required this.shortTopic,
+    this.explanation = '',
+    this.diagramType,
+    this.topicId = 'starred',
+  });
+
+  bool get isSmall => NotificationService.isSmallStarredQuestionPrompt(
+        prompt: prompt,
+        options: options,
+        correctAnswer: correctAnswer,
+        diagramType: diagramType,
+      );
+}
 
 
 class NotificationService {
@@ -136,9 +185,18 @@ class NotificationService {
 
   bool _isInitialized = false;
   bool _isAppInForeground = true;
+  String? _pendingLaunchPayload;
 
   /// Provider sets this to get notified when a mistake is resolved.
   MistakeResolvedCallback? onMistakeResolved;
+
+  /// Flushes any cold-start notification tap payload once MainNavigationHolder is ready.
+  Future<void> flushPendingLaunchPayload() async {
+    final p = _pendingLaunchPayload;
+    if (p == null || p.isEmpty) return;
+    _pendingLaunchPayload = null;
+    await handleNotificationPayload(p);
+  }
 
   // ─────────────────────────────── INIT ────────────────────────────────────
 
@@ -197,14 +255,12 @@ class NotificationService {
       await rescheduleAllPendingMistakeAlarms();
     } catch (_) {}
 
-    // Cold-start tap
+    // Cold-start tap: capture payload so MainNavigationHolder opens it cleanly after Splash
     final launchDetails = await _plugin.getNotificationAppLaunchDetails();
     if (launchDetails?.didNotificationLaunchApp == true) {
       final payload = launchDetails?.notificationResponse?.payload;
       if (payload != null && payload.isNotEmpty) {
-        Future.delayed(const Duration(milliseconds: 600), () {
-          handleNotificationPayload(payload);
-        });
+        _pendingLaunchPayload = payload;
       }
     }
   }
@@ -683,6 +739,9 @@ class NotificationService {
       if (response.input != null && response.input!.isNotEmpty) {
         await handleTypedAnswerAction(
             response.input!, response.id, response.payload);
+      } else if (response.actionId != null && response.actionId!.startsWith('STAR_OPT_')) {
+        final chosen = response.actionId!.substring(9);
+        await handleStarredOptionTapAction(chosen, response.id, response.payload);
       } else if (response.actionId != null && response.actionId!.startsWith('OPT_')) {
         final chosen = response.actionId!.substring(4);
         await handleOptionTapAction(chosen, response.id, response.payload);
@@ -901,6 +960,10 @@ class NotificationService {
     try {
       data = jsonDecode(payload) as Map<String, dynamic>;
     } catch (_) {
+      return;
+    }
+    if (data['type'] == 'starred_question') {
+      await scheduleStarredDailyPractice(forceReschedule: false);
       return;
     }
     if (data['type'] != 'recall') return;
@@ -1218,6 +1281,83 @@ class NotificationService {
     );
   }
 
+  /// Handles option tap directly on a small Starred Practice notification.
+  Future<void> handleStarredOptionTapAction(
+      String chosenOption, int? id, String? payload) async {
+    if (payload == null || payload.isEmpty) return;
+
+    Map<String, dynamic> data;
+    try {
+      data = jsonDecode(payload) as Map<String, dynamic>;
+    } catch (_) {
+      return;
+    }
+
+    final formula = (data['formula'] as String?) ?? '';
+    final correctAnswer = (data['correctAnswer'] as String?) ?? '';
+    final topicName = (data['topicName'] as String?) ?? 'Starred Practice';
+    if (formula.isEmpty || correctAnswer.isEmpty) return;
+
+    final targetId = id ?? getNotificationIdForPrompt(formula);
+
+    if (_isAnswerCorrect(chosenOption, correctAnswer)) {
+      await _plugin.show(
+        id: targetId,
+        title: '✅ Correct: $formula = $correctAnswer',
+        body: 'Solved in Starred Drill ($topicName).',
+        notificationDetails: NotificationDetails(
+          android: AndroidNotificationDetails(
+            _kStarredChannel,
+            'Starred Practice & Drills',
+            importance: Importance.high,
+            priority: Priority.high,
+            ongoing: false,
+            autoCancel: true,
+            timeoutAfter: 3500,
+            color: const Color(0xFF10B981),
+            subText: 'Starred Drill Verified ✅',
+            styleInformation: BigTextStyleInformation(
+              '⭐ Topic: $topicName\n'
+              '📐 Question: $formula = $correctAnswer\n\n'
+              '✅ Correct answer selected! Next starred drill will arrive on schedule.',
+              contentTitle: '✅ Correct: $formula = $correctAnswer',
+              summaryText: 'Verified ✅',
+            ),
+          ),
+        ),
+      );
+    } else {
+      await _plugin.show(
+        id: targetId,
+        title: '❌ Incorrect: $formula = $correctAnswer',
+        body: 'Selected "$chosenOption". Correct answer: $correctAnswer.',
+        notificationDetails: NotificationDetails(
+          android: AndroidNotificationDetails(
+            _kStarredChannel,
+            'Starred Practice & Drills',
+            importance: Importance.high,
+            priority: Priority.high,
+            ongoing: false,
+            autoCancel: true,
+            timeoutAfter: 4500,
+            color: const Color(0xFFEF4444),
+            subText: 'Review Answer • $topicName',
+            styleInformation: BigTextStyleInformation(
+              '⭐ Topic: $topicName\n'
+              '❌ You selected "$chosenOption".\n'
+              '📐 Correct Answer: $formula = $correctAnswer',
+              contentTitle: '❌ Incorrect: $formula = $correctAnswer',
+              summaryText: 'Correct Answer: $correctAnswer',
+            ),
+          ),
+        ),
+      );
+    }
+
+    // Keep upcoming 5 starred slots replenished in the background
+    await scheduleStarredDailyPractice(forceReschedule: false);
+  }
+
   // ─────────────────────────────── HANDLE PAYLOAD (TAP) ────────────────────
 
   Future<void> handleNotificationPayload(String payload) async {
@@ -1229,17 +1369,72 @@ class NotificationService {
     }
 
     final type = (data['type'] as String?) ?? '';
-    final context = navigatorKey.currentContext;
-    if (context == null) return;
+    final nav = navigatorKey.currentState;
+    if (nav == null) {
+      // Save so MainNavigationHolder can open it as soon as navigation mounts
+      _pendingLaunchPayload = payload;
+      return;
+    }
 
     if (type == 'recall') {
-      Navigator.of(context).pushNamed(
-        '/recall_solve',
-        arguments: {
-          'formula': data['formula'] ?? '',
-          'correctAnswer': data['correctAnswer'] ?? '',
-        },
+      nav.push(
+        MaterialPageRoute(
+          builder: (_) => RecallSolveScreen(
+            formula: (data['formula'] as String?) ?? '',
+            correctAnswer: data['correctAnswer'] as String?,
+          ),
+        ),
       );
+    } else if (type == 'starred_question') {
+      final prompt = (data['formula'] as String?) ?? '';
+      final correctAnswer = (data['correctAnswer'] as String?) ?? '';
+      final rawOpts =
+          (data['options'] as List?)?.map((e) => e.toString()).toList() ?? [];
+      final topicName = (data['topicName'] as String?) ?? 'Starred Practice';
+      final topicId = (data['topicId'] as String?) ?? 'starred';
+      final explanation = (data['explanation'] as String?) ?? '';
+      final diagramType = data['diagramType'] as String?;
+
+      final qModel = QuestionModel(
+        id: 'starred_${prompt.hashCode}',
+        topicId: topicId,
+        prompt: prompt,
+        correctAnswer: correctAnswer,
+        options: rawOpts,
+        explanation: explanation,
+        diagramType: diagramType,
+      );
+
+      nav.push(
+        MaterialPageRoute(
+          builder: (_) => RecallSolveScreen(
+            formula: prompt,
+            correctAnswer: correctAnswer,
+            question: qModel,
+            topicName: topicName,
+            isStarredChallenge: true,
+          ),
+        ),
+      );
+      unawaited(scheduleStarredDailyPractice(forceReschedule: false));
+    } else if (type == 'table_recall' || type == 'starred') {
+      final int? tbl = (data['tableNumber'] as num?)?.toInt() ??
+          ((data['tables'] is List && (data['tables'] as List).isNotEmpty)
+              ? (data['tables'] as List).first as int?
+              : null);
+      if (tbl != null && tbl > 0) {
+        final m = 7;
+        nav.push(
+          MaterialPageRoute(
+            builder: (_) => RecallSolveScreen(
+              formula: '$tbl × $m',
+              correctAnswer: '${tbl * m}',
+              topicName: 'Table of $tbl',
+              isStarredChallenge: true,
+            ),
+          ),
+        );
+      }
     }
   }
 
@@ -1562,6 +1757,7 @@ class NotificationService {
 
     if (queue.isEmpty) {
       await prefs.remove('currently_displayed_recall_formula');
+      await scheduleStarredDailyPractice(forceReschedule: false);
       return;
     }
 
@@ -1581,6 +1777,7 @@ class NotificationService {
           correctAnswer: correctAnswer,
           dueAt: until,
         );
+        await scheduleStarredDailyPractice(forceReschedule: false);
         return;
       }
     }
@@ -1604,6 +1801,8 @@ class NotificationService {
       correctAnswer: correctAnswer,
       dueAt: dueAt,
     );
+
+    await scheduleStarredDailyPractice(forceReschedule: false);
   }
 
   // ─────────────────────────────── FORCE POST ALL NOW ──────────────────────
@@ -1660,7 +1859,833 @@ class NotificationService {
     );
   }
 
-  // ─────────────────────────────── STARRED TABLES ──────────────────────────
+  // ─────────────────────────────── STARRED 5×5 PRACTICE ────────────────────
+
+  /// 5 daily slot anchor hours (all within quiet-hours safe window 08:30–20:30).
+  static const List<List<int>> starredDailySlotTimes = [
+    [8, 30],  // Slot 0: Morning
+    [11, 30], // Slot 1: Mid-Morning
+    [14, 30], // Slot 2: Afternoon
+    [17, 30], // Slot 3: Evening
+    [20, 30], // Slot 4: Night
+  ];
+
+  static const List<int> _kStarredTableMultipliers = [
+    2, 3, 4, 5, 6, 7, 8, 9,
+    11, 12, 13, 14, 15, 16, 17, 18, 19,
+    21, 22, 23, 24, 25, 26, 27, 28, 29,
+  ];
+
+  static const List<String> _kSlotLabels = [
+    'Morning Drill (1/5)',
+    'Midday Drill (2/5)',
+    'Afternoon Drill (3/5)',
+    'Evening Drill (4/5)',
+    'Night Drill (5/5)',
+  ];
+
+  /// Classifies whether a starred question is small enough to display + answer inline,
+  /// or large (displays Topic Name -> tap to open app & solve full question).
+  static bool isSmallStarredQuestionPrompt({
+    required String prompt,
+    required List<String> options,
+    required String correctAnswer,
+    String? diagramType,
+  }) {
+    if (diagramType != null &&
+        diagramType.isNotEmpty &&
+        diagramType != 'none') {
+      return false;
+    }
+    if (prompt.contains('\n')) return false;
+    final trimmed = prompt.trim();
+    if (trimmed.isEmpty || trimmed.length > 75) return false;
+    if (correctAnswer.trim().isEmpty || correctAnswer.trim().length > 20) {
+      return false;
+    }
+    if (options.any((o) => o.trim().length > 18)) return false;
+    return true;
+  }
+
+  /// Computes the next 5 upcoming (slotIdx, DateTime) occurrences strictly after now+1min.
+  static List<MapEntry<int, DateTime>> computeNextStarredSlots(DateTime now) {
+    final List<MapEntry<int, DateTime>> result = [];
+    final cutoff = now.add(const Duration(minutes: 1));
+    for (int dayOffset = 0; dayOffset <= 2 && result.length < 5; dayOffset++) {
+      final base = DateTime(now.year, now.month, now.day)
+          .add(Duration(days: dayOffset));
+      for (int slotIdx = 0;
+          slotIdx < starredDailySlotTimes.length && result.length < 5;
+          slotIdx++) {
+        final hm = starredDailySlotTimes[slotIdx];
+        final dt = DateTime(base.year, base.month, base.day, hm[0], hm[1]);
+        if (dt.isAfter(cutoff)) {
+          result.add(MapEntry(slotIdx, dt));
+        }
+      }
+    }
+    return result;
+  }
+
+  /// Pure pool builder for all starred tables, formulas/concepts, individual questions, and English bookmarks.
+  static List<StarredQuestionItem> buildStarredQuestionPoolFromData({
+    required List<int> starredTables,
+    required List<String> starredFormulaIds,
+    required List<Map<String, dynamic>> starredQuestions,
+    required List<String> englishBookmarks,
+    Map<String, Map<String, dynamic>> englishResolvedCache = const {},
+    Random? rng,
+  }) {
+    final random = rng ?? Random();
+
+    // Bucket 1: Starred Tables (interleaved across all starred tables)
+    final List<StarredQuestionItem> tableBucket = [];
+    if (starredTables.isNotEmpty) {
+      final perTableQueues = <List<StarredQuestionItem>>[];
+      for (final tbl in starredTables) {
+        if (tbl <= 0) continue;
+        final mults = List<int>.from(_kStarredTableMultipliers)..shuffle(random);
+        final qList = <StarredQuestionItem>[];
+        for (final m in mults) {
+          final ans = tbl * m;
+          final d1 = ans + tbl;
+          final d2 = ans - tbl > 0 ? ans - tbl : ans + 2 * tbl;
+          final d3 = ans + 10;
+          final dSet = <String>{'$ans', '$d1', '$d2', '$d3'};
+          int extra = 2;
+          while (dSet.length < 4) {
+            dSet.add('${ans + extra}');
+            extra += 2;
+          }
+          final opts = dSet.take(4).toList()..shuffle(random);
+          qList.add(
+            StarredQuestionItem(
+              uniqueKey: 'table_${tbl}_x_$m',
+              prompt: '$tbl × $m = ?',
+              correctAnswer: '$ans',
+              options: opts,
+              topicName: 'Table of $tbl',
+              shortTopic: 'Table $tbl',
+              explanation: '$tbl multiplied by $m equals $ans.',
+              topicId: 'tables',
+            ),
+          );
+        }
+        perTableQueues.add(qList);
+      }
+      int maxLen = 0;
+      for (final l in perTableQueues) {
+        if (l.length > maxLen) maxLen = l.length;
+      }
+      for (int i = 0; i < maxLen; i++) {
+        for (final l in perTableQueues) {
+          if (i < l.length) tableBucket.add(l[i]);
+        }
+      }
+    }
+
+    // Bucket 2: Starred Formulas & Concepts (interleaved across concepts)
+    final List<StarredQuestionItem> formulaBucket = [];
+    if (starredFormulaIds.isNotEmpty) {
+      final perConceptQueues = <List<StarredQuestionItem>>[];
+      for (final fId in starredFormulaIds) {
+        final concept = ConceptFormulaRepository.getById(fId);
+        if (concept == null) continue;
+        final tName = '${concept.pillar.shortName} • ${concept.title}';
+        final sTopic = concept.pillar.shortName;
+        final qList = <StarredQuestionItem>[];
+        if (concept.practiceQuestions.isNotEmpty) {
+          for (final q in concept.practiceQuestions) {
+            final opts = List<String>.from(q.options);
+            if (q.correctAnswer.trim().isNotEmpty &&
+                !opts.contains(q.correctAnswer.trim())) {
+              opts.add(q.correctAnswer.trim());
+            }
+            qList.add(
+              StarredQuestionItem(
+                uniqueKey: 'concept_${fId}_${q.id}',
+                prompt: q.prompt,
+                correctAnswer: q.correctAnswer,
+                options: opts,
+                topicName: tName,
+                shortTopic: sTopic,
+                explanation: q.explanation,
+                diagramType: q.diagramType ?? concept.diagramType,
+                topicId: q.topicId,
+              ),
+            );
+          }
+        } else {
+          // Single formula recall fallback
+          qList.add(
+            StarredQuestionItem(
+              uniqueKey: 'concept_formula_$fId',
+              prompt: 'Recall formula & application: ${concept.title}',
+              correctAnswer: concept.formula,
+              options: const [],
+              topicName: tName,
+              shortTopic: sTopic,
+              explanation: '${concept.formula}\n\n${concept.explanation}',
+              diagramType: concept.diagramType,
+              topicId: fId,
+            ),
+          );
+        }
+        qList.shuffle(random);
+        perConceptQueues.add(qList);
+      }
+      int maxLen = 0;
+      for (final l in perConceptQueues) {
+        if (l.length > maxLen) maxLen = l.length;
+      }
+      for (int i = 0; i < maxLen; i++) {
+        for (final l in perConceptQueues) {
+          if (i < l.length) formulaBucket.add(l[i]);
+        }
+      }
+    }
+
+    // Bucket 3: Individually Starred Questions (PYQs / Drills)
+    final List<StarredQuestionItem> questionBucket = [];
+    for (final raw in starredQuestions) {
+      final prompt = (raw['prompt'] as String?)?.trim() ?? '';
+      final ans = (raw['correctAnswer'] as String?)?.trim() ?? '';
+      if (prompt.isEmpty) continue;
+      final opts = (raw['options'] as List?)
+              ?.map((e) => e.toString())
+              .where((e) => e.isNotEmpty)
+              .toList() ??
+          <String>[];
+      if (ans.isNotEmpty && !opts.contains(ans)) opts.add(ans);
+      final topicName = (raw['topicName'] as String?)?.trim() ??
+          (raw['topicId'] as String?)?.trim() ??
+          'Starred Question';
+      final shortTopic = topicName.length > 22
+          ? topicName.split('•').first.trim()
+          : topicName;
+      questionBucket.add(
+        StarredQuestionItem(
+          uniqueKey: 'sq_${prompt.toLowerCase()}',
+          prompt: prompt,
+          correctAnswer: ans,
+          options: opts,
+          topicName: topicName,
+          shortTopic: shortTopic,
+          explanation: (raw['explanation'] as String?) ?? '',
+          diagramType: raw['diagramType'] as String?,
+          topicId: (raw['topicId'] as String?) ?? 'starred_question',
+        ),
+      );
+    }
+    questionBucket.shuffle(random);
+
+    // Bucket 4: Bookmarked English Words / Idioms / OWS
+    final List<StarredQuestionItem> englishBucket = [];
+    for (final rawWord in englishBookmarks) {
+      final key = rawWord.trim().toUpperCase();
+      if (key.isEmpty) continue;
+
+      final cached = englishResolvedCache[key];
+      if (cached != null) {
+        englishBucket.add(
+          StarredQuestionItem(
+            uniqueKey: 'eng_$key',
+            prompt: (cached['prompt'] as String?) ?? 'Recall word: $rawWord',
+            correctAnswer: (cached['correctAnswer'] as String?) ?? rawWord,
+            options: (cached['options'] as List?)
+                    ?.map((e) => e.toString())
+                    .toList() ??
+                [],
+            topicName: (cached['topicName'] as String?) ?? 'English • Vocabulary',
+            shortTopic: 'English',
+            explanation: (cached['explanation'] as String?) ?? '',
+            topicId: 'english_vocab',
+          ),
+        );
+        continue;
+      }
+
+      // Resolve directly from static banks if not cached
+      final resolved = _resolveEnglishBookmarkItem(key);
+      if (resolved != null) englishBucket.add(resolved);
+    }
+    englishBucket.shuffle(random);
+
+    // Interleave across all active buckets so every starred category gets fair turns!
+    final activeBuckets = <List<StarredQuestionItem>>[
+      if (questionBucket.isNotEmpty) questionBucket,
+      if (formulaBucket.isNotEmpty) formulaBucket,
+      if (englishBucket.isNotEmpty) englishBucket,
+      if (tableBucket.isNotEmpty) tableBucket,
+    ];
+
+    final List<StarredQuestionItem> merged = [];
+    final Set<String> seenKeys = {};
+    int maxBucketLen = 0;
+    for (final b in activeBuckets) {
+      if (b.length > maxBucketLen) maxBucketLen = b.length;
+    }
+    for (int i = 0; i < maxBucketLen; i++) {
+      for (final b in activeBuckets) {
+        if (i < b.length) {
+          final item = b[i];
+          if (!seenKeys.contains(item.uniqueKey)) {
+            seenKeys.add(item.uniqueKey);
+            merged.add(item);
+          }
+        }
+      }
+    }
+    return merged;
+  }
+
+  static StarredQuestionItem? _resolveEnglishBookmarkItem(String upperWord) {
+    final svc = VocabDictionaryService();
+    // 1. Check EnglishContentBank rich topics
+    for (final t in EnglishContentBank.topics) {
+      if (t.word.trim().toUpperCase() == upperWord) {
+        if (t.exercises.isNotEmpty) {
+          final ex = t.exercises.first;
+          final ans = (ex.correctIndex >= 0 && ex.correctIndex < ex.options.length)
+              ? ex.options[ex.correctIndex]
+              : t.word;
+          return StarredQuestionItem(
+            uniqueKey: 'eng_$upperWord',
+            prompt: ex.questionText,
+            correctAnswer: ans,
+            options: List<String>.from(ex.options),
+            topicName: 'English • Vocabulary (${t.word})',
+            shortTopic: 'English Vocab',
+            explanation: ex.explanation,
+            topicId: 'english_vocab',
+          );
+        }
+        final syn = t.synonyms.isNotEmpty ? t.synonyms.first : t.rootWord;
+        return StarredQuestionItem(
+          uniqueKey: 'eng_$upperWord',
+          prompt: 'Synonym of "${t.word}"?',
+          correctAnswer: syn,
+          options: [syn, 'Obscure', 'Hostile', 'Negligible'],
+          topicName: 'English • Vocabulary (${t.word})',
+          shortTopic: 'English Vocab',
+          explanation: '${t.word}: Synonyms = ${t.synonyms.join(', ')}',
+          topicId: 'english_vocab',
+        );
+      }
+    }
+
+    // 2. Check One Word Substitution (Blackbook / Dictionary)
+    for (final item in svc.ows) {
+      if (item.word.trim().toUpperCase() == upperWord) {
+        return StarredQuestionItem(
+          uniqueKey: 'eng_$upperWord',
+          prompt: 'One Word: ${item.phrase}',
+          correctAnswer: item.word,
+          options: _pickEnglishDistractors(
+            item.word,
+            svc.ows.map((e) => e.word).toList(),
+          ),
+          topicName: 'English • One Word Substitution',
+          shortTopic: 'English OWS',
+          explanation: '${item.word}: ${item.phrase}'
+              '${item.hindiMeaning.isNotEmpty ? ' (${item.hindiMeaning})' : ''}',
+          topicId: 'english_vocab',
+        );
+      }
+    }
+
+    // 3. Check Idioms
+    for (final item in svc.idioms) {
+      if (item.idiom.trim().toUpperCase() == upperWord) {
+        return StarredQuestionItem(
+          uniqueKey: 'eng_$upperWord',
+          prompt: 'Idiom meaning: "${item.idiom}"',
+          correctAnswer: item.englishMeaning,
+          options: _pickEnglishDistractors(
+            item.englishMeaning,
+            svc.idioms.map((e) => e.englishMeaning).toList(),
+          ),
+          topicName: 'English • Idioms & Phrases',
+          shortTopic: 'English Idioms',
+          explanation: '"${item.idiom}" means: ${item.englishMeaning}'
+              '${item.hindiMeaning.isNotEmpty ? ' (${item.hindiMeaning})' : ''}',
+          topicId: 'english_vocab',
+        );
+      }
+    }
+
+    // 4. Check Syn/Ant
+    for (final item in svc.synAnt) {
+      if (item.word.trim().toUpperCase() == upperWord) {
+        final syn = item.synonyms.isNotEmpty
+            ? item.synonyms.first
+            : (item.definition.isNotEmpty ? item.definition : item.hindiMeaning);
+        return StarredQuestionItem(
+          uniqueKey: 'eng_$upperWord',
+          prompt: 'Synonym / meaning of "${item.word}"?',
+          correctAnswer: syn,
+          options: _pickEnglishDistractors(
+            syn,
+            svc.synAnt
+                .map((e) => e.synonyms.isNotEmpty
+                    ? e.synonyms.first
+                    : e.definition)
+                .toList(),
+          ),
+          topicName: 'English • Synonyms & Antonyms',
+          shortTopic: 'English Vocab',
+          explanation: '${item.word}: ${item.definition.isNotEmpty ? item.definition : item.hindiMeaning}. '
+              'Synonyms: ${item.synonyms.join(', ')}',
+          topicId: 'english_vocab',
+        );
+      }
+    }
+
+    // 5. Check Homonyms
+    for (final item in svc.homonyms) {
+      if (item.word1.trim().toUpperCase() == upperWord) {
+        return StarredQuestionItem(
+          uniqueKey: 'eng_$upperWord',
+          prompt: 'Meaning of homonym "${item.word1}" (vs "${item.word2}")?',
+          correctAnswer: item.meaning1,
+          options: _pickEnglishDistractors(
+            item.meaning1,
+            [item.meaning2, ...svc.homonyms.map((e) => e.meaning1)],
+          ),
+          topicName: 'English • Homonyms',
+          shortTopic: 'English Vocab',
+          explanation: '${item.word1}: ${item.meaning1} | ${item.word2}: ${item.meaning2}',
+          topicId: 'english_vocab',
+        );
+      }
+    }
+
+    // 6. Check Spellings
+    for (final item in svc.spellings) {
+      if (item.correctWord.trim().toUpperCase() == upperWord) {
+        final opts = {item.correctWord, ...item.wrongOptions.take(3)}.toList()..shuffle();
+        return StarredQuestionItem(
+          uniqueKey: 'eng_$upperWord',
+          prompt: 'Choose the correctly spelt word:',
+          correctAnswer: item.correctWord,
+          options: opts,
+          topicName: 'English • Spelling Check',
+          shortTopic: 'Spelling',
+          explanation: '${item.correctWord} (${item.hindiMeaning}). ${item.trickyPart}',
+          topicId: 'english_vocab',
+        );
+      }
+    }
+
+    // 7. Check Boosters
+    for (final item in svc.boosters) {
+      if (item.word.trim().toUpperCase() == upperWord) {
+        final ans = item.synonyms.isNotEmpty ? item.synonyms.first : item.englishMeaning;
+        return StarredQuestionItem(
+          uniqueKey: 'eng_$upperWord',
+          prompt: 'Meaning / synonym of "${item.word}"?',
+          correctAnswer: ans,
+          options: _pickEnglishDistractors(
+            ans,
+            svc.boosters.map((e) => e.englishMeaning).toList(),
+          ),
+          topicName: 'English • ${item.section}',
+          shortTopic: 'English Vocab',
+          explanation: '${item.word}: ${item.englishMeaning}',
+          topicId: 'english_vocab',
+        );
+      }
+    }
+
+    // 8. Fallback so bookmarked words still participate in open-to-solve practice
+    return StarredQuestionItem(
+      uniqueKey: 'eng_$upperWord',
+      prompt: 'Recall meaning & synonyms of "$upperWord"',
+      correctAnswer: upperWord,
+      options: const [],
+      topicName: 'English • Vocabulary ($upperWord)',
+      shortTopic: 'English Vocab',
+      explanation: 'Revise "$upperWord" from Blackbook Vocabulary Dictionary.',
+      topicId: 'english_vocab',
+    );
+  }
+
+  static List<String> _pickEnglishDistractors(
+      String answer, List<String> candidates) {
+    final Set<String> opts = {answer.trim()};
+    for (final c in candidates) {
+      final t = c.trim();
+      if (t.isNotEmpty && t.toLowerCase() != answer.trim().toLowerCase()) {
+        opts.add(t);
+        if (opts.length >= 4) break;
+      }
+    }
+    return opts.toList()..shuffle();
+  }
+
+  /// Plans `slotCount` slots (typically 5) from `pool`, picking `min(5, pool.length)`
+  /// distinct questions per slot so single-question stars are never duplicated 5x in one slot.
+  static List<List<StarredQuestionItem>> planStarredSlotsForCycle({
+    required List<StarredQuestionItem> pool,
+    int slotCount = 5,
+    int startCursor = 0,
+  }) {
+    if (pool.isEmpty || slotCount <= 0) return [];
+    final int perSlot = min(5, pool.length);
+    final List<List<StarredQuestionItem>> slots = [];
+    int cursor = startCursor % pool.length;
+
+    for (int s = 0; s < slotCount; s++) {
+      final List<StarredQuestionItem> picked = [];
+      final Set<String> usedInSlot = {};
+      int guard = 0;
+      while (picked.length < perSlot && guard < pool.length * 2) {
+        final item = pool[cursor % pool.length];
+        cursor = (cursor + 1) % pool.length;
+        guard++;
+        if (!usedInSlot.contains(item.uniqueKey)) {
+          usedInSlot.add(item.uniqueKey);
+          picked.add(item);
+        }
+      }
+      slots.add(picked);
+    }
+    return slots;
+  }
+
+  /// Schedules up to 5 daily notification slots (08:30, 11:30, 14:30, 17:30, 20:30),
+  /// each delivering `min(5, pool.length)` distinct starred questions without repeating.
+  Future<void> scheduleStarredDailyPractice({bool forceReschedule = false}) async {
+    final prefs = await SharedPreferences.getInstance();
+
+    final rawTables = prefs.getStringList(_kStarredTables) ?? [];
+    final starredTables = rawTables
+        .map((e) => int.tryParse(e) ?? 0)
+        .where((e) => e > 0)
+        .toList()
+      ..sort();
+    final starredFormulas = List<String>.from(
+        prefs.getStringList(_kStarredFormulas) ?? [])
+      ..sort();
+    final rawQuestions = prefs.getStringList(_kStarredQuestions) ?? [];
+    final List<Map<String, dynamic>> starredQuestions = [];
+    for (final s in rawQuestions) {
+      try {
+        starredQuestions.add(Map<String, dynamic>.from(jsonDecode(s) as Map));
+      } catch (_) {}
+    }
+    final englishBookmarks = List<String>.from(
+        prefs.getStringList(_kEnglishBookmarks) ?? [])
+      ..sort();
+
+    // Sync/refresh resolved English cache while main isolate has dictionary loaded
+    Map<String, Map<String, dynamic>> englishCache = {};
+    final cachedStr = prefs.getString(_kStarredEnglishCache);
+    if (cachedStr != null && cachedStr.isNotEmpty) {
+      try {
+        final rawMap = jsonDecode(cachedStr) as Map<String, dynamic>;
+        rawMap.forEach((k, v) {
+          if (v is Map) englishCache[k] = Map<String, dynamic>.from(v);
+        });
+      } catch (_) {}
+    }
+    if (VocabDictionaryService().isLoaded && englishBookmarks.isNotEmpty) {
+      for (final bw in englishBookmarks) {
+        final key = bw.trim().toUpperCase();
+        if (key.isEmpty) continue;
+        final item = _resolveEnglishBookmarkItem(key);
+        if (item != null && item.options.isNotEmpty) {
+          englishCache[key] = {
+            'prompt': item.prompt,
+            'correctAnswer': item.correctAnswer,
+            'options': item.options,
+            'topicName': item.topicName,
+            'explanation': item.explanation,
+          };
+        }
+      }
+      await prefs.setString(_kStarredEnglishCache, jsonEncode(englishCache));
+    }
+
+    final signature =
+        'T:${starredTables.join(',')}|F:${starredFormulas.join(',')}|Q:${starredQuestions.length}|E:${englishBookmarks.join(',')}';
+
+    final bool nothingStarred = starredTables.isEmpty &&
+        starredFormulas.isEmpty &&
+        starredQuestions.isEmpty &&
+        englishBookmarks.isEmpty;
+
+    if (nothingStarred) {
+      await _cancelAllStarredSlotNotifications();
+      await prefs.remove(_kStarredSignature);
+      await prefs.remove(_kStarredSlotTimestamps);
+      await prefs.remove(_kStarredOrder);
+      await prefs.remove(_kStarredCursor);
+      return;
+    }
+
+    if (!_isInitialized) return;
+
+    final now = DateTime.now();
+    final upcomingSlots = computeNextStarredSlots(now);
+    final prevSignature = prefs.getString(_kStarredSignature) ?? '';
+    final bool signatureChanged = forceReschedule || prevSignature != signature;
+
+    Map<String, int> savedSlotTs = {};
+    if (!signatureChanged) {
+      final tsStr = prefs.getString(_kStarredSlotTimestamps);
+      if (tsStr != null && tsStr.isNotEmpty) {
+        try {
+          final decoded = jsonDecode(tsStr) as Map<String, dynamic>;
+          decoded.forEach((k, v) {
+            if (v is num) savedSlotTs[k] = v.toInt();
+          });
+        } catch (_) {}
+      }
+    }
+
+    // Identify which slots actually need (re-)scheduling
+    final List<MapEntry<int, DateTime>> slotsToSchedule = [];
+    for (final entry in upcomingSlots) {
+      final sKey = entry.key.toString();
+      final existingMs = savedSlotTs[sKey];
+      final targetMs = entry.value.millisecondsSinceEpoch;
+      final alreadyValid = !signatureChanged &&
+          existingMs != null &&
+          (existingMs - targetMs).abs() < 60000 &&
+          entry.value.isAfter(now.add(const Duration(seconds: 30)));
+      if (!alreadyValid) {
+        slotsToSchedule.add(entry);
+      }
+    }
+
+    if (slotsToSchedule.isEmpty) return;
+
+    if (signatureChanged) {
+      await _cancelAllStarredSlotNotifications();
+      savedSlotTs.clear();
+    }
+
+    final pool = buildStarredQuestionPoolFromData(
+      starredTables: starredTables,
+      starredFormulaIds: starredFormulas,
+      starredQuestions: starredQuestions,
+      englishBookmarks: englishBookmarks,
+      englishResolvedCache: englishCache,
+    );
+    if (pool.isEmpty) return;
+
+    // Persist rotated key order so even app restarts progress across unseen items
+    final Map<String, StarredQuestionItem> byKey = {
+      for (final item in pool) item.uniqueKey: item,
+    };
+
+    List<String> orderKeys = [];
+    int cursor = 0;
+    if (!signatureChanged) {
+      orderKeys = (prefs.getStringList(_kStarredOrder) ?? [])
+          .where((k) => byKey.containsKey(k))
+          .toList();
+      cursor = prefs.getInt(_kStarredCursor) ?? 0;
+    }
+    if (orderKeys.length != pool.length) {
+      orderKeys = pool.map((e) => e.uniqueKey).toList();
+      cursor = 0;
+    }
+
+    final orderedPool = orderKeys.map((k) => byKey[k]!).toList();
+    final planned = planStarredSlotsForCycle(
+      pool: orderedPool,
+      slotCount: slotsToSchedule.length,
+      startCursor: cursor,
+    );
+
+    final int perSlot = min(5, orderedPool.length);
+    final int nextCursor =
+        (cursor + (slotsToSchedule.length * perSlot)) % orderedPool.length;
+
+    // When we wrap cleanly back over the whole pool (> 5 items), reshuffle order for tomorrow
+    if (orderedPool.length > 5 &&
+        cursor + (slotsToSchedule.length * perSlot) >= orderedPool.length) {
+      final reshuffled = List<String>.from(orderKeys)..shuffle(Random());
+      await prefs.setStringList(_kStarredOrder, reshuffled);
+      await prefs.setInt(_kStarredCursor, 0);
+    } else {
+      await prefs.setStringList(_kStarredOrder, orderKeys);
+      await prefs.setInt(_kStarredCursor, nextCursor);
+    }
+
+    await prefs.setString(_kStarredSignature, signature);
+
+    for (int i = 0; i < slotsToSchedule.length; i++) {
+      final slotIdx = slotsToSchedule[i].key;
+      final slotTime = slotsToSchedule[i].value;
+      final items = planned[i];
+
+      // Clear old notifications in this slot index (0..4) before writing
+      for (int q = 0; q < 5; q++) {
+        await _plugin.cancel(id: _kStarredSlotIdBase + (slotIdx * 10) + q);
+      }
+
+      for (int qIdx = 0; qIdx < items.length; qIdx++) {
+        final item = items[qIdx];
+        final notifId = _kStarredSlotIdBase + (slotIdx * 10) + qIdx;
+        // Stagger by 2s per notification so Android/MIUI/Vivo doesn't rate-drop bursts;
+        // chime only on the 1st question of the slot
+        final fireTime = slotTime.add(Duration(seconds: qIdx * 2));
+        await _scheduleSingleStarredQuestion(
+          id: notifId,
+          slotIdx: slotIdx,
+          qIdx: qIdx,
+          slotTotal: items.length,
+          item: item,
+          scheduledTime: fireTime,
+          playSound: qIdx == 0,
+        );
+      }
+
+      savedSlotTs[slotIdx.toString()] = slotTime.millisecondsSinceEpoch;
+    }
+
+    await prefs.setString(_kStarredSlotTimestamps, jsonEncode(savedSlotTs));
+  }
+
+  Future<void> _scheduleSingleStarredQuestion({
+    required int id,
+    required int slotIdx,
+    required int qIdx,
+    required int slotTotal,
+    required StarredQuestionItem item,
+    required DateTime scheduledTime,
+    required bool playSound,
+  }) async {
+    final slotLabel = _kSlotLabels[slotIdx.clamp(0, _kSlotLabels.length - 1)];
+    final countTag = slotTotal > 1 ? ' [${qIdx + 1}/$slotTotal]' : '';
+    final trimmedPrompt = item.prompt.trim();
+    final bool needsEqualsQ = !trimmedPrompt.endsWith('?') &&
+        !trimmedPrompt.contains(':') &&
+        !RegExp(r'[a-zA-Z]{4,}').hasMatch(trimmedPrompt);
+    final cleanDisplayPrompt = needsEqualsQ ? '$trimmedPrompt = ?' : trimmedPrompt;
+
+    final payload = jsonEncode({
+      'type': 'starred_question',
+      'formula': cleanPrompt(item.prompt).isNotEmpty
+          ? cleanPrompt(item.prompt)
+          : item.prompt,
+      'correctAnswer': item.correctAnswer,
+      'options': item.options,
+      'topicName': item.topicName,
+      'shortTopic': item.shortTopic,
+      'topicId': item.topicId,
+      'explanation': item.explanation,
+      'diagramType': item.diagramType,
+      'isSmall': item.isSmall,
+      'slotIdx': slotIdx,
+      'qIndex': qIdx,
+    });
+
+    final String titleText;
+    final String bodyText;
+    final BigTextStyleInformation bigTextStyle;
+    final List<AndroidNotificationAction> actions;
+
+    if (item.isSmall) {
+      // Small Question: Show exact question + 3 MCQ buttons (and body tap opens app)
+      final rawOptsJoined =
+          item.options.isNotEmpty ? item.options.join('~') : null;
+      final quickOpts = _generateSmartOptions(
+        item.prompt,
+        item.correctAnswer,
+        rawOptsJoined,
+      );
+      final letters = ['(A)', '(B)', '(C)'];
+      actions = [];
+      for (int i = 0; i < quickOpts.length && i < 3; i++) {
+        final opt = quickOpts[i];
+        actions.add(
+          AndroidNotificationAction(
+            'STAR_OPT_$opt',
+            '${letters[i]} $opt',
+            showsUserInterface: false,
+            cancelNotification: false,
+          ),
+        );
+      }
+
+      titleText = '⭐ ${item.shortTopic}$countTag: $cleanDisplayPrompt';
+      bodyText = 'Tap the right option below or tap card to solve in app.';
+      bigTextStyle = BigTextStyleInformation(
+        '📐 Question: $cleanDisplayPrompt\n\n'
+        '⭐ $slotLabel • ${item.topicName}\n'
+        'Tap an option button below to answer directly, or tap here to open the app.',
+        contentTitle: '⭐ ${item.shortTopic}$countTag: $cleanDisplayPrompt',
+        summaryText: slotLabel,
+      );
+    } else {
+      // Large / Diagram Question: Show Topic Name cleanly; clicking opens app directly to solve it!
+      actions = const <AndroidNotificationAction>[
+        AndroidNotificationAction(
+          'OPEN_APP',
+          '📖 Open & Solve',
+          showsUserInterface: true,
+          cancelNotification: false,
+        ),
+      ];
+
+      titleText = '⭐ Starred Topic$countTag: ${item.topicName}';
+      bodyText = 'Tap to open PrepVanta and solve this ${item.shortTopic} question.';
+      bigTextStyle = BigTextStyleInformation(
+        '📚 Topic: ${item.topicName}\n\n'
+        '⭐ $slotLabel\n'
+        'Tap this notification to open PrepVanta and solve the complete question.',
+        contentTitle: '⭐ Starred Topic$countTag: ${item.topicName}',
+        summaryText: slotLabel,
+      );
+    }
+
+    final details = NotificationDetails(
+      android: AndroidNotificationDetails(
+        _kStarredChannel,
+        'Starred Practice & Drills',
+        channelDescription:
+            'Daily starred question practice and speed drill alerts',
+        importance: Importance.max,
+        priority: Priority.high,
+        ongoing: false,
+        autoCancel: true,
+        category: AndroidNotificationCategory.reminder,
+        visibility: NotificationVisibility.public,
+        dismissIsolate: NotificationDismissedIsolate.background,
+        color: const Color(0xFFF59E0B),
+        colorized: true,
+        playSound: playSound,
+        enableVibration: playSound,
+        ticker: 'PrepVanta Starred Practice',
+        subText: slotLabel,
+        styleInformation: bigTextStyle,
+        actions: actions,
+      ),
+    );
+
+    await _safeZonedSchedule(
+      id: id,
+      title: titleText,
+      body: bodyText,
+      scheduledDate: _tzFrom(scheduledTime),
+      notificationDetails: details,
+      payload: payload,
+    );
+  }
+
+  Future<void> _cancelAllStarredSlotNotifications() async {
+    if (!_isInitialized) return;
+    await _plugin.cancel(id: _kStarredDailyId);
+    for (int s = 0; s < 5; s++) {
+      for (int q = 0; q < 5; q++) {
+        await _plugin.cancel(id: _kStarredSlotIdBase + (s * 10) + q);
+      }
+    }
+  }
 
   Future<void> scheduleStarredTableNotification(
       int tableNum, {bool onlyIfNotScheduled = false}) async {
@@ -1671,78 +2696,27 @@ class NotificationService {
     final due = DateTime.now().add(const Duration(minutes: 60));
     await prefs.setString('$_kRecallDuePrefix$formula', due.toIso8601String());
 
-    if (!_isInitialized) return;
     final starredTables = prefs.getStringList(_kStarredTables) ?? [];
-
     if (!starredTables.contains(tableNum.toString())) {
       starredTables.add(tableNum.toString());
       await prefs.setStringList(_kStarredTables, starredTables);
     }
 
-    if (onlyIfNotScheduled) {
-      final lastScheduled =
-          prefs.getString('starred_daily_last_scheduled') ?? '';
-      final today = DateTime.now().toIso8601String().substring(0, 10);
-      if (lastScheduled == today) return;
-    }
-
-    final allStarred =
-        starredTables.map((s) => int.tryParse(s) ?? 0).toList();
-    if (allStarred.isEmpty) return;
-
-    final offset = prefs.getInt(_kRotationOffset) ?? 0;
-    final batch = <int>[];
-    for (int i = 0; i < 5 && i < allStarred.length; i++) {
-      batch.add(allStarred[(offset + i) % allStarred.length]);
-    }
-    await prefs.setInt(_kRotationOffset, (offset + 5) % allStarred.length);
-    await prefs.setString('starred_daily_last_scheduled',
-        DateTime.now().toIso8601String().substring(0, 10));
-
-    var scheduleTime =
-        DateTime(DateTime.now().year, DateTime.now().month, DateTime.now().day, 9, 0);
-    if (scheduleTime.isBefore(DateTime.now())) {
-      scheduleTime = scheduleTime.add(const Duration(days: 1));
-    }
-    scheduleTime = _applyQuietHours(scheduleTime);
-
-    final details = const NotificationDetails(
-      android: AndroidNotificationDetails(
-        _kStarredChannel,
-        'Starred Practice & Drills',
-        importance: Importance.max,
-        priority: Priority.max,
-        playSound: true,
-        enableVibration: true,
-      ),
-    );
-
-    await _safeZonedSchedule(
-      id: _kStarredDailyId,
-      title: '⭐ Daily Starred Practice',
-      body: 'Practise tables: ${batch.join(', ')}  •  Tap to start',
-      scheduledDate: _tzFrom(scheduleTime),
-      notificationDetails: details,
-      payload: jsonEncode({'type': 'starred', 'tables': batch}),
-    );
+    await scheduleStarredDailyPractice(forceReschedule: !onlyIfNotScheduled);
   }
 
   Future<void> cancelStarredTableNotification(int tableNum) async {
-    if (!_isInitialized) return;
+    final prefs = await SharedPreferences.getInstance();
     if (tableNum == 0) {
-      await _plugin.cancel(id: _kStarredDailyId);
-      final prefs = await SharedPreferences.getInstance();
       await prefs.remove(_kStarredTables);
       await prefs.remove(_kRotationOffset);
-      return;
+    } else {
+      final starredTables = prefs.getStringList(_kStarredTables) ?? [];
+      starredTables.remove(tableNum.toString());
+      await prefs.setStringList(_kStarredTables, starredTables);
     }
-    final prefs = await SharedPreferences.getInstance();
-    final starredTables = prefs.getStringList(_kStarredTables) ?? [];
-    starredTables.remove(tableNum.toString());
-    await prefs.setStringList(_kStarredTables, starredTables);
-    if (starredTables.isEmpty) {
-      await _plugin.cancel(id: _kStarredDailyId);
-    }
+    // Reschedule remaining starred items (formulas / questions / English), or cancel if none left
+    await scheduleStarredDailyPractice(forceReschedule: true);
   }
 
   // ─────────────────────────────── 3-DAY RECALL ────────────────────────────

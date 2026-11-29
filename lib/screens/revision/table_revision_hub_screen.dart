@@ -542,7 +542,7 @@ class _TableRevisionHubScreenState extends State<TableRevisionHubScreen> {
                     ),
                     const SizedBox(height: 8),
                     const Text(
-                      'Select any table from 1 to 50 and tap the ⭐ Star icon to receive automatic 30-minute revision alerts!',
+                      'Select any table from 1 to 50 and tap the ⭐ Star icon to receive 5 daily practice quizzes (5 different questions each time)!',
                       textAlign: TextAlign.center,
                       style: TextStyle(fontSize: 13, color: AppTheme.textSecondary, height: 1.4),
                     ),

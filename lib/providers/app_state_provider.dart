@@ -348,6 +348,65 @@ class AppStateProvider extends ChangeNotifier {
     if (_prefs != null) {
       await _prefs!.setStringList('starred_formulas', _starredFormulas.toList());
     }
+    if (_notificationsEnabled) {
+      await NotificationService().scheduleStarredDailyPractice(forceReschedule: true);
+    }
+    notifyListeners();
+  }
+
+  // Starred Individual Questions (Practice Quiz / Concept PYQs)
+  final List<Map<String, dynamic>> _starredQuestions = [];
+  List<Map<String, dynamic>> get starredQuestions => List.unmodifiable(_starredQuestions);
+
+  String _cleanQuestionKey(QuestionModel q) =>
+      NotificationService().cleanPrompt(q.prompt).toLowerCase();
+
+  bool isQuestionStarred(QuestionModel q) {
+    final cleanKey = _cleanQuestionKey(q);
+    return _starredQuestions.any((item) {
+      final itemId = item['id']?.toString() ?? '';
+      final itemPrompt = item['prompt']?.toString() ?? '';
+      return (q.id.isNotEmpty && itemId == q.id) ||
+          NotificationService().cleanPrompt(itemPrompt).toLowerCase() == cleanKey;
+    });
+  }
+
+  Future<void> toggleStarQuestion(QuestionModel q, {String? topicName}) async {
+    final cleanKey = _cleanQuestionKey(q);
+    final existingIdx = _starredQuestions.indexWhere((item) {
+      final itemId = item['id']?.toString() ?? '';
+      final itemPrompt = item['prompt']?.toString() ?? '';
+      return (q.id.isNotEmpty && itemId == q.id) ||
+          NotificationService().cleanPrompt(itemPrompt).toLowerCase() == cleanKey;
+    });
+
+    if (existingIdx != -1) {
+      _starredQuestions.removeAt(existingIdx);
+    } else {
+      final topicTitle = (topicName != null && topicName.trim().isNotEmpty)
+          ? topicName.trim()
+          : (q.topicId.isNotEmpty ? q.topicId : 'Starred Practice');
+      _starredQuestions.insert(0, {
+        'id': q.id,
+        'prompt': q.prompt,
+        'correctAnswer': q.correctAnswer,
+        'options': q.options,
+        'explanation': q.explanation,
+        'topicId': q.topicId,
+        'topicName': topicTitle,
+        if (q.diagramType != null) 'diagramType': q.diagramType,
+      });
+    }
+
+    if (_prefs != null) {
+      await _prefs!.setStringList(
+        'starred_questions',
+        _starredQuestions.map((m) => json.encode(m)).toList(),
+      );
+    }
+    if (_notificationsEnabled) {
+      await NotificationService().scheduleStarredDailyPractice(forceReschedule: true);
+    }
     notifyListeners();
   }
 
@@ -850,6 +909,9 @@ class AppStateProvider extends ChangeNotifier {
     if (_prefs != null) {
       await _prefs!.setStringList('english_bookmarks', _bookmarkedEnglishWords.toList());
     }
+    if (_notificationsEnabled) {
+      await NotificationService().scheduleStarredDailyPractice(forceReschedule: true);
+    }
     notifyListeners();
   }
 
@@ -1157,6 +1219,7 @@ class AppStateProvider extends ChangeNotifier {
     _allMistakes.clear();
     _starredTables.clear();
     _starredFormulas.clear();
+    _starredQuestions.clear();
     _revisionItems.clear();
     _todayAttempted = 0;
     _streakDays = 1;
@@ -1193,6 +1256,7 @@ class AppStateProvider extends ChangeNotifier {
       await _prefs!.setStringList('all_mistakes_notebook', []);
       await _prefs!.setStringList('starred_tables', []);
       await _prefs!.setStringList('starred_formulas', []);
+      await _prefs!.setStringList('starred_questions', []);
       await _prefs!.setStringList('custom_revision_items', []);
       await _prefs!.setInt('today_attempted', 0);
       await _prefs!.setInt('streak_days', 1);
@@ -1265,6 +1329,7 @@ class AppStateProvider extends ChangeNotifier {
     _allMistakes.clear();
     _starredTables.clear();
     _starredFormulas.clear();
+    _starredQuestions.clear();
     _revisionItems.clear();
     _todayAttempted = 0;
     _streakDays = 1;
@@ -1293,6 +1358,7 @@ class AppStateProvider extends ChangeNotifier {
       await _prefs!.remove('all_mistakes_notebook');
       await _prefs!.remove('starred_tables');
       await _prefs!.remove('starred_formulas');
+      await _prefs!.remove('starred_questions');
       await _prefs!.remove('custom_revision_items');
       await _prefs!.remove('today_attempted');
       await _prefs!.remove('streak_days');
@@ -1615,17 +1681,23 @@ class AppStateProvider extends ChangeNotifier {
     if (starred != null && starred.isNotEmpty) {
       _starredTables.addAll(starred.map((e) => int.tryParse(e) ?? 0).where((e) => e > 0));
     }
-    if (_starredTables.isNotEmpty && _notificationsEnabled) {
-      NotificationService().scheduleStarredTableNotification(_starredTables.last, onlyIfNotScheduled: true);
-    } else {
-      NotificationService().cancelStarredTableNotification(0);
-    }
 
     // Load starred formulas
     List<String>? starredFormulasList = _prefs!.getStringList('starred_formulas');
     if (starredFormulasList != null) {
       _starredFormulas.clear();
       _starredFormulas.addAll(starredFormulasList);
+    }
+
+    // Load starred individual questions
+    List<String>? starredQuestionsList = _prefs!.getStringList('starred_questions');
+    _starredQuestions.clear();
+    if (starredQuestionsList != null && starredQuestionsList.isNotEmpty) {
+      for (final s in starredQuestionsList) {
+        try {
+          _starredQuestions.add(Map<String, dynamic>.from(json.decode(s) as Map));
+        } catch (_) {}
+      }
     }
 
     // Load active study plan
@@ -1740,6 +1812,10 @@ class AppStateProvider extends ChangeNotifier {
       _completedEnglishTopics.addAll(
         engTopics.map((e) => int.tryParse(e) ?? 0).where((e) => e > 0),
       );
+    }
+
+    if (_notificationsEnabled) {
+      unawaited(NotificationService().scheduleStarredDailyPractice(forceReschedule: false));
     }
 
     unawaited(checkAndDeliverTargetedPushes());

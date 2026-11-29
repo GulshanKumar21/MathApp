@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import '../../theme/app_theme.dart';
 import '../../providers/app_state_provider.dart';
+import '../../services/notification_service.dart';
 import 'home/home_screen.dart';
 import 'revision/revision_screen.dart';
 import 'progress/progress_screen.dart';
@@ -23,6 +24,14 @@ class _MainNavigationHolderState extends State<MainNavigationHolder> {
   int _currentIndex = 0;
   int _previousSection = 0;
   DateTime? _lastBackPressTime;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      NotificationService().flushPendingLaunchPayload();
+    });
+  }
 
   final List<Widget> _mathScreens = const [
     HomeScreen(),

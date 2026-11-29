@@ -444,42 +444,73 @@ class _ConceptDetailScreenState extends State<ConceptDetailScreen> {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Row(
-                          children: [
-                            Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2.5),
-                              decoration: BoxDecoration(
-                                color: color.withValues(alpha: 0.2),
-                                borderRadius: BorderRadius.circular(6),
-                              ),
-                              child: Text(
-                                'Q${idx + 1}',
-                                style: TextStyle(fontSize: 11, fontWeight: FontWeight.w900, color: color),
-                              ),
-                            ),
-                            const SizedBox(width: 8),
-                            if (q.examBadge != null)
+                        Flexible(
+                          child: Wrap(
+                            spacing: 8,
+                            runSpacing: 4,
+                            crossAxisAlignment: WrapCrossAlignment.center,
+                            children: [
                               Container(
                                 padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2.5),
                                 decoration: BoxDecoration(
-                                  color: q.difficulty == 3
-                                      ? Colors.amber.withValues(alpha: 0.2)
-                                      : Colors.white10,
+                                  color: color.withValues(alpha: 0.2),
                                   borderRadius: BorderRadius.circular(6),
-                                  border: Border.all(
-                                    color: q.difficulty == 3 ? Colors.amber.withValues(alpha: 0.5) : Colors.transparent,
-                                  ),
                                 ),
                                 child: Text(
-                                  q.examBadge!,
-                                  style: TextStyle(
-                                    fontSize: 10,
-                                    fontWeight: FontWeight.bold,
-                                    color: q.difficulty == 3 ? Colors.amber : Colors.white70,
-                                  ),
+                                  'Q${idx + 1}',
+                                  style: TextStyle(fontSize: 11, fontWeight: FontWeight.w900, color: color),
                                 ),
                               ),
-                          ],
+                              if (q.examBadge != null)
+                                Container(
+                                  padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2.5),
+                                  decoration: BoxDecoration(
+                                    color: q.difficulty == 3
+                                        ? Colors.amber.withValues(alpha: 0.2)
+                                        : Colors.white10,
+                                    borderRadius: BorderRadius.circular(6),
+                                    border: Border.all(
+                                      color: q.difficulty == 3 ? Colors.amber.withValues(alpha: 0.5) : Colors.transparent,
+                                    ),
+                                  ),
+                                  child: Text(
+                                    q.examBadge!,
+                                    style: TextStyle(
+                                      fontSize: 10,
+                                      fontWeight: FontWeight.bold,
+                                      color: q.difficulty == 3 ? Colors.amber : Colors.white70,
+                                    ),
+                                  ),
+                                ),
+                            ],
+                          ),
+                        ),
+                        Consumer<AppStateProvider>(
+                          builder: (context, appState, _) {
+                            final qStarred = appState.isQuestionStarred(q);
+                            return IconButton(
+                              visualDensity: VisualDensity.compact,
+                              padding: EdgeInsets.zero,
+                              constraints: const BoxConstraints(),
+                              tooltip: qStarred
+                                  ? 'Remove from Starred Drills'
+                                  : 'Star Question for 5× Daily Practice',
+                              icon: Icon(
+                                qStarred ? Icons.star_rounded : Icons.star_border_rounded,
+                                color: qStarred ? Colors.amber : Colors.white38,
+                                size: 21,
+                              ),
+                              onPressed: () {
+                                appState.toggleStarQuestion(
+                                  q,
+                                  topicName: '${widget.formula.pillar.shortName} • ${widget.formula.title}',
+                                );
+                                try {
+                                  HapticFeedback.lightImpact();
+                                } catch (_) {}
+                              },
+                            );
+                          },
                         ),
                       ],
                     ),

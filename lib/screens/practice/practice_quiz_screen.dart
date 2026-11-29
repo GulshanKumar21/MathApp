@@ -1717,24 +1717,57 @@ class _PracticeQuizScreenState extends State<PracticeQuizScreen> {
                 ),
                 child: Column(
                   children: [
-                    Text(
-                      _useNumpad
-                          ? 'TYPE ANSWER DIRECTLY • SPEED DRILL'
-                          : (_currentPerQuestionSeconds != null
-                              ? (_currentPerQuestionSeconds! <= 5.0
-                                  ? '⚡ HARD SPEED (5s / Q) • RAPID REFLEX'
-                                  : '⏱️ MEDIUM PACE (10s / Q) • TIMED DRILL')
-                              : 'RELAXED DRILL • UNLIMITED TIME'),
-                      style: TextStyle(
-                        fontSize: 11,
-                        color: _useNumpad
-                            ? const Color(0xFFA78BFA)
-                            : (_currentPerQuestionSeconds != null
-                                ? (_currentPerQuestionSeconds! <= 5.0 ? AppTheme.error : AppTheme.accent)
-                                : Colors.white38),
-                        letterSpacing: 1.2,
-                        fontWeight: FontWeight.bold,
-                      ),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            _useNumpad
+                                ? 'TYPE ANSWER DIRECTLY • SPEED DRILL'
+                                : (_currentPerQuestionSeconds != null
+                                    ? (_currentPerQuestionSeconds! <= 5.0
+                                        ? '⚡ HARD SPEED (5s / Q) • RAPID REFLEX'
+                                        : '⏱️ MEDIUM PACE (10s / Q) • TIMED DRILL')
+                                    : 'RELAXED DRILL • UNLIMITED TIME'),
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              fontSize: 11,
+                              color: _useNumpad
+                                  ? const Color(0xFFA78BFA)
+                                  : (_currentPerQuestionSeconds != null
+                                      ? (_currentPerQuestionSeconds! <= 5.0 ? AppTheme.error : AppTheme.accent)
+                                      : Colors.white38),
+                              letterSpacing: 1.2,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ),
+                        IconButton(
+                          visualDensity: VisualDensity.compact,
+                          padding: EdgeInsets.zero,
+                          constraints: const BoxConstraints(),
+                          tooltip: state.isQuestionStarred(currentQ)
+                              ? 'Remove from Starred Drills'
+                              : 'Star Question for 5× Daily Practice',
+                          icon: Icon(
+                            state.isQuestionStarred(currentQ)
+                                ? Icons.star_rounded
+                                : Icons.star_border_rounded,
+                            color: state.isQuestionStarred(currentQ)
+                                ? AppTheme.gold
+                                : Colors.white38,
+                            size: 22,
+                          ),
+                          onPressed: () {
+                            state.toggleStarQuestion(
+                              currentQ,
+                              topicName: widget.topic.title,
+                            );
+                            try {
+                              HapticFeedback.lightImpact();
+                            } catch (_) {}
+                          },
+                        ),
+                      ],
                     ),
                     const SizedBox(height: 12),
                     if (currentQ.examBadge != null && currentQ.examBadge!.trim().isNotEmpty) ...[

@@ -8,18 +8,25 @@ import '../../services/vocab_dictionary_service.dart';
 import '../../theme/app_theme.dart';
 import '../../providers/app_state_provider.dart';
 import '../../services/notification_service.dart';
+import '../../widgets/concept_geometry_painter.dart';
 import '../auth/auth_screen.dart';
 
 class RecallSolveScreen extends StatefulWidget {
   final String formula;
   final MistakeModel? mistake;
   final String? correctAnswer;
+  final QuestionModel? question;
+  final String? topicName;
+  final bool isStarredChallenge;
 
   const RecallSolveScreen({
     super.key,
     required this.formula,
     this.mistake,
     this.correctAnswer,
+    this.question,
+    this.topicName,
+    this.isStarredChallenge = false,
   });
 
   @override
@@ -31,7 +38,11 @@ class _RecallSolveScreenState extends State<RecallSolveScreen> with TickerProvid
   late String _correctAnswer;
   late List<String> _options;
   bool _isEnglishQuestion = false;
+  bool _useMcqGrid = false;
   String? _matchedEnglishId;
+  String? _diagramType;
+  String? _questionExplanation;
+  String? _examBadge;
   final TextEditingController _inputCtrl = TextEditingController();
 
   String? _selectedOption;
@@ -150,23 +161,46 @@ class _RecallSolveScreenState extends State<RecallSolveScreen> with TickerProvid
   @override
   void initState() {
     super.initState();
-    _isEnglishQuestion = _detectIsEnglish(widget.formula, widget.mistake);
-    if (_isEnglishQuestion) {
-      _cleanFormula = widget.formula
-          .replaceAll(' = ?', '')
-          .replaceAll('=?', '')
-          .replaceAll('=', '')
-          .trim();
-    } else {
-      final cleaned = NotificationService().cleanPrompt(widget.formula);
-      if (cleaned.isNotEmpty) {
-        _cleanFormula = cleaned;
-      } else {
-        final raw = widget.formula.replaceAll(' = ?', '').replaceAll('=?', '').trim();
-        _cleanFormula = raw.isNotEmpty ? raw : (widget.mistake?.topicId.toUpperCase() ?? 'Math Recall');
+    _diagramType = widget.question?.diagramType;
+    _questionExplanation = widget.question?.explanation;
+    _examBadge = widget.question?.examBadge;
+
+    if (widget.question != null) {
+      _isEnglishQuestion =
+          widget.question!.topicId.toLowerCase().startsWith('english');
+      _cleanFormula = widget.question!.prompt.trim();
+      _correctAnswer = widget.question!.correctAnswer.trim();
+      final opts = List<String>.from(widget.question!.options);
+      if (_correctAnswer.isNotEmpty && !opts.contains(_correctAnswer)) {
+        opts.add(_correctAnswer);
       }
+      if (opts.length >= 2) {
+        _options = opts..shuffle();
+        _useMcqGrid = true;
+      } else {
+        _useMcqGrid = _isEnglishQuestion;
+        _options = _isEnglishQuestion ? opts : _generateOptions(_correctAnswer, _cleanFormula);
+      }
+    } else {
+      _isEnglishQuestion = _detectIsEnglish(widget.formula, widget.mistake);
+      if (_isEnglishQuestion) {
+        _cleanFormula = widget.formula
+            .replaceAll(' = ?', '')
+            .replaceAll('=?', '')
+            .replaceAll('=', '')
+            .trim();
+      } else {
+        final cleaned = NotificationService().cleanPrompt(widget.formula);
+        if (cleaned.isNotEmpty) {
+          _cleanFormula = cleaned;
+        } else {
+          final raw = widget.formula.replaceAll(' = ?', '').replaceAll('=?', '').trim();
+          _cleanFormula = raw.isNotEmpty ? raw : (widget.mistake?.topicId.toUpperCase() ?? 'Math Recall');
+        }
+      }
+      _deriveAnswerAndOptions();
+      _useMcqGrid = _isEnglishQuestion;
     }
-    _deriveAnswerAndOptions();
 
     _popController = AnimationController(
       vsync: this,
@@ -487,24 +521,36 @@ class _RecallSolveScreenState extends State<RecallSolveScreen> with TickerProvid
       } catch (_) {}
       _popController.forward(from: 0.0);
 
+      final hasDetailedExp = _questionExplanation != null &&
+          _questionExplanation!.trim().isNotEmpty;
+
       setState(() {
-        _feedbackMessage = _isEnglishQuestion
-            ? '🎉 Correct! "$trimmed" is the right answer!\nMastered & closing...'
-            : '🎉 Correct! You solved $_cleanFormula = $trimmed!\nSpaced revision progress saved.';
-      });
-
-      // Clear from mistakes list and cancel reminder notification
-      await state.checkAndResolveIfMistake(prompt: _cleanFormula, answer: trimmed);
-      if (_matchedEnglishId != null) {
-        await state.removeEnglishMistake(_matchedEnglishId!);
-      }
-
-      // Auto exit back after 1200ms with smooth transition
-      Future.delayed(const Duration(milliseconds: 1200), () {
-        if (mounted) {
-          Navigator.pop(context, true);
+        if (widget.isStarredChallenge) {
+          _feedbackMessage = '🎉 Correct! Starred question solved ($trimmed)!';
+          if (hasDetailedExp) _explanation = _questionExplanation;
+        } else {
+          _feedbackMessage = _isEnglishQuestion
+              ? '🎉 Correct! "$trimmed" is the right answer!\nMastered & closing...'
+              : '🎉 Correct! You solved $_cleanFormula = $trimmed!\nSpaced revision progress saved.';
         }
       });
+
+      if (!widget.isStarredChallenge) {
+        // Clear from mistakes list and cancel reminder notification
+        await state.checkAndResolveIfMistake(prompt: _cleanFormula, answer: trimmed);
+        if (_matchedEnglishId != null) {
+          await state.removeEnglishMistake(_matchedEnglishId!);
+        }
+      }
+
+      if (!widget.isStarredChallenge || !hasDetailedExp) {
+        // Auto exit back after 1200ms with smooth transition
+        Future.delayed(const Duration(milliseconds: 1200), () {
+          if (mounted) {
+            Navigator.pop(context, true);
+          }
+        });
+      }
     } else {
       try {
         HapticFeedback.heavyImpact();
@@ -512,17 +558,22 @@ class _RecallSolveScreenState extends State<RecallSolveScreen> with TickerProvid
       } catch (_) {}
       _shakeController.forward(from: 0.0);
 
-      // Record wrong attempt, update notification, and keep in spaced revision loop
-      await state.recordWrongRecallAttempt(
-        prompt: _cleanFormula,
-        wrongAnswer: trimmed,
-        correctAnswer: _correctAnswer,
-        topicId: widget.mistake?.topicId ?? (_isEnglishQuestion ? 'English: Verbal' : 'recall'),
-      );
+      if (!widget.isStarredChallenge) {
+        // Record wrong attempt, update notification, and keep in spaced revision loop
+        await state.recordWrongRecallAttempt(
+          prompt: _cleanFormula,
+          wrongAnswer: trimmed,
+          correctAnswer: _correctAnswer,
+          topicId: widget.mistake?.topicId ?? (_isEnglishQuestion ? 'English: Verbal' : 'recall'),
+        );
+      }
       setState(() {
         _feedbackMessage = _isEnglishQuestion
-            ? '❌ Incorrect ($trimmed)! Think carefully and try again.'
+            ? '❌ Incorrect ($trimmed)! Correct answer: $_correctAnswer'
             : '❌ Incorrect ($trimmed)! Correct answer is: $_correctAnswer';
+        if (_questionExplanation != null && _questionExplanation!.trim().isNotEmpty) {
+          _explanation = _questionExplanation;
+        }
       });
     }
   }
@@ -542,9 +593,17 @@ class _RecallSolveScreenState extends State<RecallSolveScreen> with TickerProvid
   Widget build(BuildContext context) {
     final isTablet = MediaQuery.sizeOf(context).width >= 600;
 
+    final bool hasLongOption = _options.any((o) => o.trim().length > 14);
+    final Color badgeColor =
+        widget.isStarredChallenge ? AppTheme.gold : AppTheme.warning;
+
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Spaced Revision Recall'),
+        title: Text(
+          widget.isStarredChallenge
+              ? '⭐ ${widget.topicName ?? 'Starred Practice'}'
+              : 'Spaced Revision Recall',
+        ),
         centerTitle: true,
       ),
       body: Center(
@@ -563,18 +622,34 @@ class _RecallSolveScreenState extends State<RecallSolveScreen> with TickerProvid
                   child: Container(
                     padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
                     decoration: BoxDecoration(
-                      color: AppTheme.warning.withValues(alpha: 0.15),
+                      color: badgeColor.withValues(alpha: 0.15),
                       borderRadius: BorderRadius.circular(20),
-                      border: Border.all(color: AppTheme.warning.withValues(alpha: 0.4)),
+                      border: Border.all(color: badgeColor.withValues(alpha: 0.45)),
                     ),
-                    child: const Row(
+                    child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Icon(Icons.alarm_on_rounded, color: AppTheme.warning, size: 16),
-                        SizedBox(width: 8),
-                        Text(
-                          '8-Stage Spaced Revision Active',
-                          style: TextStyle(color: AppTheme.warning, fontSize: 12, fontWeight: FontWeight.bold),
+                        Icon(
+                          widget.isStarredChallenge
+                              ? Icons.star_rounded
+                              : Icons.alarm_on_rounded,
+                          color: badgeColor,
+                          size: 16,
+                        ),
+                        const SizedBox(width: 8),
+                        Flexible(
+                          child: Text(
+                            widget.isStarredChallenge
+                                ? 'STARRED TOPIC • ${widget.topicName ?? 'Daily Drill'}'
+                                : '8-Stage Spaced Revision Active',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              color: badgeColor,
+                              fontSize: 12,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
                         ),
                       ],
                     ),
@@ -585,7 +660,7 @@ class _RecallSolveScreenState extends State<RecallSolveScreen> with TickerProvid
                 // Prompt Card (DOES NOT reveal the answer!)
                 Container(
                   width: double.infinity,
-                  padding: const EdgeInsets.symmetric(vertical: 32, horizontal: 20),
+                  padding: const EdgeInsets.symmetric(vertical: 26, horizontal: 20),
                   decoration: BoxDecoration(
                     gradient: const LinearGradient(
                       colors: [Color(0xFF1E1B4B), Color(0xFF0F172A)],
@@ -593,7 +668,13 @@ class _RecallSolveScreenState extends State<RecallSolveScreen> with TickerProvid
                       end: Alignment.bottomRight,
                     ),
                     borderRadius: BorderRadius.circular(24),
-                    border: Border.all(color: AppTheme.primaryLight.withValues(alpha: 0.4), width: 1.5),
+                    border: Border.all(
+                      color: (widget.isStarredChallenge
+                              ? AppTheme.gold
+                              : AppTheme.primaryLight)
+                          .withValues(alpha: 0.4),
+                      width: 1.5,
+                    ),
                     boxShadow: [
                       BoxShadow(
                         color: AppTheme.primary.withValues(alpha: 0.25),
@@ -604,25 +685,76 @@ class _RecallSolveScreenState extends State<RecallSolveScreen> with TickerProvid
                   ),
                   child: Column(
                     children: [
+                      if (_examBadge != null && _examBadge!.trim().isNotEmpty) ...[
+                        Container(
+                          margin: const EdgeInsets.only(bottom: 10),
+                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                          decoration: BoxDecoration(
+                            color: Colors.amber.withValues(alpha: 0.2),
+                            borderRadius: BorderRadius.circular(8),
+                            border: Border.all(color: Colors.amber.withValues(alpha: 0.5)),
+                          ),
+                          child: Text(
+                            _examBadge!,
+                            style: const TextStyle(
+                              fontSize: 11,
+                              fontWeight: FontWeight.bold,
+                              color: Colors.amber,
+                            ),
+                          ),
+                        ),
+                      ],
+                      if (_diagramType != null &&
+                          _diagramType!.isNotEmpty &&
+                          _diagramType != 'none') ...[
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(14),
+                          child: ConceptGeometryVisualizer(
+                            diagramType: _diagramType!,
+                            themeColor: const Color(0xFF06B6D4),
+                            height: 150,
+                            showControls: true,
+                            margin: const EdgeInsets.only(bottom: 14),
+                          ),
+                        ),
+                      ],
                       Text(
-                        _isEnglishQuestion ? 'VOCABULARY & ENGLISH RECALL' : 'TYPE YOUR ANSWER',
-                        style: const TextStyle(fontSize: 12, letterSpacing: 1.5, fontWeight: FontWeight.w700, color: AppTheme.textSecondary),
+                        _isEnglishQuestion
+                            ? 'VOCABULARY & ENGLISH RECALL'
+                            : (_useMcqGrid ? 'SOLVE THE QUESTION' : 'TYPE YOUR ANSWER'),
+                        style: const TextStyle(
+                          fontSize: 12,
+                          letterSpacing: 1.5,
+                          fontWeight: FontWeight.w700,
+                          color: AppTheme.textSecondary,
+                        ),
                       ),
                       const SizedBox(height: 14),
                       Text(
-                        (_isEnglishQuestion || _cleanFormula.endsWith('?')) ? _cleanFormula : '$_cleanFormula = ?',
+                        (_isEnglishQuestion ||
+                                _cleanFormula.endsWith('?') ||
+                                _cleanFormula.length > 40)
+                            ? _cleanFormula
+                            : '$_cleanFormula = ?',
                         textAlign: TextAlign.center,
                         style: TextStyle(
-                          fontSize: _cleanFormula.length > 22 ? 22 : (isTablet ? 40 : 34),
-                          fontWeight: FontWeight.w900,
+                          fontSize: _cleanFormula.length > 90
+                              ? 16
+                              : (_cleanFormula.length > 40
+                                  ? 19
+                                  : (_cleanFormula.length > 22
+                                      ? 22
+                                      : (isTablet ? 40 : 34))),
+                          fontWeight: FontWeight.w800,
                           color: Colors.white,
-                          letterSpacing: -0.5,
+                          height: 1.35,
+                          letterSpacing: -0.3,
                         ),
                       ),
                       const SizedBox(height: 12),
                       Text(
-                        _isEnglishQuestion
-                            ? 'Select or type the correct answer to master this word'
+                        _useMcqGrid
+                            ? 'Select the correct option below to solve & verify'
                             : 'No multiple choice — write the answer to solidify retention',
                         textAlign: TextAlign.center,
                         style: const TextStyle(fontSize: 12, color: Colors.white54),
@@ -685,14 +817,36 @@ class _RecallSolveScreenState extends State<RecallSolveScreen> with TickerProvid
                             ),
                           ),
                         ],
+                        if (widget.isStarredChallenge && _isCorrect) ...[
+                          const SizedBox(height: 12),
+                          SizedBox(
+                            width: double.infinity,
+                            height: 44,
+                            child: ElevatedButton.icon(
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: AppTheme.accent,
+                                foregroundColor: Colors.black,
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(12),
+                                ),
+                              ),
+                              icon: const Icon(Icons.check_rounded, size: 18),
+                              label: const Text(
+                                'Done • Back to App',
+                                style: TextStyle(fontWeight: FontWeight.w800),
+                              ),
+                              onPressed: () => Navigator.pop(context, true),
+                            ),
+                          ),
+                        ],
                       ],
                     ),
                   ),
                   const SizedBox(height: 20),
                 ],
 
-                // MATH REVISION MODE: Type answer directly (Section 3 of PDF Specification)
-                if (!_isEnglishQuestion) ...[
+                // MATH REVISION MODE: Type answer directly (when not MCQ)
+                if (!_useMcqGrid) ...[
                   if (!_isSubmitted || _isCorrect) ...[
                     // Input TextField
                     Container(
@@ -773,7 +927,7 @@ class _RecallSolveScreenState extends State<RecallSolveScreen> with TickerProvid
                     ),
                   ],
                 ] else ...[
-                  // ENGLISH MODE: Multiple Choice Options
+                  // MCQ OPTIONS MODE (Starred Questions, Concepts, PYQs & English Vocab)
                   const Align(
                     alignment: Alignment.centerLeft,
                     child: Text(
@@ -782,6 +936,86 @@ class _RecallSolveScreenState extends State<RecallSolveScreen> with TickerProvid
                     ),
                   ),
                   const SizedBox(height: 10),
+                  if (hasLongOption)
+                    Column(
+                      children: _options.asMap().entries.map((entry) {
+                        final idx = entry.key;
+                        final opt = entry.value;
+                        final isChosen = _selectedOption == opt;
+                        final isAnswerOpt = _isSubmitted && _checkIsAnswerCorrect(opt, _correctAnswer);
+                        Color cardColor = AppTheme.surface;
+                        Color borderColor = AppTheme.surfaceLight;
+                        Color textColor = Colors.white;
+                        if (_isSubmitted) {
+                          if (isChosen && _isCorrect) {
+                            cardColor = const Color(0xFF10B981).withValues(alpha: 0.25);
+                            borderColor = const Color(0xFF10B981);
+                            textColor = const Color(0xFF10B981);
+                          } else if (isChosen && !_isCorrect) {
+                            cardColor = AppTheme.error.withValues(alpha: 0.25);
+                            borderColor = AppTheme.error;
+                            textColor = AppTheme.error;
+                          } else if (isAnswerOpt) {
+                            cardColor = const Color(0xFF10B981).withValues(alpha: 0.14);
+                            borderColor = const Color(0xFF10B981).withValues(alpha: 0.6);
+                            textColor = const Color(0xFF34D399);
+                          }
+                        }
+                        return Padding(
+                          padding: const EdgeInsets.only(bottom: 10),
+                          child: InkWell(
+                            borderRadius: BorderRadius.circular(14),
+                            onTap: () {
+                              _inputCtrl.text = opt;
+                              _submitAnswer(opt);
+                            },
+                            child: AnimatedContainer(
+                              duration: const Duration(milliseconds: 250),
+                              width: double.infinity,
+                              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
+                              decoration: BoxDecoration(
+                                color: cardColor,
+                                borderRadius: BorderRadius.circular(14),
+                                border: Border.all(color: borderColor, width: isChosen ? 2 : 1),
+                              ),
+                              child: Row(
+                                children: [
+                                  Container(
+                                    width: 28,
+                                    height: 28,
+                                    alignment: Alignment.center,
+                                    decoration: BoxDecoration(
+                                      color: Colors.white10,
+                                      borderRadius: BorderRadius.circular(8),
+                                    ),
+                                    child: Text(
+                                      String.fromCharCode(65 + idx),
+                                      style: const TextStyle(
+                                        fontSize: 13,
+                                        fontWeight: FontWeight.w900,
+                                        color: Colors.white70,
+                                      ),
+                                    ),
+                                  ),
+                                  const SizedBox(width: 12),
+                                  Expanded(
+                                    child: Text(
+                                      opt,
+                                      style: TextStyle(
+                                        fontSize: 15,
+                                        fontWeight: FontWeight.w700,
+                                        color: textColor,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        );
+                      }).toList(),
+                    )
+                  else
                   GridView.builder(
                     shrinkWrap: true,
                     physics: const NeverScrollableScrollPhysics(),
