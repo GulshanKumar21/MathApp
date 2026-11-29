@@ -262,11 +262,14 @@ class NotificationService {
     final now = DateTime.now();
     switch (stage) {
       case 1:
-        return 60;
+        final t1 = originalMistakeTime.add(const Duration(hours: 1));
+        return t1.difference(now).inMinutes.clamp(5, 99999);
       case 2:
-        return 60 + 240;
+        final t2 = originalMistakeTime.add(const Duration(hours: 4));
+        return t2.difference(now).inMinutes.clamp(5, 99999);
       case 3:
-        return 60 + 240 + 240;
+        final t3 = originalMistakeTime.add(const Duration(hours: 8));
+        return t3.difference(now).inMinutes.clamp(5, 99999);
       case 4:
         final day2 =
             originalMistakeTime.add(const Duration(days: 1));
@@ -766,9 +769,15 @@ class NotificationService {
         ? 1
         : (stage == 4 ? 2 : (stage == 5 ? 7 : (stage == 6 ? 15 : (stage == 7 ? 30 : 60))));
 
-    final targetId = id ?? getNotificationIdForPrompt(formula);
+    // Queue position counter
     final queue = prefs.getStringList(_kPendingQueue) ?? [];
-    final queueInfo = queue.length > 1 ? ' [1/${queue.length}]' : '';
+    String cq(String s) => s.trim().toLowerCase();
+    final currentActive = prefs.getString('currently_displayed_recall_formula') ?? formula;
+    final qPos = queue.indexWhere((e) => cq(e.split('|')[0]) == cq(currentActive));
+    final queuePos = qPos >= 0 ? qPos + 1 : 1;
+    final queueInfo = queue.length > 1 ? ' [$queuePos/${queue.length}]' : '';
+
+    final targetId = id ?? getNotificationIdForPrompt(formula);
 
     final payload = jsonEncode({
       'type': 'recall',
@@ -1136,13 +1145,13 @@ class NotificationService {
         final nextFormula = nextParts[0];
         final nextAns = nextParts.length > 1 ? nextParts[1] : '';
         await prefs.setString('currently_displayed_recall_formula', nextFormula);
-        final nextDue = _applyQuietHours(DateTime.now().add(const Duration(minutes: 60)));
-        await prefs.setString('$_kRecallDuePrefix$nextFormula', nextDue.toIso8601String());
-        await _scheduleRecallAtTime(
-          formula: nextFormula,
-          correctAnswer: nextAns,
-          dueAt: nextDue,
-        );
+        // Show immediately — same pattern as handleOptionTapAction
+        Future.delayed(const Duration(milliseconds: 1800), () async {
+          await _showStickyRecallNotification(
+            formula: nextFormula,
+            correctAnswer: nextAns,
+          );
+        });
       } else {
         await prefs.remove('currently_displayed_recall_formula');
       }
@@ -1413,6 +1422,14 @@ class NotificationService {
         ? 1
         : (stage == 4 ? 2 : (stage == 5 ? 7 : (stage == 6 ? 15 : (stage == 7 ? 30 : 60))));
 
+    // Queue position counter
+    final queue = prefs.getStringList(_kPendingQueue) ?? [];
+    String cq(String s) => s.trim().toLowerCase();
+    final currentActive = prefs.getString('currently_displayed_recall_formula') ?? formula;
+    final qPos = queue.indexWhere((e) => cq(e.split('|')[0]) == cq(currentActive));
+    final queuePos = qPos >= 0 ? qPos + 1 : 1;
+    final queueInfo = queue.length > 1 ? ' [$queuePos/${queue.length}]' : '';
+
     List<AndroidNotificationAction> actions;
     String titleText;
     String bodyText;
@@ -1433,7 +1450,7 @@ class NotificationService {
           ),
         );
       }
-      titleText = '⚡ PrepVanta Recall • Day 1: $formula = ?';
+      titleText = '⚡ PrepVanta Recall • Day 1$queueInfo: $formula = ?';
       bodyText = 'Tap an option button below to verify:';
     } else {
       // 🧠 Day 2+: ONLY TYPE ANSWER (No options, pure active recall from memory)
@@ -1464,7 +1481,7 @@ class NotificationService {
           cancelNotification: false,
         ),
       ];
-      titleText = '🧠 Active Retrieval • Day $dayNumber: $formula = ?';
+      titleText = '🧠 Active Retrieval • Day $dayNumber$queueInfo: $formula = ?';
       bodyText = 'No options! Retrieve from memory & tap "Type Answer":';
     }
 
