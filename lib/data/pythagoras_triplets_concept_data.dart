@@ -12,7 +12,7 @@ class PythagorasTripletsConceptData {
       title: 'Pythagoras Triplets & Generation Formulas',
       subtitle: 'पाइथागोरस त्रिक, निर्माण सूत्र, मास्टर तालिका एवं परीक्षा PYQs',
       formula: 'a² + b² = c²  |  Odd: (n, (n²−1)/2, (n²+1)/2)  |  Even: (2n, n²−1, n²+1)',
-      diagramType: null,
+      diagramType: 'right_triangle',
       keyConditions: [
         'Fundamental Relation: a² + b² = c², where c is the hypotenuse (longest side, c > a, b).',
         'Scaling Property: Multiplying or dividing a primitive triplet (a, b, c) by any positive factor k produces another valid triplet (ka, kb, kc).',
@@ -196,7 +196,7 @@ class PythagorasTripletsConceptData {
       title: 'Applications of Triplets | त्रिक के अनुप्रयोग',
       subtitle: 'Circle Chords, Tangents, Rhombus, Trapezium, Cone, Trig & Speed-Time',
       formula: 'Circle Chords (r² = d² + (c/2)²), DCT (D² − (R−r)²), Rhombus (s² = (d₁/2)² + (d₂/2)²), Cone (l² = r² + h²), Trig (a sin θ + b cos θ = c ⇒ tan θ = a/b)',
-      diagramType: null,
+      diagramType: 'right_triangle',
       keyConditions: [
         '1. Circle Chords: Perpendicular from center bisects chord: r² = d² + (chord/2)² ⇒ (d, chord/2, r) is a triplet.',
         '2. Direct Common Tangents (DCT): DCT = √[D² − (R − r)²] ⇒ (R − r, DCT, D) forms a triplet.',

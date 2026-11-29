@@ -13,7 +13,7 @@ class HeightDistanceConceptFormulas {
       title: 'Standard Angle Ratios (45°-45°-90° & 30°-60°-90°)',
       subtitle: 'मूल कोण अनुपात: 1 : 1 : √2 एवं 1 : √3 : 2 के अनुप्रयोग एवं छाया/उन्नयन PYQs',
       formula: '45°–45°–90° ⇒ 1 : 1 : √2  |  30°–60°–90° ⇒ 1 : √3 : 2 (Opp 30° = 1, Opp 60° = √3, Opp 90° = 2)',
-      diagramType: null,
+      diagramType: 'height_distance',
       keyConditions: [
         '45°–45°–90° Triangle Ratio: Perpendicular : Base : Hypotenuse = 1 : 1 : √2 (लंब = आधार).',
         '30°–60°–90° Triangle Ratio: Opposite 30° : Opposite 60° : Opposite 90° = 1 : √3 : 2.',
@@ -247,7 +247,7 @@ class HeightDistanceConceptFormulas {
       title: 'Double Angle Transitions & 30°-30°-120° Ratio',
       subtitle: '30° से 60°, 30° से 45° छाया परिवर्तन, d = (2/√3)h एवं दो खंभों के मध्य बिंदु सूत्र',
       formula: 'Double Angle (30° to 60°): d = (2/√3)h,  h = (√3/2)d  |  30°–30°–120° ⇒ 1 : 1 : √3',
-      diagramType: null,
+      diagramType: 'height_distance',
       keyConditions: [
         '30° to 60° Elevation Change: The distance walked d equals the hypotenuse of the 60° triangle! Relation: d = (2/√3)h  ⇒  Height h = (√3/2)d = (√3 × d) / 2.',
         'Ratio of segments on ground (30°–60°): Distance walked : Remaining distance to foot = 2 : 1.',
@@ -432,7 +432,7 @@ class HeightDistanceConceptFormulas {
       title: 'Complementary Angles, 15°-75°-90° & Lake Reflections',
       subtitle: 'पूरक कोण h = √(ab), 15° कोण सूत्र (2 ± √3), झील में बादल का प्रतिबिंब H = h(tan β + tan α)/(tan β − tan α)',
       formula: 'Complementary: h = √(ab)  |  15°–75°–90° ⇒ (√3 − 1) : (√3 + 1) : 2√2  |  Lake Reflection: H = h(tan β + tan α)/(tan β − tan α)',
-      diagramType: null,
+      diagramType: 'height_distance',
       keyConditions: [
         'Complementary Angles Theorem: If the angles of elevation of the top of a tower from two points on the same level line at distances a and b from its foot are complementary (sum to 90°): Height h = √(a × b).',
         'Square Form: h² = a × b.',
@@ -617,7 +617,7 @@ class HeightDistanceConceptFormulas {
       title: 'High-Level SSC CGL Mains Multi-Observer Problems',
       subtitle: '3D कोण (South-East), गोलाकार गुब्बारा h = r sin β cosec(α/2), गति व समय एवं बहु-अवलोकन PYQs',
       formula: 'Balloon: h = r sin β cosec(α/2)  |  3D Compass: h² = d² / (cot² θ₁ + cot² θ₂)  |  Ratio walks',
-      diagramType: null,
+      diagramType: 'height_distance',
       keyConditions: [
         'Spherical Balloon Angle Subtended: A spherical balloon of radius r subtends angle α at observer eye, and elevation of centre is β: Height of centre h = r sin β cosec(α/2).',
         '3D Compass Directions (South & East): A tower has elevation 60° from South and 45° from East, distance between points is d: By Pythagoras (90° between South and East): (h cot 60°)² + (h cot 45°)² = d²  ⇒  (h/√3)² + h² = d².',

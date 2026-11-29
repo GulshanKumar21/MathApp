@@ -613,6 +613,706 @@ class DiagramStepInfo {
             examTip: 'AQ = 6.5, PC = 7.5, BR = 9 ➔ Perimeter = 2(6.5 + 7.5 + 9) = 2 × 23 = 46 cm [SSC CHSL 2020]!',
           ),
         ];
+      case 'rectangle':
+        return const [
+          DiagramStepInfo(
+            title: 'Construct Base Rectangle (l × b)',
+            descriptionHindi: 'Sabse pehle charon 90° interior angles ke saath length l aur breadth b ka frame draw karte hain.',
+            descriptionEnglish: 'Construct the base rectangle with opposite sides equal and all four interior angles at 90°.',
+            examTip: 'Opposite sides are parallel & equal: AB = DC = l, AD = BC = b.',
+          ),
+          DiagramStepInfo(
+            title: 'Identify Dimensions (Length & Breadth)',
+            descriptionHindi: 'Horizontal base ko length l aur vertical side ko breadth b se label karte hain.',
+            descriptionEnglish: 'Mark horizontal dimension as length l and vertical dimension as breadth b.',
+            examTip: 'Area of rectangle = length × breadth (l × b).',
+          ),
+          DiagramStepInfo(
+            title: 'Draw Diagonal d = √(l² + b²)',
+            descriptionHindi: 'Opposite corners ko connect karke diagonal d khinchte hain jo right triangle me Pythagoras theorem banata hai.',
+            descriptionEnglish: 'Connect opposite vertices to form diagonal d dividing the rectangle into two congruent right triangles.',
+            examTip: 'Diagonals are equal and bisect each other: d = √(l² + b²).',
+          ),
+          DiagramStepInfo(
+            title: 'Calculate Perimeter & Boundary',
+            descriptionHindi: 'Charon bhujaon ka total sum perimeter hota hai: P = 2(l + b).',
+            descriptionEnglish: 'Total boundary perimeter equals twice the sum of length and breadth: P = 2(l + b).',
+            examTip: 'Fencing or boundary cost questions directly use 2(l + b).',
+          ),
+          DiagramStepInfo(
+            title: 'Apply Pathways Formulas (Outer, Inner, Cross)',
+            descriptionHindi: 'Outer Path: 2w(l + b + 2w) | Inner Path: 2w(l + b − 2w) | Crossroads: w(l + b − w).',
+            descriptionEnglish: 'Outer pathway: 2w(l+b+2w); Inner pathway: 2w(l+b-2w); Crossroads: w(l+b-w).',
+            examTip: 'Shortcut: Outer (+2w), Inner (-2w), Crossroads (-w)! [SSC CGL Direct]',
+          ),
+        ];
+      case 'square':
+        return const [
+          DiagramStepInfo(
+            title: 'Construct Square with 4 Equal Sides (a)',
+            descriptionHindi: 'Sabhi charon bhujaon a ko barabar aur charon angles 90° par draw karte hain.',
+            descriptionEnglish: 'Construct square ABCD with all 4 sides equal to a and all interior angles at 90°.',
+            examTip: 'All four sides are strictly equal: AB = BC = CD = DA = a.',
+          ),
+          DiagramStepInfo(
+            title: 'Draw Diagonal d = a√2',
+            descriptionHindi: 'Corner A se C ko milane par diagonal d banta hai jiski lambai a√2 hoti hai.',
+            descriptionEnglish: 'Connect opposite corners to form diagonal d = a√2 (hypotenuse of 45°-45°-90° triangle).',
+            examTip: 'Direct exam formula: Area = d²/2 without needing side a!',
+          ),
+          DiagramStepInfo(
+            title: 'Inscribe Incircle (Radius r = a/2)',
+            descriptionHindi: 'Varg ke andar banne wale antah-vritt (incircle) ki trijya side ki aadhi r = a/2 hoti hai.',
+            descriptionEnglish: 'Inscribe the inner circle touching all 4 sides with inradius r = a/2.',
+            examTip: 'Area of Incircle = π(a/2)² = (π/4)a² ≈ 78.5% of square area.',
+          ),
+          DiagramStepInfo(
+            title: 'Circumscribe Circumcircle (Radius R = a/√2)',
+            descriptionHindi: 'Charon vertices se hokar guzarne wale parivritt (circumcircle) ki trijya R = d/2 = a/√2 hoti hai.',
+            descriptionEnglish: 'Draw the circumcircle passing through all 4 vertices with circumradius R = d/2 = a/√2.',
+            examTip: 'Ratio of Inradius : Circumradius = r : R = 1 : √2 (Area ratio = 1 : 2)!',
+          ),
+          DiagramStepInfo(
+            title: 'Master Ratio: Incircle : Square : Circumcircle',
+            descriptionHindi: 'Incircle Area : Square Area : Circumcircle Area = π/4 : 1 : π/2 = 11 : 14 : 22 (when π = 22/7)!',
+            descriptionEnglish: 'Master area ratio for inradius and circumradius of a square: Area(Incircle) : Area(Circumcircle) = 1 : 2.',
+            examTip: 'Area(Incircle) : Area(Circumcircle) is ALWAYS 1 : 2 for ANY square! [SSC Tier-II]',
+          ),
+        ];
+      case 'scalene_triangle':
+        return const [
+          DiagramStepInfo(
+            title: 'Construct Scalene Triangle ABC',
+            descriptionHindi: 'Teeno alag-alag lambai ki bhujaayein a, b, c draw karte hain (koi do bhuja barabar nahi).',
+            descriptionEnglish: 'Construct triangle ABC with three distinct side lengths a, b, and c.',
+            examTip: 'Triangle inequality rule: Sum of any two sides must exceed the third side (a + b > c).',
+          ),
+          DiagramStepInfo(
+            title: 'Calculate Semi-perimeter s = (a + b + c)/2',
+            descriptionHindi: 'Ardh-parimap s nikalte hain: s = (a + b + c)/2.',
+            descriptionEnglish: 'Calculate semi-perimeter s by summing all three sides and dividing by 2.',
+            examTip: 'Semi-perimeter s is the core basis for Heron\'s formula and inradius.',
+          ),
+          DiagramStepInfo(
+            title: 'Drop Perpendicular Altitude h',
+            descriptionHindi: 'Vertex A se base BC par lamb (altitude) AD drop karte hain jisse Area = 1/2 × base × h banta hai.',
+            descriptionEnglish: 'Drop perpendicular altitude AD to base BC, giving area = 1/2 × base × height.',
+            examTip: 'Altitudes are inversely proportional to side lengths (h₁ : h₂ : h₃ = 1/a : 1/b : 1/c).',
+          ),
+          DiagramStepInfo(
+            title: 'Apply Heron\'s Area Formula',
+            descriptionHindi: 'Heron\'s formula lagate hain: Area Δ = √[s(s − a)(s − b)(s − c)].',
+            descriptionEnglish: 'Apply Heron\'s formula: Area Δ = √[s(s − a)(s − b)(s − c)].',
+            examTip: 'Heron\'s formula works for any triangle when only three side lengths are given.',
+          ),
+          DiagramStepInfo(
+            title: 'Determine Inradius r & Circumradius R',
+            descriptionHindi: 'Antah-trijya r = Δ/s aur Paritrijya R = (abc) / (4Δ) hoti hai.',
+            descriptionEnglish: 'Inradius r = Δ/s and Circumradius R = abc / (4Δ).',
+            examTip: 'Product of inradius and semi-perimeter gives area: Δ = r × s! [SSC CGL Master Key]',
+          ),
+        ];
+      case 'equilateral_triangle':
+        return const [
+          DiagramStepInfo(
+            title: 'Construct Equilateral Triangle (Sides = a)',
+            descriptionHindi: 'Teeno bhujaayein a barabar aur teeno interior angles 60° draw karte hain.',
+            descriptionEnglish: 'Construct equilateral triangle ABC with 3 equal sides a and 3 equal angles of 60°.',
+            examTip: 'All sides are equal: AB = BC = CA = a; each angle is strictly 60°.',
+          ),
+          DiagramStepInfo(
+            title: 'Draw Height / Median h = (√3/2)a',
+            descriptionHindi: 'Top vertex se base par altitude h khinchte hain jo base ko a/2 aur a/2 me barabar baantta hai.',
+            descriptionEnglish: 'Draw perpendicular altitude h = (√3/2)a which is also the median and angle bisector.',
+            examTip: 'In an equilateral triangle, median, altitude, and angle bisector are all identical!',
+          ),
+          DiagramStepInfo(
+            title: 'Inscribe Incircle (r = a / (2√3))',
+            descriptionHindi: 'Centroid G median ko 2:1 me baantta hai, isliye antah-trijya r = h/3 = a / (2√3) hoti hai.',
+            descriptionEnglish: 'The centroid divides median in 2:1 ratio, giving inradius r = h/3 = a / (2√3).',
+            examTip: 'Inradius r = (√3 / 6) a = a / (2√3).',
+          ),
+          DiagramStepInfo(
+            title: 'Draw Circumcircle (R = a / √3)',
+            descriptionHindi: 'Paritrijya R = 2h/3 = a / √3 hoti hai, jo antah-trijya ki theek dugni hoti hai (R = 2r).',
+            descriptionEnglish: 'Circumradius R = 2h/3 = a / √3, which is exactly double the inradius (R = 2r).',
+            examTip: 'In an equilateral triangle, Circumradius is always TWICE the inradius (R = 2r)!',
+          ),
+          DiagramStepInfo(
+            title: 'Master Area Formulas: Δ = (√3/4)a² = h² / √3',
+            descriptionHindi: 'Area = (√3/4)a² = h² / √3. Ratio of Incircle Area : Triangle : Circumcircle = π : 3√3 : 4π.',
+            descriptionEnglish: 'Area = (√3/4)a² = h²/√3. Area(Incircle) : Area(Circumcircle) = 1 : 4.',
+            examTip: 'If height h is given directly, Area = h² / √3 without finding side a! [RRB NTPC Trick]',
+          ),
+        ];
+      case 'right_triangle':
+        return const [
+          DiagramStepInfo(
+            title: 'Construct Right Triangle (90° Corner)',
+            descriptionHindi: 'Perpendicular p aur base b ke beech me 90° angle draw karte hain.',
+            descriptionEnglish: 'Construct right-angled triangle ABC with perpendicular p and base b at 90°.',
+            examTip: 'Pythagorean Theorem: Hypotenuse² = Base² + Perpendicular² (h² = p² + b²).',
+          ),
+          DiagramStepInfo(
+            title: 'Identify Core Pythagorean Triplets',
+            descriptionHindi: 'Standard triplets: (3, 4, 5), (5, 12, 13), (7, 24, 25), (8, 15, 17), (9, 40, 41), (20, 21, 29).',
+            descriptionEnglish: 'Memorize triplets: 3-4-5, 5-12-13, 7-24-25, 8-15-17, 9-40-41, 20-21-29.',
+            examTip: 'Scalings of triplets (e.g. 6-8-10, 15-36-39) are also valid right triangles.',
+          ),
+          DiagramStepInfo(
+            title: 'Inscribe Incircle (r = (p + b − h) / 2)',
+            descriptionHindi: 'Right triangle me antah-trijya r = (p + b − h) / 2 hoti hai.',
+            descriptionEnglish: 'Inradius of a right triangle: r = (p + b − h) / 2.',
+            examTip: 'Super-Fast SSC Shortcut: Inradius r = (Perpendicular + Base − Hypotenuse) / 2!',
+          ),
+          DiagramStepInfo(
+            title: 'Circumscribe Circumcircle (R = h / 2)',
+            descriptionHindi: 'Hypotenuse ka midpoint hi circumcenter hota hai, isliye Paritrijya R = Hypotenuse / 2 hoti hai.',
+            descriptionEnglish: 'The midpoint of the hypotenuse is the circumcenter, so circumradius R = Hypotenuse / 2.',
+            examTip: 'Circumradius is ALWAYS half the hypotenuse (R = h/2) in ANY right triangle!',
+          ),
+          DiagramStepInfo(
+            title: 'Altitude to Hypotenuse: BD = (p × b) / h',
+            descriptionHindi: 'Right angle vertex se hypotenuse par lamb BD = (p × b) / h hota hai.',
+            descriptionEnglish: 'Length of perpendicular from right vertex to hypotenuse: BD = (p × b) / h.',
+            examTip: '1/BD² = 1/p² + 1/b² and BD² = AD × DC! [SSC CGL Tier-II Classic]',
+          ),
+        ];
+      case 'isosceles_triangle':
+        return const [
+          DiagramStepInfo(
+            title: 'Construct Isosceles Triangle (AB = AC = a)',
+            descriptionHindi: 'Do barabar bhujaon a aur ek base b ke saath samadvibahu tribhuj draw karte hain.',
+            descriptionEnglish: 'Construct isosceles triangle ABC where sides AB = AC = a and base = b.',
+            examTip: 'Angles opposite to equal sides are also equal (∠B = ∠C).',
+          ),
+          DiagramStepInfo(
+            title: 'Drop Altitude h to Base b',
+            descriptionHindi: 'Vertex A se base BC par altitude h drop karte hain jo base ko theek aadha (b/2, b/2) karti hai.',
+            descriptionEnglish: 'Drop altitude AD from vertex A bisecting the base BC into b/2 and b/2.',
+            examTip: 'In an isosceles triangle, altitude to base bisects both the base and the vertex angle.',
+          ),
+          DiagramStepInfo(
+            title: 'Calculate Height h = √(a² − b²/4)',
+            descriptionHindi: 'Right triangle ABD me Pythagoras lagane par: h = √(a² − (b/2)²).',
+            descriptionEnglish: 'Applying Pythagoras theorem in △ABD yields height h = √(a² − b²/4).',
+            examTip: 'Height h = 1/2 √(4a² − b²).',
+          ),
+          DiagramStepInfo(
+            title: 'Calculate Area = (b/4)√(4a² − b²)',
+            descriptionHindi: 'Area = 1/2 × base × height = 1/2 × b × [1/2 √(4a² − b²)] = (b/4)√(4a² − b²).',
+            descriptionEnglish: 'Area = 1/2 × base × height = (b/4)√(4a² − b²).',
+            examTip: 'If equal sides a = 5, base b = 6, height = 4 (3-4-5 triplet), Area = 1/2 × 6 × 4 = 12.',
+          ),
+          DiagramStepInfo(
+            title: 'Apply Perimeter & Symmetry Formulas',
+            descriptionHindi: 'Perimeter P = 2a + b. Inradius r = Δ / s jahan s = a + b/2.',
+            descriptionEnglish: 'Perimeter P = 2a + b. Semi-perimeter s = a + b/2.',
+            examTip: 'Using the 3-4-5 or 5-12-13 half-triplet simplifies 90% of isosceles exam questions!',
+          ),
+        ];
+      case 'parallelogram':
+        return const [
+          DiagramStepInfo(
+            title: 'Construct Parallelogram (Opposite Sides ∥ & =)',
+            descriptionHindi: 'Opposite sides ko parallel aur barabar (AB ∥ DC = a, AD ∥ BC = b) draw karte hain.',
+            descriptionEnglish: 'Construct parallelogram ABCD with opposite sides parallel and equal.',
+            examTip: 'Opposite angles are equal (∠A = ∠C, ∠B = ∠D) and adjacent angles sum to 180°.',
+          ),
+          DiagramStepInfo(
+            title: 'Drop Perpendicular Height h to Base a',
+            descriptionHindi: 'Vertex A se base DC par lamb h drop karte hain jisse Area = a × h banta hai.',
+            descriptionEnglish: 'Drop perpendicular altitude h from vertex A onto base DC.',
+            examTip: 'Area = Base × Height = a × h₁ = b × h₂.',
+          ),
+          DiagramStepInfo(
+            title: 'Draw Diagonals d₁ and d₂',
+            descriptionHindi: 'Diagonals d₁ aur d₂ draw karte hain jo ek-dusre ko midpoint par bisect karte hain.',
+            descriptionEnglish: 'Draw diagonals d₁ and d₂ bisecting each other at intersection point O.',
+            examTip: 'Each diagonal divides the parallelogram into two triangles of equal area.',
+          ),
+          DiagramStepInfo(
+            title: 'Apply Parallelogram Law: 2(a² + b²) = d₁² + d₂²',
+            descriptionHindi: 'Charon bhujaon ke vargo ka yog dono vikarno ke vargo ke yog ke barabar hota hai.',
+            descriptionEnglish: 'Sum of squares of all four sides equals sum of squares of diagonals: 2(a² + b²) = d₁² + d₂².',
+            examTip: 'Direct Apollonius consequence: 2(a² + b²) = d₁² + d₂²! [SSC CGL Direct Rule]',
+          ),
+          DiagramStepInfo(
+            title: 'Area via Angle: Area = ab sin θ',
+            descriptionHindi: 'Agar adjacent sides a aur b ke beech ka angle θ diya ho toh Area = ab sin θ hota hai.',
+            descriptionEnglish: 'When angle θ between adjacent sides is known: Area = a × b × sin θ.',
+            examTip: 'Maximum possible area for given sides a, b occurs when θ = 90° (a rectangle)!',
+          ),
+        ];
+      case 'rhombus':
+        return const [
+          DiagramStepInfo(
+            title: 'Construct Rhombus with 4 Equal Sides (a)',
+            descriptionHindi: 'Charon bhujaayein a barabar aur opposite sides parallel draw karte hain.',
+            descriptionEnglish: 'Construct rhombus ABCD with all four sides equal to a and opposite sides parallel.',
+            examTip: 'A rhombus is an equilateral parallelogram; Perimeter = 4a.',
+          ),
+          DiagramStepInfo(
+            title: 'Draw Diagonals d₁ & d₂ Intersecting at 90°',
+            descriptionHindi: 'Dono vikarn d₁ aur d₂ draw karte hain jo ek-dusre ko 90° par samadvibhajit karte hain.',
+            descriptionEnglish: 'Draw diagonals d₁ and d₂ which perpendicularly bisect each other at 90°.',
+            examTip: 'Diagonals bisect at right angles (90°)! This creates 4 congruent right triangles.',
+          ),
+          DiagramStepInfo(
+            title: 'Apply Pythagorean Relation: 4a² = d₁² + d₂²',
+            descriptionHindi: 'Har right triangle me: a² = (d₁/2)² + (d₂/2)² ⇒ 4a² = d₁² + d₂².',
+            descriptionEnglish: 'In each right triangle: a² = (d₁/2)² + (d₂/2)², hence 4a² = d₁² + d₂².',
+            examTip: 'Side a = 1/2 √(d₁² + d₂²). If d₁=6, d₂=8, then a = 1/2 √(36+64) = 5!',
+          ),
+          DiagramStepInfo(
+            title: 'Calculate Area = 1/2 × d₁ × d₂',
+            descriptionHindi: 'Rhombus ka area dono vikarno ke gunanfal ka aadha hota hai: Area = 1/2 × d₁ × d₂.',
+            descriptionEnglish: 'Area of a rhombus equals half the product of its diagonals: Area = 1/2 × d₁ × d₂.',
+            examTip: 'Area also equals Base × Height = a × h.',
+          ),
+          DiagramStepInfo(
+            title: 'Height & Inradius Formulas',
+            descriptionHindi: 'Height h = (d₁ × d₂) / (2a) aur Antah-trijya r = h/2 = (d₁ × d₂) / (4a) hoti hai.',
+            descriptionEnglish: 'Height h = (d₁ × d₂) / (2a) and Inradius r = (d₁ × d₂) / (4a).',
+            examTip: 'The center of the rhombus is the incenter of the inscribed circle!',
+          ),
+        ];
+      case 'trapezium':
+        return const [
+          DiagramStepInfo(
+            title: 'Construct Trapezium with Parallel Bases (a ∥ b)',
+            descriptionHindi: 'Do parallel bhujaon AB aur DC (jahan AB ∥ DC) ke saath samlamb chaturbhuj draw karte hain.',
+            descriptionEnglish: 'Construct trapezium ABCD where base a is strictly parallel to top base b.',
+            examTip: 'Only ONE pair of opposite sides is parallel (a ∥ b).',
+          ),
+          DiagramStepInfo(
+            title: 'Draw Height h Perpendicular Between Bases',
+            descriptionHindi: 'Dono parallel lines ke beech ki lambwat doori (altitude) h mark karte hain.',
+            descriptionEnglish: 'Draw the vertical perpendicular distance h between the two parallel bases.',
+            examTip: 'Distance h remains constant everywhere between the two parallel sides.',
+          ),
+          DiagramStepInfo(
+            title: 'Draw Median EF Connecting Midpoints of Legs',
+            descriptionHindi: 'Non-parallel legs ke midpoints E aur F ko milane wali line median EF = (a + b)/2 hoti hai.',
+            descriptionEnglish: 'Median EF connecting midpoints of non-parallel legs has length (a + b) / 2.',
+            examTip: 'Median EF is parallel to both bases and equals their arithmetic mean: (a + b)/2.',
+          ),
+          DiagramStepInfo(
+            title: 'Distance Between Diagonal Midpoints = (a − b)/2',
+            descriptionHindi: 'Vikarno ke midpoints P aur Q ke beech ki doori PQ = (a − b)/2 hoti hai.',
+            descriptionEnglish: 'Segment joining the midpoints of the diagonals PQ = (a − b) / 2.',
+            examTip: 'SSC CHSL & CGL Repeated PYQ: Length of segment joining diagonal midpoints = |a − b| / 2!',
+          ),
+          DiagramStepInfo(
+            title: 'Calculate Area = 1/2 × (a + b) × h',
+            descriptionHindi: 'Area = 1/2 × (Parallel sides ka sum) × Height = 1/2 × (a + b) × h = Median × h.',
+            descriptionEnglish: 'Area = 1/2 × (sum of parallel sides) × height = Median × h.',
+            examTip: 'Area equals Median × Height: Area = EF × h! [Direct exam calculation shortcut]',
+          ),
+        ];
+      case 'circle':
+      case 'circle_basic':
+        return const [
+          DiagramStepInfo(
+            title: 'Construct Circle with Center O and Radius r',
+            descriptionHindi: 'Center O se equidistant path trace karke radius r ka circle draw karte hain.',
+            descriptionEnglish: 'Construct circle centered at O with radius r.',
+            examTip: 'All points on boundary are at constant distance r from center O.',
+          ),
+          DiagramStepInfo(
+            title: 'Draw Diameter d = 2r Passing Through Center',
+            descriptionHindi: 'Center se hokar guzarne wali sabse lambi chord diameter d = 2r hoti hai.',
+            descriptionEnglish: 'Draw diameter line AB passing through center O with length d = 2r.',
+            examTip: 'Diameter is the longest chord of a circle and divides it into two semicircles.',
+          ),
+          DiagramStepInfo(
+            title: 'Calculate Circumference = 2πr',
+            descriptionHindi: 'Boundary perimeter (paridhi) = 2πr = πd hoti hai (π ≈ 22/7 ≈ 3.14159).',
+            descriptionEnglish: 'Circumference (perimeter) = 2πr = πd.',
+            examTip: 'If radius r = 7k, Circumference = 44k and Area = 154k² (Standard 7-44-154 Rule)!',
+          ),
+          DiagramStepInfo(
+            title: 'Calculate Area = πr²',
+            descriptionHindi: 'Circle ka kul kshetraphal = πr² = (π/4)d² hota hai.',
+            descriptionEnglish: 'Total enclosed circle area = πr² = (π/4)d².',
+            examTip: 'If radius increases by x%, Area increases by (2x + x²/100)%.',
+          ),
+          DiagramStepInfo(
+            title: 'Standard Radius Table (r = 7, 14, 21, 28, 35)',
+            descriptionHindi: 'r=7 → C=44, A=154 | r=14 → C=88, A=616 | r=21 → C=132, A=1386 | r=28 → C=176, A=2464.',
+            descriptionEnglish: 'Master Table: r=7 (C=44, A=154); r=14 (C=88, A=616); r=21 (C=132, A=1386); r=28 (C=176, A=2464).',
+            examTip: 'Memorizing the 7-44-154 scale factor k saves 90 seconds per circle question!',
+          ),
+        ];
+      case 'semicircle':
+        return const [
+          DiagramStepInfo(
+            title: 'Construct Semicircle (Diameter Base + Arc)',
+            descriptionHindi: 'Diameter AB aur uske upar half-circle arc draw karte hain.',
+            descriptionEnglish: 'Construct semicircle with diameter AB base and upper semicircular arc.',
+            examTip: 'Angle inscribed in a semicircle is ALWAYS a right angle (90°)!',
+          ),
+          DiagramStepInfo(
+            title: 'Identify Radius r & Diameter 2r',
+            descriptionHindi: 'Center O se boundary tak ki doori r aur base ki kul lambai 2r mark karte hain.',
+            descriptionEnglish: 'Mark radius r from center O and diameter base length 2r.',
+            examTip: 'Base length is 2r, curved arc length is πr.',
+          ),
+          DiagramStepInfo(
+            title: 'Calculate Area = 1/2 πr²',
+            descriptionHindi: 'Kshetraphal poore circle ka aadha hota hai: Area = 1/2 πr².',
+            descriptionEnglish: 'Area is exactly half of a full circle: Area = 1/2 πr².',
+            examTip: 'For r = 7, Area = 154 / 2 = 77 cm².',
+          ),
+          DiagramStepInfo(
+            title: 'Calculate Total Perimeter = (π + 2)r = (36/7)r',
+            descriptionHindi: 'Perimeter me curved arc (πr) aur diameter (2r) dono judte hain: P = (π + 2)r = (36/7)r.',
+            descriptionEnglish: 'Total perimeter includes curved arc plus diameter base: P = (π + 2)r = (36/7)r.',
+            examTip: 'CRITICAL EXAM TRAP: Perimeter is NOT just πr; it is (π + 2)r = (36/7)r! [SSC CGL Favorite Trap]',
+          ),
+          DiagramStepInfo(
+            title: 'Largest Triangle Inscribed in Semicircle',
+            descriptionHindi: 'Semicircle me banne wale sabse bade tribhuj ka area = r² hota hai (Base = 2r, Height = r).',
+            descriptionEnglish: 'Maximum area of a triangle inscribed in a semicircle = 1/2 × (2r) × r = r².',
+            examTip: 'Max inscribed triangle area = r²! [Direct SSC & CDS question]',
+          ),
+        ];
+      case 'sector_segment':
+        return const [
+          DiagramStepInfo(
+            title: 'Construct Sector with Central Angle θ',
+            descriptionHindi: 'Center O se do radii OA aur OB ke beech angle θ draw karke sector banate hain.',
+            descriptionEnglish: 'Construct sector OAB with two radii OA = OB = r and central angle θ.',
+            examTip: 'A sector is a slice of a pie bounded by two radii and an arc.',
+          ),
+          DiagramStepInfo(
+            title: 'Calculate Arc Length l = (θ/360°) × 2πr',
+            descriptionHindi: 'Curved arc AB ki lambai l = (θ/360°) × 2πr = r × θ (in radians) hoti hai.',
+            descriptionEnglish: 'Arc length l = (θ/360°) × 2πr.',
+            examTip: 'Perimeter of sector = Arc length + 2r = l + 2r.',
+          ),
+          DiagramStepInfo(
+            title: 'Calculate Sector Area = (θ/360°) × πr² = 1/2 l r',
+            descriptionHindi: 'Sector ka kshetraphal = (θ/360°) × πr² = 1/2 × arc length × radius.',
+            descriptionEnglish: 'Sector Area = (θ/360°) × πr² = 1/2 × l × r.',
+            examTip: 'Direct formula when arc length l is given: Area = 1/2 × l × r!',
+          ),
+          DiagramStepInfo(
+            title: 'Draw Chord AB to Form Segment',
+            descriptionHindi: 'Points A aur B ko chord se connect karte hain, jisse arc aur chord ke beech segment banta hai.',
+            descriptionEnglish: 'Connect points A and B with chord AB to isolate the circular segment.',
+            examTip: 'Chord length = 2r sin(θ/2).',
+          ),
+          DiagramStepInfo(
+            title: 'Calculate Segment Area = Sector Area − Area(△OAB)',
+            descriptionHindi: 'Segment Area = (θ/360°)πr² − 1/2 r² sin θ.',
+            descriptionEnglish: 'Segment Area = Sector Area − Triangle Area = (θ/360°)πr² − 1/2 r² sin θ.',
+            examTip: 'When θ = 90°, Area(△) = 1/2 r²; Segment = (π/4 − 1/2)r² = (2/7)r² (when π=22/7)!',
+          ),
+        ];
+      case 'cube_3d':
+      case 'cube':
+        return const [
+          DiagramStepInfo(
+            title: 'Construct 3D Wireframe Cube with Side a',
+            descriptionHindi: 'Side a ke front square, back square aur connecting edges draw karte hain.',
+            descriptionEnglish: 'Construct 3D perspective cube with 6 congruent square faces of side a.',
+            examTip: 'A cube has 6 faces, 12 equal edges, and 8 vertices.',
+          ),
+          DiagramStepInfo(
+            title: 'Differentiate Visible vs Hidden Edges',
+            descriptionHindi: 'Visible edges ko solid white aur hidden back edges ko dashed lines se dikhate hain.',
+            descriptionEnglish: 'Draw visible outer edges in solid stroke and hidden interior edges in dashed stroke.',
+            examTip: 'Every vertex meets 3 mutually perpendicular edges of length a.',
+          ),
+          DiagramStepInfo(
+            title: 'Draw Space Diagonal d = a√3',
+            descriptionHindi: 'Bottom-front corner se top-back corner ko milane par space diagonal d = a√3 banta hai.',
+            descriptionEnglish: 'Connect opposite opposite 3D vertices to construct space diagonal d = a√3.',
+            examTip: 'Longest rod that can be placed in a cube = Space Diagonal = a√3!',
+          ),
+          DiagramStepInfo(
+            title: 'Calculate Volume = a³ and Surface Areas',
+            descriptionHindi: 'Volume = a³ | Total Surface Area (TSA) = 6a² | Lateral Surface Area (LSA) = 4a².',
+            descriptionEnglish: 'Volume = a³; Total Surface Area = 6a²; Lateral Surface Area (4 walls) = 4a².',
+            examTip: 'If side is increased by x%, Volume increases by ((1 + x/100)³ − 1) × 100%.',
+          ),
+          DiagramStepInfo(
+            title: 'Inscribed & Circumscribed Spheres',
+            descriptionHindi: 'Inscribed sphere radius r = a/2 | Circumscribed sphere radius R = d/2 = (a√3)/2.',
+            descriptionEnglish: 'Inradius of inscribed sphere r = a/2; Circumradius R = (a√3)/2.',
+            examTip: 'Ratio of Inradius : Circumradius = 1 : √3 (Volume ratio = 1 : 3√3)!',
+          ),
+        ];
+      case 'cuboid_3d':
+      case 'cuboid':
+        return const [
+          DiagramStepInfo(
+            title: 'Construct 3D Cuboid (l × b × h)',
+            descriptionHindi: 'Length l, breadth b aur height h ke saath 3D box frame draw karte hain.',
+            descriptionEnglish: 'Construct 3D rectangular cuboid with dimensions length l, breadth b, and height h.',
+            examTip: 'A cuboid has 6 rectangular faces, 12 edges (4l, 4b, 4h), and 8 vertices.',
+          ),
+          DiagramStepInfo(
+            title: 'Identify Dimensions (Length, Breadth, Height)',
+            descriptionHindi: 'Horizontal axis par length l, vertical axis par height h aur depth par breadth b label karte hain.',
+            descriptionEnglish: 'Label length l along horizontal, height h along vertical, and breadth b along depth.',
+            examTip: 'Area of 4 walls (LSA) = 2(l + b)h = Perimeter of Base × Height.',
+          ),
+          DiagramStepInfo(
+            title: 'Draw Space Diagonal d = √(l² + b² + h²)',
+            descriptionHindi: 'Ek corner se theek samne wale opposite corner tak space diagonal d khinchte hain.',
+            descriptionEnglish: 'Draw space diagonal connecting opposite 3D corners: d = √(l² + b² + h²).',
+            examTip: 'Longest rod that fits in a rectangular room = √(l² + b² + h²)! [SSC Classic PYQ]',
+          ),
+          DiagramStepInfo(
+            title: 'Calculate Volume = l × b × h and TSA = 2(lb + bh + hl)',
+            descriptionHindi: 'Volume = l × b × h aur Total Surface Area = 2(lb + bh + hl).',
+            descriptionEnglish: 'Volume = l × b × h and Total Surface Area = 2(lb + bh + hl).',
+            examTip: 'If areas of 3 adjacent faces are x, y, z, then Volume V = √(x × y × z)! [Golden Formula]',
+          ),
+          DiagramStepInfo(
+            title: 'Sum of All Edges Formula',
+            descriptionHindi: 'Total length of 12 edges = 4(l + b + h). Note: (l + b + h)² = d² + TSA.',
+            descriptionEnglish: 'Sum of all edges = 4(l + b + h). Identity: (l + b + h)² = d² + TSA.',
+            examTip: '(l + b + h)² = d² + TSA lets you solve questions in ONE line! [SSC Tier-II]',
+          ),
+        ];
+      case 'cylinder_3d':
+      case 'cylinder':
+        return const [
+          DiagramStepInfo(
+            title: 'Construct Right Circular Cylinder (Radius r, Height h)',
+            descriptionHindi: 'Top circular ellipse, bottom circular ellipse aur vertical boundary edges draw karte hain.',
+            descriptionEnglish: 'Construct cylinder with parallel circular bases connected by vertical boundary edges.',
+            examTip: 'A right circular cylinder is generated by revolving a rectangle about one of its sides.',
+          ),
+          DiagramStepInfo(
+            title: 'Identify Base Radius r & Vertical Height h',
+            descriptionHindi: 'Top face par radius r aur dono bases ke beech vertical height h mark karte hain.',
+            descriptionEnglish: 'Mark base radius r from center O and vertical axis height h.',
+            examTip: 'Base Area = πr²; Base Circumference = 2πr.',
+          ),
+          DiagramStepInfo(
+            title: 'Calculate Curved Surface Area (CSA) = 2πrh',
+            descriptionHindi: 'Curved surface area roll out hone par 2πr × h dimension ka rectangle banta hai: CSA = 2πrh.',
+            descriptionEnglish: 'Unrolling curved surface gives a rectangle of dimensions 2πr × h, so CSA = 2πrh.',
+            examTip: 'CSA = Perimeter of Base × Height = 2πrh.',
+          ),
+          DiagramStepInfo(
+            title: 'Calculate Total Surface Area (TSA) = 2πr(r + h)',
+            descriptionHindi: 'TSA me curved surface (2πrh) aur dono circular bases (2πr²) judte hain: TSA = 2πr(r + h).',
+            descriptionEnglish: 'Total Surface Area = CSA + 2 × Base Area = 2πrh + 2πr² = 2πr(r + h).',
+            examTip: 'Ratio of CSA : TSA = h : (r + h)!',
+          ),
+          DiagramStepInfo(
+            title: 'Calculate Volume = πr²h',
+            descriptionHindi: 'Volume = Base Area × Height = πr²h.',
+            descriptionEnglish: 'Volume = Base Area × Height = πr²h.',
+            examTip: 'If radius is doubled and height is halved, Volume becomes 2² × 1/2 = 2 times!',
+          ),
+        ];
+      case 'cone_3d':
+      case 'cone':
+        return const [
+          DiagramStepInfo(
+            title: 'Construct Right Circular Cone (Apex V, Base r)',
+            descriptionHindi: 'Top apex V aur elliptical base ke saath cone draw karte hain.',
+            descriptionEnglish: 'Construct right circular cone with apex V and circular base of radius r.',
+            examTip: 'Formed by revolving a right-angled triangle about its perpendicular.',
+          ),
+          DiagramStepInfo(
+            title: 'Identify Height h, Radius r & Slant Height l',
+            descriptionHindi: 'Vertical height h, base radius r aur tirchi unchai (slant height) l mark karte hain.',
+            descriptionEnglish: 'Mark vertical height h, base radius r, and slant height l forming right triangle △VOA.',
+            examTip: 'Pythagorean relation: Slant Height l = √(r² + h²).',
+          ),
+          DiagramStepInfo(
+            title: 'Calculate Curved Surface Area (CSA) = πrl',
+            descriptionHindi: 'Vakrapreshth (curved surface area) = π × r × l hota hai.',
+            descriptionEnglish: 'Curved surface area (CSA) = πrl (unrolls into a sector of radius l).',
+            examTip: 'Always calculate slant height l first before finding CSA!',
+          ),
+          DiagramStepInfo(
+            title: 'Calculate Total Surface Area (TSA) = πr(l + r)',
+            descriptionHindi: 'TSA = CSA + Base Area = πrl + πr² = πr(l + r).',
+            descriptionEnglish: 'Total surface area = CSA + circular base = πrl + πr² = πr(l + r).',
+            examTip: 'Canvas needed for conical tent = CSA = πrl (base is on ground, not covered).',
+          ),
+          DiagramStepInfo(
+            title: 'Calculate Volume = 1/3 πr²h',
+            descriptionHindi: 'Cone ka volume barabar radius aur height wale cylinder ka theek 1/3 hota hai: V = 1/3 πr²h.',
+            descriptionEnglish: 'Volume of cone is exactly one-third of a cylinder with same r and h: Volume = 1/3 πr²h.',
+            examTip: 'Ratio of Volume of Cone : Cylinder (same r, h) = 1 : 3!',
+          ),
+        ];
+      case 'sphere_3d':
+      case 'sphere':
+        return const [
+          DiagramStepInfo(
+            title: 'Construct 3D Solid Sphere with Radius r',
+            descriptionHindi: 'Center O aur radius r ke saath 3D sphere aur equatorial horizontal circle draw karte hain.',
+            descriptionEnglish: 'Construct 3D solid sphere centered at O with constant radius r in all directions.',
+            examTip: 'Generated by revolving a semicircle 360° about its diameter.',
+          ),
+          DiagramStepInfo(
+            title: 'Identify Equatorial Great Circle',
+            descriptionHindi: 'Center se pass hone wala plane sphere ko do barabar hemispheres me baantta hai (Area = πr²).',
+            descriptionEnglish: 'Equatorial cross-section is the Great Circle with area πr² and circumference 2πr.',
+            examTip: 'Great circle is the largest circular cross-section possible in a sphere.',
+          ),
+          DiagramStepInfo(
+            title: 'Calculate Surface Area = 4πr²',
+            descriptionHindi: 'Sphere ka surface area uske great circle ke area ka theek 4 guna hota hai: Area = 4πr².',
+            descriptionEnglish: 'Total surface area of sphere equals exactly 4 great circles: Surface Area = 4πr².',
+            examTip: 'Sphere has no flat face; CSA and TSA are both identical to 4πr².',
+          ),
+          DiagramStepInfo(
+            title: 'Calculate Volume = 4/3 πr³',
+            descriptionHindi: 'Sphere ka kul aayatan (volume) = 4/3 πr³ hota hai.',
+            descriptionEnglish: 'Total volume enclosed by sphere = 4/3 πr³.',
+            examTip: 'If radius increases by 50% (r → 1.5r), Volume becomes (1.5)³ = 3.375 (237.5% increase)!',
+          ),
+          DiagramStepInfo(
+            title: 'Sphere Enclosed in Cylinder (Archimedes Discovery)',
+            descriptionHindi: 'Same radius r aur height h=2r wale cylinder ke andar fit sphere: Vol ratio = 2:3, Area ratio = 2:3.',
+            descriptionEnglish: 'Ratio of Volume of Sphere : Cylinder (h=2r) = 2 : 3; Surface Area ratio is also 2 : 3.',
+            examTip: 'Archimedes famous tombstone theorem: Volume(Sphere) = 2/3 × Volume(Cylinder)!',
+          ),
+        ];
+      case 'hemisphere_3d':
+      case 'hemisphere':
+        return const [
+          DiagramStepInfo(
+            title: 'Construct Solid Hemisphere (Radius r)',
+            descriptionHindi: 'Flat circular top face aur curved lower bowl dome draw karte hain.',
+            descriptionEnglish: 'Construct solid hemisphere with flat circular top face of radius r and curved dome.',
+            examTip: 'Formed by cutting a sphere across its equatorial plane into two equal halves.',
+          ),
+          DiagramStepInfo(
+            title: 'Identify Flat Circular Face (Area = πr²)',
+            descriptionHindi: 'Top flat surface ek complete circle hota hai jiska kshetraphal πr² hota hai.',
+            descriptionEnglish: 'Flat top face is a circle of radius r with area πr².',
+            examTip: 'This flat circular face is exposed when cutting a solid sphere.',
+          ),
+          DiagramStepInfo(
+            title: 'Calculate Curved Surface Area (CSA) = 2πr²',
+            descriptionHindi: 'Curved bowl dome ka area sphere ke surface area ka theek aadha hota hai: CSA = 2πr².',
+            descriptionEnglish: 'Curved surface area is half of full sphere surface: CSA = 2πr².',
+            examTip: 'For hollow hemisphere bowl, outer CSA = 2πr².',
+          ),
+          DiagramStepInfo(
+            title: 'Calculate Total Surface Area (TSA) = 3πr²',
+            descriptionHindi: 'Solid hemisphere me curved dome (2πr²) aur flat circular top (πr²) dono judte hain: TSA = 3πr².',
+            descriptionEnglish: 'Solid hemisphere TSA includes curved dome plus flat circular top: TSA = 2πr² + πr² = 3πr².',
+            examTip: 'BIG EXAM TRAP: Solid hemisphere TSA is 3πr², NOT 2πr²! [SSC CGL Tier-I Direct Trap]',
+          ),
+          DiagramStepInfo(
+            title: 'Calculate Volume = 2/3 πr³',
+            descriptionHindi: 'Hemisphere ka volume poore sphere ke volume ka aadha hota hai: Volume = 2/3 πr³.',
+            descriptionEnglish: 'Volume of hemisphere is exactly half of a sphere: Volume = 2/3 πr³.',
+            examTip: 'Liquid capacity of hemispherical bowl = 2/3 πr³.',
+          ),
+        ];
+      case 'prism_3d':
+        return const [
+          DiagramStepInfo(
+            title: 'Construct Right Prism with Parallel Triangular Bases',
+            descriptionHindi: 'Do congruent aur parallel triangular faces aur vertical rectangular faces draw karte hain.',
+            descriptionEnglish: 'Construct right prism with two congruent parallel bases connected by vertical faces.',
+            examTip: 'A prism has uniform cross-section throughout its entire height h.',
+          ),
+          DiagramStepInfo(
+            title: 'Identify Base Perimeter P & Height h',
+            descriptionHindi: 'Base triangle ka parimap P aur dono bases ke beech vertical height h mark karte hain.',
+            descriptionEnglish: 'Mark base perimeter P and vertical height h between the parallel bases.',
+            examTip: 'Lateral faces are always rectangles in a right prism.',
+          ),
+          DiagramStepInfo(
+            title: 'Calculate Lateral Surface Area (LSA) = Perimeter × h',
+            descriptionHindi: 'LSA (curved/side area) = Base ka parimap × Height = P × h.',
+            descriptionEnglish: 'Lateral Surface Area (LSA) = Base Perimeter × Height = P × h.',
+            examTip: 'LSA is the sum of areas of all lateral rectangular faces.',
+          ),
+          DiagramStepInfo(
+            title: 'Calculate Total Surface Area (TSA) = LSA + 2 × Base Area',
+            descriptionHindi: 'TSA me lateral area aur dono bases ka area judta hai: TSA = (Base Perimeter × h) + 2 × (Base Area).',
+            descriptionEnglish: 'Total Surface Area = LSA + 2 × Base Area = P × h + 2 × (Base Area).',
+            examTip: 'Remember there are TWO identical bases (top and bottom)!',
+          ),
+          DiagramStepInfo(
+            title: 'Calculate Volume = Base Area × Height',
+            descriptionHindi: 'Volume = Base ka kshetraphal × Height = Base Area × h.',
+            descriptionEnglish: 'Volume = Base Area × Height.',
+            examTip: 'If base is equilateral triangle of side a: Volume = (√3/4)a² × h.',
+          ),
+        ];
+      case 'pyramid_3d':
+        return const [
+          DiagramStepInfo(
+            title: 'Construct Right Pyramid (Apex V, Base Polygon)',
+            descriptionHindi: 'Base polygon aur common top apex V ke saath pyramid draw karte hain.',
+            descriptionEnglish: 'Construct pyramid with base polygon and apex V centered above the base.',
+            examTip: 'All triangular lateral faces meet at a single apex vertex V.',
+          ),
+          DiagramStepInfo(
+            title: 'Identify Vertical Height h & Slant Height l',
+            descriptionHindi: 'Apex se base ke center tak vertical height h aur base side ke midpoint tak slant height l mark karte hain.',
+            descriptionEnglish: 'Vertical height h is from apex to base center; Slant height l is altitude of lateral triangular face.',
+            examTip: 'Pythagorean link: Slant Height l² = Height h² + (inradius of base)²',
+          ),
+          DiagramStepInfo(
+            title: 'Calculate Lateral Surface Area (LSA) = 1/2 × P × l',
+            descriptionHindi: 'LSA = 1/2 × (Base ka parimap) × Slant Height l.',
+            descriptionEnglish: 'Lateral Surface Area = 1/2 × Base Perimeter × Slant Height l.',
+            examTip: 'CRITICAL: LSA uses Slant Height l, while Volume uses Vertical Height h!',
+          ),
+          DiagramStepInfo(
+            title: 'Calculate Total Surface Area (TSA) = LSA + Base Area',
+            descriptionHindi: 'TSA = LSA + Base Area = (1/2 × P × l) + Base Area.',
+            descriptionEnglish: 'Total Surface Area = LSA + Base Area.',
+            examTip: 'A pyramid has only ONE base (unlike a prism which has two).',
+          ),
+          DiagramStepInfo(
+            title: 'Calculate Volume = 1/3 × Base Area × Height h',
+            descriptionHindi: 'Volume = 1/3 × Base Area × Vertical Height h.',
+            descriptionEnglish: 'Volume = 1/3 × Base Area × Vertical Height h.',
+            examTip: 'Ratio of Volume of Pyramid : Prism with same base and height = 1 : 3!',
+          ),
+        ];
+      case 'height_distance':
+        return const [
+          DiagramStepInfo(
+            title: 'Construct Vertical Tower and Horizontal Ground',
+            descriptionHindi: 'Vertical tower/pole AB aur horizontal ground BC draw karte hain (90° corner).',
+            descriptionEnglish: 'Construct vertical tower AB perpendicular to horizontal ground BC at 90°.',
+            examTip: 'Towers, poles, trees, and buildings are always assumed strictly perpendicular (90°) to ground.',
+          ),
+          DiagramStepInfo(
+            title: 'Draw Line of Sight & Mark Angle of Elevation θ',
+            descriptionHindi: 'Observer C se tower ke top A ko dekhne wali line of sight aur angle of elevation θ mark karte hain.',
+            descriptionEnglish: 'Draw line of sight CA from observer to tower top and mark angle of elevation θ.',
+            examTip: 'Angle of Elevation (looking up) = Angle of Depression (looking down from top) by alternate angles!',
+          ),
+          DiagramStepInfo(
+            title: 'Apply Fundamental Trig Ratio: tan θ = Height / Distance',
+            descriptionHindi: 'Right triangle me: tan θ = AB / BC = Height (h) / Distance (d).',
+            descriptionEnglish: 'Trigonometric relation: tan θ = Opposite / Adjacent = Height / Distance.',
+            examTip: 'Height = Distance × tan θ and Distance = Height / tan θ.',
+          ),
+          DiagramStepInfo(
+            title: 'Standard Angle Ratios (30°, 45°, 60°)',
+            descriptionHindi: '30° → 1 : √3 : 2 | 45° → 1 : 1 : √2 | 60° → √3 : 1 : 2.',
+            descriptionEnglish: 'Standard ratios: 30° triangle is 1 : √3 : 2; 45° is 1 : 1 : √2; 60° is √3 : 1 : 2.',
+            examTip: 'Direct exam shortcut: If θ = 45°, Height = Distance! If θ = 30°, Height = Distance / √3.',
+          ),
+          DiagramStepInfo(
+            title: 'Two Observers / Moving Observer Rule',
+            descriptionHindi: 'Agar distance x chalne par angle 30° se 60° ho jaye: Tower Height h = x × (√3 / 2).',
+            descriptionEnglish: 'Moving observer rule: If angle changes from 30° to 60° on walking distance x: h = x × √3 / 2.',
+            examTip: 'Distance moved x = h(cot θ₁ − cot θ₂)! [SSC CGL Tier-II 10-second rule]',
+          ),
+        ];
       default:
         return const [
           DiagramStepInfo(
@@ -1261,6 +1961,101 @@ class _GeometryVectorPainter extends CustomPainter {
         break;
       case 'tri_incircle_tangent_lengths':
         _drawIncircleTangents(canvas, size, step: currentStep);
+        break;
+      case 'rectangle':
+        _drawRectangle(canvas, size, step: currentStep);
+        break;
+      case 'square':
+        _drawSquare(canvas, size, step: currentStep);
+        break;
+      case 'scalene_triangle':
+        _drawScaleneTriangle(canvas, size, step: currentStep);
+        break;
+      case 'equilateral_triangle':
+        _drawEquilateralTriangle(canvas, size, step: currentStep);
+        break;
+      case 'right_triangle':
+        _drawRightTriangle(canvas, size, step: currentStep);
+        break;
+      case 'isosceles_triangle':
+        _drawIsoscelesTriangle(canvas, size, step: currentStep);
+        break;
+      case 'parallelogram':
+        _drawParallelogram(canvas, size, step: currentStep);
+        break;
+      case 'rhombus':
+        _drawRhombus(canvas, size, step: currentStep);
+        break;
+      case 'trapezium':
+        _drawTrapezium(canvas, size, step: currentStep);
+        break;
+      case 'circle':
+      case 'circle_basic':
+        _drawCircleBasic(canvas, size, step: currentStep);
+        break;
+      case 'semicircle':
+        _drawSemicircle(canvas, size, step: currentStep);
+        break;
+      case 'circular_ring':
+        _drawConcentricRing(canvas, size);
+        break;
+      case 'sector_segment':
+        _drawSectorSegment(canvas, size, step: currentStep);
+        break;
+      case 'regular_hexagon':
+      case 'polygon':
+        _drawRegularHexagon(canvas, size, step: currentStep);
+        break;
+      case 'cube':
+      case 'cube_3d':
+        _drawCube3D(canvas, size, step: currentStep);
+        break;
+      case 'cuboid':
+      case 'cuboid_3d':
+        _drawCuboid3D(canvas, size, step: currentStep);
+        break;
+      case 'cylinder':
+      case 'cylinder_3d':
+        _drawCylinder3D(canvas, size, step: currentStep);
+        break;
+      case 'hollow_cylinder':
+      case 'hollow_cylinder_3d':
+        _drawHollowCylinder3D(canvas, size, step: currentStep);
+        break;
+      case 'cone':
+      case 'cone_3d':
+        _drawCone3D(canvas, size, step: currentStep);
+        break;
+      case 'sphere':
+      case 'sphere_3d':
+        _drawSphere3D(canvas, size, step: currentStep);
+        break;
+      case 'spherical_shell_3d':
+      case 'hollow_sphere':
+        _drawSphericalShell3D(canvas, size, step: currentStep);
+        break;
+      case 'hemisphere':
+      case 'hemisphere_3d':
+        _drawHemisphere3D(canvas, size, step: currentStep);
+        break;
+      case 'hemisphere_bowl_3d':
+      case 'hemispherical_bowl':
+        _drawHemisphereBowl3D(canvas, size, step: currentStep);
+        break;
+      case 'prism':
+      case 'prism_3d':
+        _drawPrism3D(canvas, size, step: currentStep);
+        break;
+      case 'pyramid':
+      case 'pyramid_3d':
+        _drawPyramid3D(canvas, size, step: currentStep);
+        break;
+      case 'tetrahedron':
+      case 'tetrahedron_3d':
+        _drawTetrahedron3D(canvas, size, step: currentStep);
+        break;
+      case 'height_distance':
+        _drawHeightAndDistance(canvas, size, step: currentStep);
         break;
       default:
         _drawParallelLinesTransversal(canvas, size, step: currentStep);
@@ -1973,6 +2768,1212 @@ class _GeometryVectorPainter extends CustomPainter {
     _drawText(canvas, 'Area = 1/2 × d₁ × d₂', Offset(w * 0.12, h * 0.12), color: Colors.amberAccent, fontSize: 11, bold: true);
     _drawText(canvas, '4a² = d₁² + d₂²', Offset(w * 0.65, h * 0.12), color: const Color(0xFF10B981), fontSize: 11, bold: true);
   }
+  // --- 2D & 3D Mensuration and Geometry Visualizers ---
+
+  // Rectangle Visualizer
+  void _drawRectangle(Canvas canvas, Size size, {int step = 5}) {
+    final w = size.width;
+    final h = size.height;
+
+    final rectLeft = w * 0.18;
+    final rectTop = h * 0.22;
+    final rectWidth = w * 0.64;
+    final rectHeight = h * 0.52;
+    final rect = Rect.fromLTWH(rectLeft, rectTop, rectWidth, rectHeight);
+
+    final pA = Offset(rect.left, rect.top);
+    final pB = Offset(rect.right, rect.top);
+    final pC = Offset(rect.right, rect.bottom);
+    final pD = Offset(rect.left, rect.bottom);
+
+    // Step 1: Base Fill & Outline
+    if (step >= 1) {
+      final fillPaint = Paint()
+        ..color = themeColor.withValues(alpha: 0.12)
+        ..style = PaintingStyle.fill;
+      canvas.drawRect(rect, fillPaint);
+
+      final strokePaint = Paint()
+        ..color = Colors.white
+        ..strokeWidth = 2.4
+        ..style = PaintingStyle.stroke;
+      canvas.drawRect(rect, strokePaint);
+    }
+
+    // Step 2: Right angle markers & vertices
+    if (step >= 2) {
+      const double box = 11.0;
+      final cornerPaint = Paint()
+        ..color = Colors.white70
+        ..strokeWidth = 1.4
+        ..style = PaintingStyle.stroke;
+      canvas.drawPath(Path()..moveTo(pD.dx, pD.dy - box)..lineTo(pD.dx + box, pD.dy - box)..lineTo(pD.dx + box, pD.dy), cornerPaint);
+      canvas.drawPath(Path()..moveTo(pB.dx - box, pB.dy)..lineTo(pB.dx - box, pB.dy + box)..lineTo(pB.dx, pB.dy + box), cornerPaint);
+
+      _drawPointWithLabel(canvas, pA, 'A', alignTop: true, alignLeft: true);
+      _drawPointWithLabel(canvas, pB, 'B', alignTop: true, alignRight: true);
+      _drawPointWithLabel(canvas, pC, 'C', alignBottom: true, alignRight: true);
+      _drawPointWithLabel(canvas, pD, 'D', alignBottom: true, alignLeft: true);
+    }
+
+    // Step 3: Diagonal d
+    if (step >= 3) {
+      final diagPaint = Paint()
+        ..color = Colors.amberAccent
+        ..strokeWidth = 2.0;
+      _drawDashedLine(canvas, pD, pB, diagPaint, dashWidth: 6, dashSpace: 4);
+      _drawText(canvas, 'd = √(l² + b²)', Offset(w * 0.38, h * 0.44), color: Colors.amberAccent, fontSize: 11, bold: true);
+    }
+
+    // Step 4: Dimensions
+    if (step >= 4) {
+      _drawText(canvas, 'Length (l)', Offset(w * 0.44, rect.bottom + 6), color: Colors.cyanAccent, fontSize: 11.5, bold: true);
+      _drawText(canvas, 'Breadth (b)', Offset(rect.right + 8, h * 0.46), color: Colors.cyanAccent, fontSize: 11.5, bold: true);
+    }
+
+    // Step 5: Formulas
+    if (step >= 5) {
+      _drawText(canvas, 'Area = l × b  |  Perimeter = 2(l + b)', Offset(w * 0.12, h * 0.08), color: const Color(0xFF10B981), fontSize: 11, bold: true);
+      _drawText(canvas, 'Outer Path = 2w(l + b + 2w)  |  Inner = 2w(l + b − 2w)', Offset(w * 0.08, h * 0.88), color: Colors.white70, fontSize: 10, bold: true);
+    }
+  }
+
+  // Square Visualizer
+  void _drawSquare(Canvas canvas, Size size, {int step = 5}) {
+    final w = size.width;
+    final h = size.height;
+
+    final side = math.min(w * 0.48, h * 0.56);
+    final center = Offset(w * 0.50, h * 0.48);
+    final rect = Rect.fromCenter(center: center, width: side, height: side);
+
+    final pA = Offset(rect.left, rect.top);
+    final pB = Offset(rect.right, rect.top);
+    final pC = Offset(rect.right, rect.bottom);
+    final pD = Offset(rect.left, rect.bottom);
+
+    if (step >= 1) {
+      canvas.drawRect(rect, Paint()..color = themeColor.withValues(alpha: 0.12)..style = PaintingStyle.fill);
+      canvas.drawRect(rect, Paint()..color = Colors.white..strokeWidth = 2.4..style = PaintingStyle.stroke);
+    }
+
+    if (step >= 2) {
+      const double box = 10.0;
+      final cornerPaint = Paint()..color = Colors.white70..strokeWidth = 1.3..style = PaintingStyle.stroke;
+      canvas.drawPath(Path()..moveTo(pD.dx, pD.dy - box)..lineTo(pD.dx + box, pD.dy - box)..lineTo(pD.dx + box, pD.dy), cornerPaint);
+
+      _drawPointWithLabel(canvas, pA, 'A', alignTop: true, alignLeft: true);
+      _drawPointWithLabel(canvas, pB, 'B', alignTop: true, alignRight: true);
+      _drawPointWithLabel(canvas, pC, 'C', alignBottom: true, alignRight: true);
+      _drawPointWithLabel(canvas, pD, 'D', alignBottom: true, alignLeft: true);
+
+      _drawText(canvas, 'side a', Offset(w * 0.46, rect.bottom + 6), color: Colors.cyanAccent, fontSize: 11, bold: true);
+      _drawText(canvas, 'a', Offset(rect.left - 14, center.dy - 6), color: Colors.cyanAccent, fontSize: 11, bold: true);
+    }
+
+    if (step >= 3) {
+      final inradius = side / 2;
+      canvas.drawCircle(center, inradius, Paint()..color = const Color(0xFF10B981).withValues(alpha: 0.08)..style = PaintingStyle.fill);
+      canvas.drawCircle(center, inradius, Paint()..color = const Color(0xFF10B981)..strokeWidth = 1.5..style = PaintingStyle.stroke);
+      canvas.drawLine(center, Offset(center.dx + inradius, center.dy), Paint()..color = const Color(0xFF10B981)..strokeWidth = 1.8);
+      _drawText(canvas, 'r=a/2', Offset(center.dx + inradius * 0.3, center.dy - 12), color: const Color(0xFF10B981), fontSize: 10, bold: true);
+
+      _drawDashedLine(canvas, pD, pB, Paint()..color = Colors.amberAccent..strokeWidth = 2.0);
+      _drawText(canvas, 'd = a√2', Offset(center.dx - 28, center.dy - 22), color: Colors.amberAccent, fontSize: 11, bold: true);
+    }
+
+    if (step >= 5) {
+      _drawText(canvas, 'Area = a² = d²/2  |  Perimeter = 4a', Offset(w * 0.14, h * 0.08), color: Colors.amberAccent, fontSize: 11, bold: true);
+      _drawText(canvas, 'Inradius r = a/2  |  Circumradius R = a/√2 = d/2', Offset(w * 0.10, h * 0.88), color: const Color(0xFF10B981), fontSize: 10.5, bold: true);
+    }
+  }
+
+  // Scalene Triangle Visualizer
+  void _drawScaleneTriangle(Canvas canvas, Size size, {int step = 5}) {
+    final w = size.width;
+    final h = size.height;
+
+    final pA = Offset(w * 0.40, h * 0.20);
+    final pB = Offset(w * 0.16, h * 0.78);
+    final pC = Offset(w * 0.84, h * 0.78);
+    final pD = Offset(pA.dx, pB.dy);
+
+    final path = Path()
+      ..moveTo(pA.dx, pA.dy)
+      ..lineTo(pB.dx, pB.dy)
+      ..lineTo(pC.dx, pC.dy)
+      ..close();
+
+    if (step >= 1) {
+      canvas.drawPath(path, Paint()..color = themeColor.withValues(alpha: 0.12)..style = PaintingStyle.fill);
+      canvas.drawPath(path, Paint()..color = Colors.white..strokeWidth = 2.4..style = PaintingStyle.stroke);
+    }
+
+    if (step >= 2) {
+      _drawPointWithLabel(canvas, pA, 'A', alignTop: true);
+      _drawPointWithLabel(canvas, pB, 'B', alignBottom: true, alignLeft: true);
+      _drawPointWithLabel(canvas, pC, 'C', alignBottom: true, alignRight: true);
+
+      _drawText(canvas, 'c', Offset((pA.dx + pB.dx) / 2 - 14, (pA.dy + pB.dy) / 2), color: Colors.cyanAccent, fontSize: 12, bold: true);
+      _drawText(canvas, 'b', Offset((pA.dx + pC.dx) / 2 + 8, (pA.dy + pC.dy) / 2), color: Colors.cyanAccent, fontSize: 12, bold: true);
+      _drawText(canvas, 'base a', Offset(w * 0.48, pB.dy + 6), color: Colors.cyanAccent, fontSize: 11, bold: true);
+    }
+
+    if (step >= 3) {
+      final altPaint = Paint()..color = Colors.amberAccent..strokeWidth = 1.8;
+      _drawDashedLine(canvas, pA, pD, altPaint);
+
+      const double box = 9.0;
+      canvas.drawPath(Path()..moveTo(pD.dx, pD.dy - box)..lineTo(pD.dx + box, pD.dy - box)..lineTo(pD.dx + box, pD.dy), Paint()..color = Colors.white70..strokeWidth = 1.2..style = PaintingStyle.stroke);
+      _drawText(canvas, 'h', Offset(pA.dx + 4, (pA.dy + pD.dy) / 2), color: Colors.amberAccent, fontSize: 11, bold: true);
+
+      final incenter = Offset(w * 0.44, h * 0.60);
+      canvas.drawCircle(incenter, h * 0.16, Paint()..color = const Color(0xFF10B981).withValues(alpha: 0.15)..style = PaintingStyle.stroke..strokeWidth = 1.5);
+      _drawPointWithLabel(canvas, incenter, 'I (r)', pointColor: const Color(0xFF10B981), alignRight: true);
+    }
+
+    if (step >= 5) {
+      _drawText(canvas, 'Heron\'s Formula: Area = √[s(s − a)(s − b)(s − c)]', Offset(w * 0.12, h * 0.08), color: const Color(0xFF10B981), fontSize: 11, bold: true);
+      _drawText(canvas, 's = (a + b + c)/2  |  Inradius r = Δ/s  |  Circumradius R = abc/(4Δ)', Offset(w * 0.08, h * 0.88), color: Colors.amberAccent, fontSize: 10.5, bold: true);
+    }
+  }
+
+  // Equilateral Triangle Visualizer
+  void _drawEquilateralTriangle(Canvas canvas, Size size, {int step = 5}) {
+    final w = size.width;
+    final h = size.height;
+
+    final pA = Offset(w * 0.50, h * 0.18);
+    final pB = Offset(w * 0.20, h * 0.78);
+    final pC = Offset(w * 0.80, h * 0.78);
+    final pD = Offset(w * 0.50, h * 0.78);
+
+    final path = Path()..moveTo(pA.dx, pA.dy)..lineTo(pB.dx, pB.dy)..lineTo(pC.dx, pC.dy)..close();
+
+    if (step >= 1) {
+      canvas.drawPath(path, Paint()..color = themeColor.withValues(alpha: 0.12)..style = PaintingStyle.fill);
+      canvas.drawPath(path, Paint()..color = Colors.white..strokeWidth = 2.4..style = PaintingStyle.stroke);
+    }
+
+    if (step >= 2) {
+      _drawPointWithLabel(canvas, pA, 'A', alignTop: true);
+      _drawPointWithLabel(canvas, pB, 'B', alignBottom: true, alignLeft: true);
+      _drawPointWithLabel(canvas, pC, 'C', alignBottom: true, alignRight: true);
+
+      _drawText(canvas, 'a', Offset(w * 0.30, h * 0.46), color: Colors.cyanAccent, fontSize: 12, bold: true);
+      _drawText(canvas, 'a', Offset(w * 0.68, h * 0.46), color: Colors.cyanAccent, fontSize: 12, bold: true);
+      _drawText(canvas, 'side a', Offset(w * 0.46, pB.dy + 6), color: Colors.cyanAccent, fontSize: 11, bold: true);
+
+      canvas.drawArc(Rect.fromCircle(center: pB, radius: 20), -0.85, 0.85, false, Paint()..color = Colors.amberAccent..strokeWidth = 1.5..style = PaintingStyle.stroke);
+      _drawText(canvas, '60°', Offset(pB.dx + 22, pB.dy - 16), color: Colors.amberAccent, fontSize: 10, bold: true);
+    }
+
+    if (step >= 3) {
+      _drawDashedLine(canvas, pA, pD, Paint()..color = Colors.amberAccent..strokeWidth = 1.8);
+      _drawText(canvas, 'h = (√3/2)a', Offset(pA.dx + 4, h * 0.48), color: Colors.amberAccent, fontSize: 11, bold: true);
+
+      final centroid = Offset(w * 0.50, h * 0.58);
+      canvas.drawCircle(centroid, h * 0.20, Paint()..color = const Color(0xFF10B981).withValues(alpha: 0.15)..strokeWidth = 1.4..style = PaintingStyle.stroke);
+      _drawText(canvas, 'r = a/(2√3)', Offset(w * 0.52, h * 0.66), color: const Color(0xFF10B981), fontSize: 10, bold: true);
+    }
+
+    if (step >= 5) {
+      _drawText(canvas, 'Area = (√3/4)a²  |  Height h = (√3/2)a', Offset(w * 0.18, h * 0.08), color: const Color(0xFF10B981), fontSize: 11, bold: true);
+      _drawText(canvas, 'Inradius r = a/(2√3)  |  Circumradius R = a/√3  |  R = 2r', Offset(w * 0.12, h * 0.88), color: Colors.amberAccent, fontSize: 10.5, bold: true);
+    }
+  }
+
+  // Right Triangle Visualizer
+  void _drawRightTriangle(Canvas canvas, Size size, {int step = 5}) {
+    final w = size.width;
+    final h = size.height;
+
+    final pTop = Offset(w * 0.25, h * 0.20);
+    final pRightAngle = Offset(w * 0.25, h * 0.78);
+    final pBottomRight = Offset(w * 0.80, h * 0.78);
+
+    final path = Path()..moveTo(pTop.dx, pTop.dy)..lineTo(pRightAngle.dx, pRightAngle.dy)..lineTo(pBottomRight.dx, pBottomRight.dy)..close();
+
+    if (step >= 1) {
+      canvas.drawPath(path, Paint()..color = themeColor.withValues(alpha: 0.12)..style = PaintingStyle.fill);
+      canvas.drawPath(path, Paint()..color = Colors.white..strokeWidth = 2.4..style = PaintingStyle.stroke);
+    }
+
+    if (step >= 2) {
+      const double box = 12.0;
+      canvas.drawPath(
+        Path()..moveTo(pRightAngle.dx, pRightAngle.dy - box)..lineTo(pRightAngle.dx + box, pRightAngle.dy - box)..lineTo(pRightAngle.dx + box, pRightAngle.dy),
+        Paint()..color = Colors.white70..strokeWidth = 1.4..style = PaintingStyle.stroke,
+      );
+
+      _drawPointWithLabel(canvas, pTop, 'A', alignTop: true);
+      _drawPointWithLabel(canvas, pRightAngle, 'B (90°)', alignBottom: true, alignLeft: true);
+      _drawPointWithLabel(canvas, pBottomRight, 'C', alignBottom: true, alignRight: true);
+
+      _drawText(canvas, 'p (Perp)', Offset(pRightAngle.dx - 48, (pTop.dy + pRightAngle.dy) / 2 - 6), color: Colors.cyanAccent, fontSize: 11, bold: true);
+      _drawText(canvas, 'b (Base)', Offset((pRightAngle.dx + pBottomRight.dx) / 2 - 18, pRightAngle.dy + 8), color: Colors.cyanAccent, fontSize: 11, bold: true);
+      _drawText(canvas, 'h (Hypotenuse)', Offset(w * 0.50, h * 0.44), color: Colors.amberAccent, fontSize: 11, bold: true);
+    }
+
+    if (step >= 3) {
+      final incenter = Offset(w * 0.40, h * 0.63);
+      final r = h * 0.15;
+      canvas.drawCircle(incenter, r, Paint()..color = const Color(0xFF10B981).withValues(alpha: 0.18)..style = PaintingStyle.stroke..strokeWidth = 1.5);
+      _drawText(canvas, 'r = (p + b − h)/2', Offset(w * 0.36, h * 0.61), color: const Color(0xFF10B981), fontSize: 10, bold: true);
+    }
+
+    if (step >= 5) {
+      _drawText(canvas, 'Area = 1/2 × b × p  |  h² = p² + b²', Offset(w * 0.20, h * 0.08), color: const Color(0xFF10B981), fontSize: 11, bold: true);
+      _drawText(canvas, 'Inradius r = (p + b − h)/2  |  Circumradius R = h/2', Offset(w * 0.14, h * 0.88), color: Colors.amberAccent, fontSize: 10.5, bold: true);
+    }
+  }
+
+  // Isosceles Triangle Visualizer
+  void _drawIsoscelesTriangle(Canvas canvas, Size size, {int step = 5}) {
+    final w = size.width;
+    final h = size.height;
+
+    final pA = Offset(w * 0.50, h * 0.20);
+    final pB = Offset(w * 0.22, h * 0.78);
+    final pC = Offset(w * 0.78, h * 0.78);
+    final pD = Offset(w * 0.50, h * 0.78);
+
+    final path = Path()..moveTo(pA.dx, pA.dy)..lineTo(pB.dx, pB.dy)..lineTo(pC.dx, pC.dy)..close();
+
+    if (step >= 1) {
+      canvas.drawPath(path, Paint()..color = themeColor.withValues(alpha: 0.12)..style = PaintingStyle.fill);
+      canvas.drawPath(path, Paint()..color = Colors.white..strokeWidth = 2.4..style = PaintingStyle.stroke);
+    }
+
+    if (step >= 2) {
+      _drawPointWithLabel(canvas, pA, 'A', alignTop: true);
+      _drawPointWithLabel(canvas, pB, 'B', alignBottom: true, alignLeft: true);
+      _drawPointWithLabel(canvas, pC, 'C', alignBottom: true, alignRight: true);
+
+      _drawText(canvas, 'side a', Offset(w * 0.28, h * 0.46), color: Colors.cyanAccent, fontSize: 11.5, bold: true);
+      _drawText(canvas, 'side a', Offset(w * 0.66, h * 0.46), color: Colors.cyanAccent, fontSize: 11.5, bold: true);
+      _drawText(canvas, 'b/2', Offset(w * 0.34, pB.dy + 6), color: Colors.white70, fontSize: 10.5, bold: true);
+      _drawText(canvas, 'b/2', Offset(w * 0.62, pB.dy + 6), color: Colors.white70, fontSize: 10.5, bold: true);
+    }
+
+    if (step >= 3) {
+      _drawDashedLine(canvas, pA, pD, Paint()..color = Colors.amberAccent..strokeWidth = 1.8);
+      const double box = 9.0;
+      canvas.drawPath(Path()..moveTo(pD.dx, pD.dy - box)..lineTo(pD.dx + box, pD.dy - box)..lineTo(pD.dx + box, pD.dy), Paint()..color = Colors.white70..strokeWidth = 1.2..style = PaintingStyle.stroke);
+      _drawText(canvas, 'h = √(a² − b²/4)', Offset(pA.dx + 4, h * 0.48), color: Colors.amberAccent, fontSize: 11, bold: true);
+    }
+
+    if (step >= 5) {
+      _drawText(canvas, 'Area = (b/4)√(4a² − b²)  |  Perimeter = 2a + b', Offset(w * 0.15, h * 0.08), color: const Color(0xFF10B981), fontSize: 11, bold: true);
+      _drawText(canvas, 'Altitude bisects base: BD = DC = b/2', Offset(w * 0.25, h * 0.88), color: Colors.amberAccent, fontSize: 10.5, bold: true);
+    }
+  }
+
+  // Parallelogram Visualizer
+  void _drawParallelogram(Canvas canvas, Size size, {int step = 5}) {
+    final w = size.width;
+    final h = size.height;
+
+    final pA = Offset(w * 0.32, h * 0.26);
+    final pB = Offset(w * 0.84, h * 0.26);
+    final pC = Offset(w * 0.68, h * 0.76);
+    final pD = Offset(w * 0.16, h * 0.76);
+    final pH = Offset(pA.dx, pD.dy);
+
+    final path = Path()..moveTo(pA.dx, pA.dy)..lineTo(pB.dx, pB.dy)..lineTo(pC.dx, pC.dy)..lineTo(pD.dx, pD.dy)..close();
+
+    if (step >= 1) {
+      canvas.drawPath(path, Paint()..color = themeColor.withValues(alpha: 0.12)..style = PaintingStyle.fill);
+      canvas.drawPath(path, Paint()..color = Colors.white..strokeWidth = 2.4..style = PaintingStyle.stroke);
+    }
+
+    if (step >= 2) {
+      _drawPointWithLabel(canvas, pA, 'A', alignTop: true, alignLeft: true);
+      _drawPointWithLabel(canvas, pB, 'B', alignTop: true, alignRight: true);
+      _drawPointWithLabel(canvas, pC, 'C', alignBottom: true, alignRight: true);
+      _drawPointWithLabel(canvas, pD, 'D', alignBottom: true, alignLeft: true);
+
+      _drawParallelArrow(canvas, Offset((pA.dx + pB.dx) / 2, pA.dy), Paint()..color = Colors.cyanAccent..strokeWidth = 1.5..style = PaintingStyle.stroke);
+      _drawParallelArrow(canvas, Offset((pD.dx + pC.dx) / 2, pD.dy), Paint()..color = Colors.cyanAccent..strokeWidth = 1.5..style = PaintingStyle.stroke);
+
+      _drawText(canvas, 'base a', Offset(w * 0.44, pD.dy + 6), color: Colors.cyanAccent, fontSize: 11, bold: true);
+      _drawText(canvas, 'side b', Offset(w * 0.18, h * 0.48), color: Colors.cyanAccent, fontSize: 11, bold: true);
+    }
+
+    if (step >= 3) {
+      _drawDashedLine(canvas, pA, pH, Paint()..color = Colors.amberAccent..strokeWidth = 1.8);
+      const double box = 9.0;
+      canvas.drawPath(Path()..moveTo(pH.dx, pH.dy - box)..lineTo(pH.dx + box, pH.dy - box)..lineTo(pH.dx + box, pH.dy), Paint()..color = Colors.white70..strokeWidth = 1.2..style = PaintingStyle.stroke);
+      _drawText(canvas, 'h', Offset(pA.dx + 4, (pA.dy + pH.dy) / 2), color: Colors.amberAccent, fontSize: 11, bold: true);
+    }
+
+    if (step >= 5) {
+      _drawText(canvas, 'Area = Base × Height = a × h = ab sin θ', Offset(w * 0.15, h * 0.08), color: const Color(0xFF10B981), fontSize: 11, bold: true);
+      _drawText(canvas, 'Diagonal Property: 2(a² + b²) = d₁² + d₂²', Offset(w * 0.20, h * 0.88), color: Colors.amberAccent, fontSize: 10.5, bold: true);
+    }
+  }
+
+  // Rhombus Visualizer
+  void _drawRhombus(Canvas canvas, Size size, {int step = 5}) {
+    final w = size.width;
+    final h = size.height;
+
+    final center = Offset(w * 0.50, h * 0.48);
+    final halfD1 = w * 0.32;
+    final halfD2 = h * 0.30;
+
+    final pTop = Offset(center.dx, center.dy - halfD2);
+    final pRight = Offset(center.dx + halfD1, center.dy);
+    final pBottom = Offset(center.dx, center.dy + halfD2);
+    final pLeft = Offset(center.dx - halfD1, center.dy);
+
+    final path = Path()..moveTo(pTop.dx, pTop.dy)..lineTo(pRight.dx, pRight.dy)..lineTo(pBottom.dx, pBottom.dy)..lineTo(pLeft.dx, pLeft.dy)..close();
+
+    if (step >= 1) {
+      canvas.drawPath(path, Paint()..color = themeColor.withValues(alpha: 0.12)..style = PaintingStyle.fill);
+      canvas.drawPath(path, Paint()..color = Colors.white..strokeWidth = 2.4..style = PaintingStyle.stroke);
+    }
+
+    if (step >= 2) {
+      _drawPointWithLabel(canvas, pTop, 'A', alignTop: true);
+      _drawPointWithLabel(canvas, pRight, 'B', alignRight: true);
+      _drawPointWithLabel(canvas, pBottom, 'C', alignBottom: true);
+      _drawPointWithLabel(canvas, pLeft, 'D', alignLeft: true);
+
+      _drawText(canvas, 'side a', Offset(w * 0.68, h * 0.34), color: Colors.cyanAccent, fontSize: 10.5, bold: true);
+    }
+
+    if (step >= 3) {
+      canvas.drawLine(pLeft, pRight, Paint()..color = Colors.amberAccent..strokeWidth = 1.8);
+      canvas.drawLine(pTop, pBottom, Paint()..color = const Color(0xFF10B981)..strokeWidth = 1.8);
+
+      const double box = 8.0;
+      canvas.drawPath(
+        Path()..moveTo(center.dx, center.dy - box)..lineTo(center.dx + box, center.dy - box)..lineTo(center.dx + box, center.dy),
+        Paint()..color = Colors.white70..strokeWidth = 1.2..style = PaintingStyle.stroke,
+      );
+
+      _drawText(canvas, 'd₁', Offset(center.dx + halfD1 * 0.4, center.dy + 3), color: Colors.amberAccent, fontSize: 11, bold: true);
+      _drawText(canvas, 'd₂', Offset(center.dx + 4, center.dy - halfD2 * 0.4), color: const Color(0xFF10B981), fontSize: 11, bold: true);
+    }
+
+    if (step >= 5) {
+      _drawText(canvas, 'Area = 1/2 × d₁ × d₂  |  Perimeter = 4a', Offset(w * 0.18, h * 0.08), color: Colors.amberAccent, fontSize: 11, bold: true);
+      _drawText(canvas, 'Diagonals bisect at 90°: 4a² = d₁² + d₂²', Offset(w * 0.15, h * 0.88), color: const Color(0xFF10B981), fontSize: 10.5, bold: true);
+    }
+  }
+
+  // Trapezium Visualizer
+  void _drawTrapezium(Canvas canvas, Size size, {int step = 5}) {
+    final w = size.width;
+    final h = size.height;
+
+    final pA = Offset(w * 0.32, h * 0.26);
+    final pB = Offset(w * 0.68, h * 0.26);
+    final pC = Offset(w * 0.85, h * 0.76);
+    final pD = Offset(w * 0.15, h * 0.76);
+    final pH = Offset(pA.dx, pD.dy);
+
+    final path = Path()..moveTo(pA.dx, pA.dy)..lineTo(pB.dx, pB.dy)..lineTo(pC.dx, pC.dy)..lineTo(pD.dx, pD.dy)..close();
+
+    if (step >= 1) {
+      canvas.drawPath(path, Paint()..color = themeColor.withValues(alpha: 0.12)..style = PaintingStyle.fill);
+      canvas.drawPath(path, Paint()..color = Colors.white..strokeWidth = 2.4..style = PaintingStyle.stroke);
+    }
+
+    if (step >= 2) {
+      _drawPointWithLabel(canvas, pA, 'A', alignTop: true, alignLeft: true);
+      _drawPointWithLabel(canvas, pB, 'B', alignTop: true, alignRight: true);
+      _drawPointWithLabel(canvas, pC, 'C', alignBottom: true, alignRight: true);
+      _drawPointWithLabel(canvas, pD, 'D', alignBottom: true, alignLeft: true);
+
+      _drawParallelArrow(canvas, Offset((pA.dx + pB.dx) / 2, pA.dy), Paint()..color = Colors.cyanAccent..strokeWidth = 1.5..style = PaintingStyle.stroke);
+      _drawParallelArrow(canvas, Offset((pD.dx + pC.dx) / 2, pD.dy), Paint()..color = Colors.cyanAccent..strokeWidth = 1.5..style = PaintingStyle.stroke);
+
+      _drawText(canvas, 'b (top base)', Offset((pA.dx + pB.dx) / 2 - 28, pA.dy - 16), color: Colors.cyanAccent, fontSize: 10.5, bold: true);
+      _drawText(canvas, 'a (bottom base)', Offset((pD.dx + pC.dx) / 2 - 36, pD.dy + 6), color: Colors.cyanAccent, fontSize: 10.5, bold: true);
+    }
+
+    if (step >= 3) {
+      _drawDashedLine(canvas, pA, pH, Paint()..color = Colors.amberAccent..strokeWidth = 1.8);
+      const double box = 8.0;
+      canvas.drawPath(Path()..moveTo(pH.dx, pH.dy - box)..lineTo(pH.dx + box, pH.dy - box)..lineTo(pH.dx + box, pH.dy), Paint()..color = Colors.white70..strokeWidth = 1.2..style = PaintingStyle.stroke);
+      _drawText(canvas, 'h', Offset(pA.dx + 4, (pA.dy + pH.dy) / 2), color: Colors.amberAccent, fontSize: 11, bold: true);
+
+      final pE = Offset((pA.dx + pD.dx) / 2, (pA.dy + pD.dy) / 2);
+      final pF = Offset((pB.dx + pC.dx) / 2, (pB.dy + pC.dy) / 2);
+      canvas.drawLine(pE, pF, Paint()..color = const Color(0xFF10B981)..strokeWidth = 1.8);
+      _drawPointWithLabel(canvas, pE, 'E', alignLeft: true, pointColor: const Color(0xFF10B981));
+      _drawPointWithLabel(canvas, pF, 'F', alignRight: true, pointColor: const Color(0xFF10B981));
+      _drawText(canvas, 'Median = (a + b)/2', Offset(w * 0.38, (pE.dy + pF.dy) / 2 - 12), color: const Color(0xFF10B981), fontSize: 10, bold: true);
+    }
+
+    if (step >= 5) {
+      _drawText(canvas, 'Area = 1/2 × (a + b) × h', Offset(w * 0.28, h * 0.08), color: Colors.amberAccent, fontSize: 11, bold: true);
+      _drawText(canvas, 'Distance between diagonal midpoints = (a − b)/2', Offset(w * 0.14, h * 0.88), color: Colors.white70, fontSize: 10.5, bold: true);
+    }
+  }
+
+  // Circle Visualizer
+  void _drawCircleBasic(Canvas canvas, Size size, {int step = 5}) {
+    final w = size.width;
+    final h = size.height;
+
+    final center = Offset(w * 0.50, h * 0.48);
+    final r = math.min(w * 0.28, h * 0.32);
+
+    if (step >= 1) {
+      canvas.drawCircle(center, r, Paint()..color = themeColor.withValues(alpha: 0.12)..style = PaintingStyle.fill);
+      canvas.drawCircle(center, r, Paint()..color = Colors.white..strokeWidth = 2.4..style = PaintingStyle.stroke);
+    }
+
+    if (step >= 2) {
+      _drawPointWithLabel(canvas, center, 'O', alignBottom: true);
+
+      final pA = Offset(center.dx - r, center.dy);
+      final pB = Offset(center.dx + r, center.dy);
+      canvas.drawLine(pA, pB, Paint()..color = Colors.cyanAccent.withValues(alpha: 0.4)..strokeWidth = 1.4);
+      _drawPointWithLabel(canvas, pA, 'A', alignLeft: true);
+      _drawPointWithLabel(canvas, pB, 'B', alignRight: true);
+      _drawText(canvas, 'Diameter d = 2r', Offset(w * 0.36, center.dy + 8), color: Colors.cyanAccent, fontSize: 10, bold: true);
+    }
+
+    if (step >= 3) {
+      final angle = -math.pi / 4;
+      final pC = Offset(center.dx + r * math.cos(angle), center.dy + r * math.sin(angle));
+      canvas.drawLine(center, pC, Paint()..color = Colors.amberAccent..strokeWidth = 2.0);
+      _drawPointWithLabel(canvas, pC, 'C', alignTop: true, pointColor: Colors.amberAccent);
+      _drawText(canvas, 'Radius (r)', Offset(center.dx + r * 0.35, center.dy - r * 0.35), color: Colors.amberAccent, fontSize: 11, bold: true);
+    }
+
+    if (step >= 5) {
+      _drawText(canvas, 'Area = πr²  |  Circumference = 2πr = πd', Offset(w * 0.18, h * 0.08), color: const Color(0xFF10B981), fontSize: 11, bold: true);
+      _drawText(canvas, 'If radius is multiplied by k, Area is multiplied by k²', Offset(w * 0.12, h * 0.88), color: Colors.white70, fontSize: 10.5, bold: true);
+    }
+  }
+
+  // Semicircle Visualizer
+  void _drawSemicircle(Canvas canvas, Size size, {int step = 5}) {
+    final w = size.width;
+    final h = size.height;
+
+    final center = Offset(w * 0.50, h * 0.68);
+    final r = math.min(w * 0.35, h * 0.42);
+
+    final path = Path()
+      ..moveTo(center.dx - r, center.dy)
+      ..arcTo(Rect.fromCircle(center: center, radius: r), math.pi, math.pi, false)
+      ..lineTo(center.dx + r, center.dy)
+      ..close();
+
+    if (step >= 1) {
+      canvas.drawPath(path, Paint()..color = themeColor.withValues(alpha: 0.12)..style = PaintingStyle.fill);
+      canvas.drawPath(path, Paint()..color = Colors.white..strokeWidth = 2.4..style = PaintingStyle.stroke);
+    }
+
+    if (step >= 2) {
+      _drawPointWithLabel(canvas, center, 'O', alignBottom: true);
+      _drawPointWithLabel(canvas, Offset(center.dx - r, center.dy), 'A', alignLeft: true);
+      _drawPointWithLabel(canvas, Offset(center.dx + r, center.dy), 'B', alignRight: true);
+
+      final pTop = Offset(center.dx, center.dy - r);
+      _drawDashedLine(canvas, center, pTop, Paint()..color = Colors.amberAccent..strokeWidth = 1.8);
+      _drawPointWithLabel(canvas, pTop, 'C', alignTop: true, pointColor: Colors.amberAccent);
+      _drawText(canvas, 'r', Offset(center.dx + 4, center.dy - r * 0.5), color: Colors.amberAccent, fontSize: 11, bold: true);
+    }
+
+    if (step >= 5) {
+      _drawText(canvas, 'Area = 1/2 πr²  |  Curved Arc = πr', Offset(w * 0.22, h * 0.08), color: const Color(0xFF10B981), fontSize: 11, bold: true);
+      _drawText(canvas, 'Total Perimeter = (π + 2)r = (36/7)r', Offset(w * 0.22, h * 0.86), color: Colors.amberAccent, fontSize: 11, bold: true);
+    }
+  }
+
+  // Sector & Segment Visualizer
+  void _drawSectorSegment(Canvas canvas, Size size, {int step = 5}) {
+    final w = size.width;
+    final h = size.height;
+
+    final center = Offset(w * 0.50, h * 0.72);
+    final r = math.min(w * 0.38, h * 0.52);
+    const startAngle = -math.pi * 0.70;
+    const sweepAngle = math.pi * 0.40;
+
+    final p1 = Offset(center.dx + r * math.cos(startAngle), center.dy + r * math.sin(startAngle));
+    final p2 = Offset(center.dx + r * math.cos(startAngle + sweepAngle), center.dy + r * math.sin(startAngle + sweepAngle));
+
+    final sectorPath = Path()
+      ..moveTo(center.dx, center.dy)
+      ..lineTo(p1.dx, p1.dy)
+      ..arcTo(Rect.fromCircle(center: center, radius: r), startAngle, sweepAngle, false)
+      ..lineTo(center.dx, center.dy)
+      ..close();
+
+    final segmentPath = Path()
+      ..moveTo(p1.dx, p1.dy)
+      ..arcTo(Rect.fromCircle(center: center, radius: r), startAngle, sweepAngle, false)
+      ..lineTo(p1.dx, p1.dy)
+      ..close();
+
+    if (step >= 1) {
+      canvas.drawPath(sectorPath, Paint()..color = themeColor.withValues(alpha: 0.10)..style = PaintingStyle.fill);
+      canvas.drawPath(sectorPath, Paint()..color = Colors.white..strokeWidth = 2.2..style = PaintingStyle.stroke);
+    }
+
+    if (step >= 2) {
+      canvas.drawPath(segmentPath, Paint()..color = const Color(0xFF10B981).withValues(alpha: 0.25)..style = PaintingStyle.fill);
+      canvas.drawLine(p1, p2, Paint()..color = Colors.amberAccent..strokeWidth = 1.8);
+
+      _drawPointWithLabel(canvas, center, 'O', alignBottom: true);
+      _drawPointWithLabel(canvas, p1, 'A', alignTop: true, alignLeft: true);
+      _drawPointWithLabel(canvas, p2, 'B', alignTop: true, alignRight: true);
+
+      canvas.drawArc(Rect.fromCircle(center: center, radius: 24), startAngle, sweepAngle, false, Paint()..color = Colors.amberAccent..strokeWidth = 1.5..style = PaintingStyle.stroke);
+      _drawText(canvas, 'θ', Offset(center.dx - 4, center.dy - 36), color: Colors.amberAccent, fontSize: 11, bold: true);
+      _drawText(canvas, 'r', Offset(center.dx - r * 0.35, center.dy - r * 0.35), color: Colors.cyanAccent, fontSize: 11, bold: true);
+      _drawText(canvas, 'Arc Length (l)', Offset(center.dx - 32, p1.dy - 16), color: Colors.cyanAccent, fontSize: 10, bold: true);
+    }
+
+    if (step >= 5) {
+      _drawText(canvas, 'Sector Area = (θ/360°) × πr²  |  l = (θ/360°) × 2πr', Offset(w * 0.10, h * 0.08), color: const Color(0xFF10B981), fontSize: 10.5, bold: true);
+      _drawText(canvas, 'Segment Area = Sector Area − Area(△OAB) = (θ/360°)πr² − 1/2 r² sin θ', Offset(w * 0.04, h * 0.88), color: Colors.amberAccent, fontSize: 9.5, bold: true);
+    }
+  }
+
+  // Regular Hexagon Visualizer
+  void _drawRegularHexagon(Canvas canvas, Size size, {int step = 5}) {
+    final w = size.width;
+    final h = size.height;
+
+    final center = Offset(w * 0.50, h * 0.48);
+    final r = math.min(w * 0.28, h * 0.32);
+
+    final points = <Offset>[];
+    for (int i = 0; i < 6; i++) {
+      final angle = i * math.pi / 3 - math.pi / 6;
+      points.add(Offset(center.dx + r * math.cos(angle), center.dy + r * math.sin(angle)));
+    }
+
+    final path = Path()..moveTo(points[0].dx, points[0].dy);
+    for (int i = 1; i < 6; i++) {
+      path.lineTo(points[i].dx, points[i].dy);
+    }
+    path.close();
+
+    if (step >= 1) {
+      canvas.drawPath(path, Paint()..color = themeColor.withValues(alpha: 0.12)..style = PaintingStyle.fill);
+      canvas.drawPath(path, Paint()..color = Colors.white..strokeWidth = 2.4..style = PaintingStyle.stroke);
+    }
+
+    if (step >= 2) {
+      final radialPaint = Paint()..color = Colors.white24..strokeWidth = 1.2;
+      for (final p in points) {
+        canvas.drawLine(center, p, radialPaint);
+      }
+      _drawPointWithLabel(canvas, center, 'O', alignBottom: true);
+
+      canvas.drawLine(points[0], points[3], Paint()..color = Colors.amberAccent..strokeWidth = 1.8);
+      _drawText(canvas, 'Long = 2a', Offset(w * 0.52, h * 0.38), color: Colors.amberAccent, fontSize: 10, bold: true);
+
+      _drawDashedLine(canvas, points[0], points[2], Paint()..color = const Color(0xFF10B981)..strokeWidth = 1.6);
+      _drawText(canvas, 'Short = a√3', Offset(points[1].dx + 6, points[1].dy - 4), color: const Color(0xFF10B981), fontSize: 10, bold: true);
+    }
+
+    if (step >= 5) {
+      _drawText(canvas, 'Area = 6 × (√3/4)a² = (3√3 / 2)a²', Offset(w * 0.18, h * 0.08), color: const Color(0xFF10B981), fontSize: 11, bold: true);
+      _drawText(canvas, 'Long Diagonal = 2a  |  Short Diagonal = a√3', Offset(w * 0.16, h * 0.88), color: Colors.amberAccent, fontSize: 10.5, bold: true);
+    }
+  }
+
+  // 3D Cube Visualizer
+  void _drawCube3D(Canvas canvas, Size size, {int step = 5}) {
+    final w = size.width;
+    final h = size.height;
+
+    final s = math.min(w * 0.36, h * 0.44);
+    final dx = s * 0.36;
+    final dy = -s * 0.28;
+
+    final p0 = Offset(w * 0.36, h * 0.46);
+    final p1 = Offset(p0.dx + s, p0.dy);
+    final p2 = Offset(p1.dx, p0.dy - s);
+    final p3 = Offset(p0.dx, p0.dy - s);
+
+    final b0 = Offset(p0.dx + dx, p0.dy + dy);
+    final b1 = Offset(p1.dx + dx, p1.dy + dy);
+    final b2 = Offset(p2.dx + dx, p2.dy + dy);
+    final b3 = Offset(p3.dx + dx, p3.dy + dy);
+
+    final wirePaint = Paint()..color = Colors.white..strokeWidth = 2.2..style = PaintingStyle.stroke;
+    final fillPaint = Paint()..color = themeColor.withValues(alpha: 0.10)..style = PaintingStyle.fill;
+    final hiddenPaint = Paint()..color = Colors.white38..strokeWidth = 1.3;
+
+    if (step >= 1) {
+      final topPath = Path()..moveTo(p3.dx, p3.dy)..lineTo(b3.dx, b3.dy)..lineTo(b2.dx, b2.dy)..lineTo(p2.dx, p2.dy)..close();
+      canvas.drawPath(topPath, Paint()..color = themeColor.withValues(alpha: 0.18)..style = PaintingStyle.fill);
+
+      final rightPath = Path()..moveTo(p1.dx, p1.dy)..lineTo(p2.dx, p2.dy)..lineTo(b2.dx, b2.dy)..lineTo(b1.dx, b1.dy)..close();
+      canvas.drawPath(rightPath, Paint()..color = themeColor.withValues(alpha: 0.08)..style = PaintingStyle.fill);
+
+      final frontPath = Path()..moveTo(p0.dx, p0.dy)..lineTo(p1.dx, p1.dy)..lineTo(p2.dx, p2.dy)..lineTo(p3.dx, p3.dy)..close();
+      canvas.drawPath(frontPath, fillPaint);
+      canvas.drawPath(frontPath, wirePaint);
+
+      canvas.drawLine(p3, b3, wirePaint);
+      canvas.drawLine(p2, b2, wirePaint);
+      canvas.drawLine(p1, b1, wirePaint);
+      canvas.drawLine(b3, b2, wirePaint);
+      canvas.drawLine(b2, b1, wirePaint);
+
+      _drawDashedLine(canvas, p0, b0, hiddenPaint);
+      _drawDashedLine(canvas, b0, b1, hiddenPaint);
+      _drawDashedLine(canvas, b0, b3, hiddenPaint);
+    }
+
+    if (step >= 2) {
+      _drawText(canvas, 'side a', Offset((p0.dx + p1.dx) / 2 - 16, p0.dy + 6), color: Colors.cyanAccent, fontSize: 11, bold: true);
+      _drawText(canvas, 'a', Offset(p0.dx - 14, (p0.dy + p3.dy) / 2), color: Colors.cyanAccent, fontSize: 11, bold: true);
+    }
+
+    if (step >= 3) {
+      _drawDashedLine(canvas, p0, b2, Paint()..color = Colors.amberAccent..strokeWidth = 2.0);
+      _drawText(canvas, 'd = a√3', Offset(w * 0.48, h * 0.44), color: Colors.amberAccent, fontSize: 11.5, bold: true);
+    }
+
+    if (step >= 5) {
+      _drawText(canvas, 'Volume = a³  |  TSA = 6a²  |  LSA = 4a²', Offset(w * 0.18, h * 0.08), color: const Color(0xFF10B981), fontSize: 11, bold: true);
+      _drawText(canvas, 'Space Diagonal = a√3  |  Face Diagonal = a√2', Offset(w * 0.16, h * 0.88), color: Colors.amberAccent, fontSize: 10.5, bold: true);
+    }
+  }
+
+  // 3D Cuboid Visualizer
+  void _drawCuboid3D(Canvas canvas, Size size, {int step = 5}) {
+    final w = size.width;
+    final h = size.height;
+
+    final length = w * 0.44;
+    final height = h * 0.38;
+    final dx = w * 0.16;
+    final dy = -h * 0.18;
+
+    final p0 = Offset(w * 0.26, h * 0.68);
+    final p1 = Offset(p0.dx + length, p0.dy);
+    final p2 = Offset(p1.dx, p0.dy - height);
+    final p3 = Offset(p0.dx, p0.dy - height);
+
+    final b0 = Offset(p0.dx + dx, p0.dy + dy);
+    final b1 = Offset(p1.dx + dx, p1.dy + dy);
+    final b2 = Offset(p2.dx + dx, p2.dy + dy);
+    final b3 = Offset(p3.dx + dx, p3.dy + dy);
+
+    final wirePaint = Paint()..color = Colors.white..strokeWidth = 2.2..style = PaintingStyle.stroke;
+    final fillPaint = Paint()..color = themeColor.withValues(alpha: 0.10)..style = PaintingStyle.fill;
+    final hiddenPaint = Paint()..color = Colors.white38..strokeWidth = 1.3;
+
+    if (step >= 1) {
+      final topPath = Path()..moveTo(p3.dx, p3.dy)..lineTo(b3.dx, b3.dy)..lineTo(b2.dx, b2.dy)..lineTo(p2.dx, p2.dy)..close();
+      canvas.drawPath(topPath, Paint()..color = themeColor.withValues(alpha: 0.18)..style = PaintingStyle.fill);
+
+      final rightPath = Path()..moveTo(p1.dx, p1.dy)..lineTo(p2.dx, p2.dy)..lineTo(b2.dx, b2.dy)..lineTo(b1.dx, b1.dy)..close();
+      canvas.drawPath(rightPath, Paint()..color = themeColor.withValues(alpha: 0.08)..style = PaintingStyle.fill);
+
+      final frontPath = Path()..moveTo(p0.dx, p0.dy)..lineTo(p1.dx, p1.dy)..lineTo(p2.dx, p2.dy)..lineTo(p3.dx, p3.dy)..close();
+      canvas.drawPath(frontPath, fillPaint);
+      canvas.drawPath(frontPath, wirePaint);
+
+      canvas.drawLine(p3, b3, wirePaint);
+      canvas.drawLine(p2, b2, wirePaint);
+      canvas.drawLine(p1, b1, wirePaint);
+      canvas.drawLine(b3, b2, wirePaint);
+      canvas.drawLine(b2, b1, wirePaint);
+
+      _drawDashedLine(canvas, p0, b0, hiddenPaint);
+      _drawDashedLine(canvas, b0, b1, hiddenPaint);
+      _drawDashedLine(canvas, b0, b3, hiddenPaint);
+    }
+
+    if (step >= 2) {
+      _drawText(canvas, 'l (Length)', Offset((p0.dx + p1.dx) / 2 - 24, p0.dy + 6), color: Colors.cyanAccent, fontSize: 11, bold: true);
+      _drawText(canvas, 'h (Height)', Offset(p0.dx - 48, (p0.dy + p3.dy) / 2), color: Colors.cyanAccent, fontSize: 11, bold: true);
+      _drawText(canvas, 'b (Breadth)', Offset(b1.dx + 4, (p1.dy + b1.dy) / 2), color: Colors.cyanAccent, fontSize: 11, bold: true);
+    }
+
+    if (step >= 3) {
+      _drawDashedLine(canvas, p0, b2, Paint()..color = Colors.amberAccent..strokeWidth = 2.0);
+      _drawText(canvas, 'd = √(l² + b² + h²)', Offset(w * 0.42, h * 0.44), color: Colors.amberAccent, fontSize: 11, bold: true);
+    }
+
+    if (step >= 5) {
+      _drawText(canvas, 'Volume = l × b × h  |  TSA = 2(lb + bh + hl)', Offset(w * 0.16, h * 0.08), color: const Color(0xFF10B981), fontSize: 11, bold: true);
+      _drawText(canvas, 'Area of 4 Walls (LSA) = 2(l + b)h  |  Diagonal = √(l² + b² + h²)', Offset(w * 0.08, h * 0.88), color: Colors.amberAccent, fontSize: 10, bold: true);
+    }
+  }
+
+  // 3D Cylinder Visualizer
+  void _drawCylinder3D(Canvas canvas, Size size, {int step = 5}) {
+    final w = size.width;
+    final h = size.height;
+
+    final centerTop = Offset(w * 0.50, h * 0.26);
+    final centerBottom = Offset(w * 0.50, h * 0.74);
+    final rx = w * 0.24;
+    final ry = h * 0.08;
+
+    final topRect = Rect.fromCenter(center: centerTop, width: rx * 2, height: ry * 2);
+    final bottomRect = Rect.fromCenter(center: centerBottom, width: rx * 2, height: ry * 2);
+
+    final wirePaint = Paint()..color = Colors.white..strokeWidth = 2.2..style = PaintingStyle.stroke;
+    final fillPaint = Paint()..color = themeColor.withValues(alpha: 0.10)..style = PaintingStyle.fill;
+
+    if (step >= 1) {
+      final bodyPath = Path()
+        ..moveTo(centerTop.dx - rx, centerTop.dy)
+        ..lineTo(centerBottom.dx - rx, centerBottom.dy)
+        ..arcTo(bottomRect, math.pi, -math.pi, false)
+        ..lineTo(centerTop.dx + rx, centerTop.dy)
+        ..close();
+      canvas.drawPath(bodyPath, fillPaint);
+
+      canvas.drawOval(topRect, Paint()..color = themeColor.withValues(alpha: 0.20)..style = PaintingStyle.fill);
+      canvas.drawOval(topRect, wirePaint);
+
+      canvas.drawLine(Offset(centerTop.dx - rx, centerTop.dy), Offset(centerBottom.dx - rx, centerBottom.dy), wirePaint);
+      canvas.drawLine(Offset(centerTop.dx + rx, centerTop.dy), Offset(centerBottom.dx + rx, centerBottom.dy), wirePaint);
+
+      canvas.drawArc(bottomRect, 0, math.pi, false, wirePaint);
+      final dashPaint = Paint()..color = Colors.white38..strokeWidth = 1.3..style = PaintingStyle.stroke;
+      for (double a = math.pi; a < 2 * math.pi; a += 0.22) {
+        canvas.drawArc(bottomRect, a, 0.11, false, dashPaint);
+      }
+    }
+
+    if (step >= 2) {
+      canvas.drawLine(centerTop, Offset(centerTop.dx + rx, centerTop.dy), Paint()..color = Colors.cyanAccent..strokeWidth = 1.8);
+      _drawPointWithLabel(canvas, centerTop, 'O', alignLeft: true);
+      _drawText(canvas, 'r', Offset(centerTop.dx + rx * 0.5, centerTop.dy - 14), color: Colors.cyanAccent, fontSize: 11, bold: true);
+
+      _drawDashedLine(canvas, centerTop, centerBottom, Paint()..color = Colors.amberAccent..strokeWidth = 1.6);
+      _drawText(canvas, 'h', Offset(centerTop.dx + 4, (centerTop.dy + centerBottom.dy) / 2), color: Colors.amberAccent, fontSize: 11.5, bold: true);
+    }
+
+    if (step >= 5) {
+      _drawText(canvas, 'Volume = πr²h  |  CSA = 2πrh', Offset(w * 0.26, h * 0.08), color: const Color(0xFF10B981), fontSize: 11, bold: true);
+      _drawText(canvas, 'TSA = 2πr(r + h) = 2πrh + 2πr²', Offset(w * 0.22, h * 0.88), color: Colors.amberAccent, fontSize: 10.5, bold: true);
+    }
+  }
+
+  // 3D Hollow Cylinder Visualizer
+  void _drawHollowCylinder3D(Canvas canvas, Size size, {int step = 5}) {
+    final w = size.width;
+    final h = size.height;
+
+    final centerTop = Offset(w * 0.50, h * 0.26);
+    final centerBottom = Offset(w * 0.50, h * 0.74);
+    final outerRx = w * 0.26;
+    final innerRx = w * 0.16;
+    final outerRy = h * 0.08;
+    final innerRy = h * 0.05;
+
+    final outerTopRect = Rect.fromCenter(center: centerTop, width: outerRx * 2, height: outerRy * 2);
+    final innerTopRect = Rect.fromCenter(center: centerTop, width: innerRx * 2, height: innerRy * 2);
+    final outerBottomRect = Rect.fromCenter(center: centerBottom, width: outerRx * 2, height: outerRy * 2);
+
+    final wirePaint = Paint()..color = Colors.white..strokeWidth = 2.0..style = PaintingStyle.stroke;
+
+    if (step >= 1) {
+      canvas.drawOval(outerTopRect, Paint()..color = themeColor.withValues(alpha: 0.18)..style = PaintingStyle.fill);
+      canvas.drawOval(innerTopRect, Paint()..color = const Color(0xFF0F1628)..style = PaintingStyle.fill);
+      canvas.drawOval(outerTopRect, wirePaint);
+      canvas.drawOval(innerTopRect, wirePaint);
+
+      canvas.drawLine(Offset(centerTop.dx - outerRx, centerTop.dy), Offset(centerBottom.dx - outerRx, centerBottom.dy), wirePaint);
+      canvas.drawLine(Offset(centerTop.dx + outerRx, centerTop.dy), Offset(centerBottom.dx + outerRx, centerBottom.dy), wirePaint);
+
+      canvas.drawArc(outerBottomRect, 0, math.pi, false, wirePaint);
+
+      final dashPaint = Paint()..color = Colors.white30..strokeWidth = 1.2..style = PaintingStyle.stroke;
+      _drawDashedLine(canvas, Offset(centerTop.dx - innerRx, centerTop.dy), Offset(centerBottom.dx - innerRx, centerBottom.dy), dashPaint);
+      _drawDashedLine(canvas, Offset(centerTop.dx + innerRx, centerTop.dy), Offset(centerBottom.dx + innerRx, centerBottom.dy), dashPaint);
+    }
+
+    if (step >= 2) {
+      canvas.drawLine(centerTop, Offset(centerTop.dx + innerRx, centerTop.dy), Paint()..color = Colors.cyanAccent..strokeWidth = 1.8);
+      canvas.drawLine(centerTop, Offset(centerTop.dx + outerRx, centerTop.dy), Paint()..color = Colors.amberAccent..strokeWidth = 1.8);
+      _drawText(canvas, 'r', Offset(centerTop.dx + innerRx * 0.4, centerTop.dy - 12), color: Colors.cyanAccent, fontSize: 10, bold: true);
+      _drawText(canvas, 'R', Offset(centerTop.dx + (innerRx + outerRx) / 2, centerTop.dy - 12), color: Colors.amberAccent, fontSize: 10, bold: true);
+      _drawText(canvas, 'Thickness = R − r', Offset(w * 0.65, centerTop.dy), color: Colors.white70, fontSize: 10, bold: true);
+    }
+
+    if (step >= 5) {
+      _drawText(canvas, 'Volume = π(R² − r²)h  |  CSA = 2π(R + r)h', Offset(w * 0.16, h * 0.08), color: const Color(0xFF10B981), fontSize: 11, bold: true);
+      _drawText(canvas, 'TSA = 2π(R + r)(h + R − r)', Offset(w * 0.24, h * 0.88), color: Colors.amberAccent, fontSize: 11, bold: true);
+    }
+  }
+
+  // 3D Cone Visualizer
+  void _drawCone3D(Canvas canvas, Size size, {int step = 5}) {
+    final w = size.width;
+    final h = size.height;
+
+    final pV = Offset(w * 0.50, h * 0.20);
+    final centerBottom = Offset(w * 0.50, h * 0.74);
+    final rx = w * 0.28;
+    final ry = h * 0.09;
+    final bottomRect = Rect.fromCenter(center: centerBottom, width: rx * 2, height: ry * 2);
+
+    final pLeft = Offset(centerBottom.dx - rx, centerBottom.dy);
+    final pRight = Offset(centerBottom.dx + rx, centerBottom.dy);
+
+    final wirePaint = Paint()..color = Colors.white..strokeWidth = 2.2..style = PaintingStyle.stroke;
+    final fillPaint = Paint()..color = themeColor.withValues(alpha: 0.12)..style = PaintingStyle.fill;
+
+    if (step >= 1) {
+      final bodyPath = Path()
+        ..moveTo(pV.dx, pV.dy)
+        ..lineTo(pLeft.dx, pLeft.dy)
+        ..arcTo(bottomRect, math.pi, -math.pi, false)
+        ..lineTo(pV.dx, pV.dy)
+        ..close();
+      canvas.drawPath(bodyPath, fillPaint);
+
+      canvas.drawLine(pV, pLeft, wirePaint);
+      canvas.drawLine(pV, pRight, wirePaint);
+
+      canvas.drawArc(bottomRect, 0, math.pi, false, wirePaint);
+      final dashPaint = Paint()..color = Colors.white38..strokeWidth = 1.3..style = PaintingStyle.stroke;
+      for (double a = math.pi; a < 2 * math.pi; a += 0.22) {
+        canvas.drawArc(bottomRect, a, 0.11, false, dashPaint);
+      }
+    }
+
+    if (step >= 2) {
+      _drawPointWithLabel(canvas, pV, 'V (Apex)', alignTop: true);
+      _drawPointWithLabel(canvas, centerBottom, 'O', alignBottom: true);
+
+      _drawDashedLine(canvas, pV, centerBottom, Paint()..color = Colors.amberAccent..strokeWidth = 1.8);
+      const double box = 8.0;
+      canvas.drawPath(
+        Path()..moveTo(centerBottom.dx, centerBottom.dy - box)..lineTo(centerBottom.dx + box, centerBottom.dy - box)..lineTo(centerBottom.dx + box, centerBottom.dy),
+        Paint()..color = Colors.white70..strokeWidth = 1.2..style = PaintingStyle.stroke,
+      );
+      _drawText(canvas, 'h', Offset(centerBottom.dx + 4, (pV.dy + centerBottom.dy) / 2), color: Colors.amberAccent, fontSize: 11.5, bold: true);
+
+      canvas.drawLine(centerBottom, pRight, Paint()..color = Colors.cyanAccent..strokeWidth = 1.8);
+      _drawText(canvas, 'r', Offset(centerBottom.dx + rx * 0.45, centerBottom.dy + 4), color: Colors.cyanAccent, fontSize: 11, bold: true);
+
+      _drawText(canvas, 'l = √(r² + h²)', Offset(w * 0.64, (pV.dy + pRight.dy) / 2 - 8), color: Colors.amberAccent, fontSize: 11, bold: true);
+    }
+
+    if (step >= 5) {
+      _drawText(canvas, 'Volume = 1/3 πr²h  |  CSA = πrl', Offset(w * 0.24, h * 0.08), color: const Color(0xFF10B981), fontSize: 11, bold: true);
+      _drawText(canvas, 'TSA = πr(l + r)  |  Slant Height l = √(r² + h²)', Offset(w * 0.16, h * 0.88), color: Colors.amberAccent, fontSize: 10.5, bold: true);
+    }
+  }
+
+  // 3D Sphere Visualizer
+  void _drawSphere3D(Canvas canvas, Size size, {int step = 5}) {
+    final w = size.width;
+    final h = size.height;
+
+    final center = Offset(w * 0.50, h * 0.48);
+    final r = math.min(w * 0.28, h * 0.32);
+    final eqRect = Rect.fromCenter(center: center, width: r * 2, height: r * 0.55);
+
+    if (step >= 1) {
+      canvas.drawCircle(center, r, Paint()..color = themeColor.withValues(alpha: 0.14)..style = PaintingStyle.fill);
+      canvas.drawCircle(center, r, Paint()..color = Colors.white..strokeWidth = 2.4..style = PaintingStyle.stroke);
+
+      canvas.drawArc(eqRect, 0, math.pi, false, Paint()..color = Colors.white70..strokeWidth = 1.5..style = PaintingStyle.stroke);
+      final dashPaint = Paint()..color = Colors.white30..strokeWidth = 1.2..style = PaintingStyle.stroke;
+      for (double a = math.pi; a < 2 * math.pi; a += 0.22) {
+        canvas.drawArc(eqRect, a, 0.11, false, dashPaint);
+      }
+    }
+
+    if (step >= 2) {
+      _drawPointWithLabel(canvas, center, 'O', alignBottom: true);
+      canvas.drawLine(center, Offset(center.dx + r, center.dy), Paint()..color = Colors.amberAccent..strokeWidth = 2.0);
+      _drawText(canvas, 'Radius (r)', Offset(center.dx + r * 0.30, center.dy - 14), color: Colors.amberAccent, fontSize: 11, bold: true);
+    }
+
+    if (step >= 5) {
+      _drawText(canvas, 'Volume = 4/3 πr³  |  Surface Area = 4πr²', Offset(w * 0.18, h * 0.08), color: const Color(0xFF10B981), fontSize: 11, bold: true);
+      _drawText(canvas, 'Ratio Sphere to Cylinder (same r, h=2r): Vol = 2:3, Area = 2:3', Offset(w * 0.08, h * 0.88), color: Colors.amberAccent, fontSize: 10, bold: true);
+    }
+  }
+
+  // 3D Spherical Shell Visualizer
+  void _drawSphericalShell3D(Canvas canvas, Size size, {int step = 5}) {
+    final w = size.width;
+    final h = size.height;
+
+    final center = Offset(w * 0.50, h * 0.48);
+    final outerR = math.min(w * 0.30, h * 0.34);
+    final innerR = outerR * 0.62;
+
+    if (step >= 1) {
+      canvas.drawCircle(center, outerR, Paint()..color = themeColor.withValues(alpha: 0.12)..style = PaintingStyle.fill);
+      canvas.drawCircle(center, outerR, Paint()..color = Colors.white..strokeWidth = 2.2..style = PaintingStyle.stroke);
+
+      canvas.drawCircle(center, innerR, Paint()..color = const Color(0xFF0F1628)..style = PaintingStyle.fill);
+      canvas.drawCircle(center, innerR, Paint()..color = Colors.cyanAccent..strokeWidth = 1.5..style = PaintingStyle.stroke);
+
+      final eqOuter = Rect.fromCenter(center: center, width: outerR * 2, height: outerR * 0.50);
+      canvas.drawArc(eqOuter, 0, math.pi, false, Paint()..color = Colors.white60..strokeWidth = 1.2..style = PaintingStyle.stroke);
+    }
+
+    if (step >= 2) {
+      _drawPointWithLabel(canvas, center, 'O', alignBottom: true);
+      canvas.drawLine(center, Offset(center.dx - innerR, center.dy), Paint()..color = Colors.cyanAccent..strokeWidth = 1.8);
+      canvas.drawLine(center, Offset(center.dx + outerR, center.dy), Paint()..color = Colors.amberAccent..strokeWidth = 1.8);
+      _drawText(canvas, 'r', Offset(center.dx - innerR * 0.6, center.dy - 12), color: Colors.cyanAccent, fontSize: 10.5, bold: true);
+      _drawText(canvas, 'R', Offset(center.dx + outerR * 0.5, center.dy - 12), color: Colors.amberAccent, fontSize: 10.5, bold: true);
+    }
+
+    if (step >= 5) {
+      _drawText(canvas, 'Volume of Metal = 4/3 π(R³ − r³)', Offset(w * 0.22, h * 0.08), color: const Color(0xFF10B981), fontSize: 11, bold: true);
+      _drawText(canvas, 'Outer TSA = 4πR²  |  Total Surface Area = 4π(R² + r²)', Offset(w * 0.12, h * 0.88), color: Colors.amberAccent, fontSize: 10.5, bold: true);
+    }
+  }
+
+  // 3D Hemisphere Visualizer
+  void _drawHemisphere3D(Canvas canvas, Size size, {int step = 5}) {
+    final w = size.width;
+    final h = size.height;
+
+    final center = Offset(w * 0.50, h * 0.42);
+    final rx = math.min(w * 0.32, h * 0.38);
+    final ry = rx * 0.32;
+    final topRect = Rect.fromCenter(center: center, width: rx * 2, height: ry * 2);
+
+    final wirePaint = Paint()..color = Colors.white..strokeWidth = 2.2..style = PaintingStyle.stroke;
+
+    if (step >= 1) {
+      final domePath = Path()
+        ..moveTo(center.dx - rx, center.dy)
+        ..arcTo(Rect.fromCircle(center: center, radius: rx), 0, math.pi, false)
+        ..close();
+      canvas.drawPath(domePath, Paint()..color = themeColor.withValues(alpha: 0.12)..style = PaintingStyle.fill);
+      canvas.drawArc(Rect.fromCircle(center: center, radius: rx), 0, math.pi, false, wirePaint);
+
+      canvas.drawOval(topRect, Paint()..color = themeColor.withValues(alpha: 0.22)..style = PaintingStyle.fill);
+      canvas.drawOval(topRect, wirePaint);
+    }
+
+    if (step >= 2) {
+      _drawPointWithLabel(canvas, center, 'O', alignTop: true);
+
+      canvas.drawLine(center, Offset(center.dx + rx, center.dy), Paint()..color = Colors.cyanAccent..strokeWidth = 1.8);
+      _drawText(canvas, 'r', Offset(center.dx + rx * 0.5, center.dy - 12), color: Colors.cyanAccent, fontSize: 11, bold: true);
+
+      final pPole = Offset(center.dx, center.dy + rx);
+      _drawDashedLine(canvas, center, pPole, Paint()..color = Colors.amberAccent..strokeWidth = 1.6);
+      _drawText(canvas, 'r', Offset(center.dx + 4, center.dy + rx * 0.5), color: Colors.amberAccent, fontSize: 11, bold: true);
+    }
+
+    if (step >= 5) {
+      _drawText(canvas, 'Volume = 2/3 πr³  |  CSA = 2πr²', Offset(w * 0.24, h * 0.08), color: const Color(0xFF10B981), fontSize: 11, bold: true);
+      _drawText(canvas, 'Total Surface Area (TSA) = 3πr²  (Flat + Curved)', Offset(w * 0.14, h * 0.88), color: Colors.amberAccent, fontSize: 10.5, bold: true);
+    }
+  }
+
+  // 3D Hemispherical Bowl Visualizer
+  void _drawHemisphereBowl3D(Canvas canvas, Size size, {int step = 5}) {
+    final w = size.width;
+    final h = size.height;
+
+    final center = Offset(w * 0.50, h * 0.40);
+    final outerR = math.min(w * 0.32, h * 0.36);
+    final innerR = outerR * 0.68;
+    final outerTopRect = Rect.fromCenter(center: center, width: outerR * 2, height: outerR * 0.32);
+    final innerTopRect = Rect.fromCenter(center: center, width: innerR * 2, height: innerR * 0.32);
+
+    final wirePaint = Paint()..color = Colors.white..strokeWidth = 2.0..style = PaintingStyle.stroke;
+
+    if (step >= 1) {
+      canvas.drawArc(Rect.fromCircle(center: center, radius: outerR), 0, math.pi, false, wirePaint);
+      final dashPaint = Paint()..color = Colors.white38..strokeWidth = 1.3..style = PaintingStyle.stroke;
+      for (double a = 0; a < math.pi; a += 0.22) {
+        canvas.drawArc(Rect.fromCircle(center: center, radius: innerR), a, 0.11, false, dashPaint);
+      }
+
+      canvas.drawOval(outerTopRect, Paint()..color = themeColor.withValues(alpha: 0.18)..style = PaintingStyle.fill);
+      canvas.drawOval(innerTopRect, Paint()..color = const Color(0xFF0F1628)..style = PaintingStyle.fill);
+      canvas.drawOval(outerTopRect, wirePaint);
+      canvas.drawOval(innerTopRect, wirePaint);
+    }
+
+    if (step >= 2) {
+      _drawPointWithLabel(canvas, center, 'O', alignTop: true);
+      canvas.drawLine(center, Offset(center.dx + innerR, center.dy), Paint()..color = Colors.cyanAccent..strokeWidth = 1.8);
+      canvas.drawLine(center, Offset(center.dx + outerR, center.dy), Paint()..color = Colors.amberAccent..strokeWidth = 1.8);
+      _drawText(canvas, 'r', Offset(center.dx + innerR * 0.4, center.dy - 12), color: Colors.cyanAccent, fontSize: 10, bold: true);
+      _drawText(canvas, 'R', Offset(center.dx + (innerR + outerR) / 2, center.dy - 12), color: Colors.amberAccent, fontSize: 10, bold: true);
+    }
+
+    if (step >= 5) {
+      _drawText(canvas, 'Volume of Material = 2/3 π(R³ − r³)', Offset(w * 0.20, h * 0.08), color: const Color(0xFF10B981), fontSize: 11, bold: true);
+      _drawText(canvas, 'TSA = 2πR² + 2πr² + π(R² − r²) = π(3R² + r²)', Offset(w * 0.14, h * 0.88), color: Colors.amberAccent, fontSize: 10.5, bold: true);
+    }
+  }
+
+  // 3D Prism Visualizer
+  void _drawPrism3D(Canvas canvas, Size size, {int step = 5}) {
+    final w = size.width;
+    final h = size.height;
+
+    final topA = Offset(w * 0.40, h * 0.18);
+    final topB = Offset(w * 0.22, h * 0.36);
+    final topC = Offset(w * 0.65, h * 0.36);
+
+    final dy = h * 0.42;
+    final botA = Offset(topA.dx, topA.dy + dy);
+    final botB = Offset(topB.dx, topB.dy + dy);
+    final botC = Offset(topC.dx, topC.dy + dy);
+
+    final wirePaint = Paint()..color = Colors.white..strokeWidth = 2.2..style = PaintingStyle.stroke;
+
+    if (step >= 1) {
+      final topPath = Path()..moveTo(topA.dx, topA.dy)..lineTo(topB.dx, topB.dy)..lineTo(topC.dx, topC.dy)..close();
+      canvas.drawPath(topPath, Paint()..color = themeColor.withValues(alpha: 0.20)..style = PaintingStyle.fill);
+      canvas.drawPath(topPath, wirePaint);
+
+      canvas.drawLine(botB, botC, wirePaint);
+      canvas.drawLine(botB, botA, Paint()..color = Colors.white30..strokeWidth = 1.3);
+
+      canvas.drawLine(topB, botB, wirePaint);
+      canvas.drawLine(topC, botC, wirePaint);
+      _drawDashedLine(canvas, topA, botA, Paint()..color = Colors.white38..strokeWidth = 1.3);
+      canvas.drawLine(topA, botC, Paint()..color = themeColor.withValues(alpha: 0.06)..strokeWidth = 1);
+    }
+
+    if (step >= 2) {
+      _drawText(canvas, 'Base Area', Offset(topA.dx - 10, topB.dy - 8), color: Colors.cyanAccent, fontSize: 10.5, bold: true);
+      _drawText(canvas, 'Height (h)', Offset(topC.dx + 6, (topC.dy + botC.dy) / 2), color: Colors.amberAccent, fontSize: 11, bold: true);
+    }
+
+    if (step >= 5) {
+      _drawText(canvas, 'Volume = Base Area × Height (h)', Offset(w * 0.22, h * 0.08), color: const Color(0xFF10B981), fontSize: 11, bold: true);
+      _drawText(canvas, 'LSA = Perimeter of Base × h  |  TSA = LSA + 2 × Base Area', Offset(w * 0.08, h * 0.88), color: Colors.amberAccent, fontSize: 10, bold: true);
+    }
+  }
+
+  // 3D Pyramid Visualizer
+  void _drawPyramid3D(Canvas canvas, Size size, {int step = 5}) {
+    final w = size.width;
+    final h = size.height;
+
+    final pV = Offset(w * 0.50, h * 0.18);
+    final pA = Offset(w * 0.28, h * 0.58);
+    final pB = Offset(w * 0.68, h * 0.58);
+    final pC = Offset(w * 0.80, h * 0.72);
+    final pD = Offset(w * 0.40, h * 0.72);
+
+    final centerBase = Offset((pA.dx + pC.dx) / 2, (pA.dy + pC.dy) / 2);
+    final wirePaint = Paint()..color = Colors.white..strokeWidth = 2.2..style = PaintingStyle.stroke;
+
+    if (step >= 1) {
+      canvas.drawLine(pD, pC, wirePaint);
+      canvas.drawLine(pC, pB, wirePaint);
+      _drawDashedLine(canvas, pA, pB, Paint()..color = Colors.white30..strokeWidth = 1.3);
+      _drawDashedLine(canvas, pA, pD, Paint()..color = Colors.white30..strokeWidth = 1.3);
+
+      canvas.drawLine(pV, pC, wirePaint);
+      canvas.drawLine(pV, pD, wirePaint);
+      canvas.drawLine(pV, pB, wirePaint);
+      _drawDashedLine(canvas, pV, pA, Paint()..color = Colors.white38..strokeWidth = 1.3);
+    }
+
+    if (step >= 2) {
+      _drawPointWithLabel(canvas, pV, 'V (Apex)', alignTop: true);
+
+      _drawDashedLine(canvas, pV, centerBase, Paint()..color = Colors.amberAccent..strokeWidth = 1.8);
+      _drawText(canvas, 'h', Offset(centerBase.dx + 4, (pV.dy + centerBase.dy) / 2), color: Colors.amberAccent, fontSize: 11, bold: true);
+
+      final pMid = Offset((pD.dx + pC.dx) / 2, (pD.dy + pC.dy) / 2);
+      canvas.drawLine(pV, pMid, Paint()..color = const Color(0xFF10B981)..strokeWidth = 1.6);
+      _drawText(canvas, 'Slant Height (l)', Offset(pMid.dx - 48, pMid.dy + 4), color: const Color(0xFF10B981), fontSize: 10, bold: true);
+    }
+
+    if (step >= 5) {
+      _drawText(canvas, 'Volume = 1/3 × Base Area × Height (h)', Offset(w * 0.20, h * 0.08), color: const Color(0xFF10B981), fontSize: 11, bold: true);
+      _drawText(canvas, 'LSA = 1/2 × Perimeter × l  |  TSA = LSA + Base Area', Offset(w * 0.12, h * 0.88), color: Colors.amberAccent, fontSize: 10.5, bold: true);
+    }
+  }
+
+  // 3D Tetrahedron Visualizer
+  void _drawTetrahedron3D(Canvas canvas, Size size, {int step = 5}) {
+    final w = size.width;
+    final h = size.height;
+
+    final pV = Offset(w * 0.50, h * 0.18);
+    final pA = Offset(w * 0.20, h * 0.76);
+    final pB = Offset(w * 0.80, h * 0.76);
+    final pC = Offset(w * 0.54, h * 0.60);
+
+    final wirePaint = Paint()..color = Colors.white..strokeWidth = 2.2..style = PaintingStyle.stroke;
+
+    if (step >= 1) {
+      canvas.drawLine(pV, pA, wirePaint);
+      canvas.drawLine(pV, pB, wirePaint);
+      canvas.drawLine(pA, pB, wirePaint);
+
+      _drawDashedLine(canvas, pV, pC, Paint()..color = Colors.white38..strokeWidth = 1.3);
+      _drawDashedLine(canvas, pA, pC, Paint()..color = Colors.white30..strokeWidth = 1.3);
+      _drawDashedLine(canvas, pB, pC, Paint()..color = Colors.white30..strokeWidth = 1.3);
+    }
+
+    if (step >= 2) {
+      _drawPointWithLabel(canvas, pV, 'V', alignTop: true);
+      _drawText(canvas, 'All 6 edges = a', Offset(w * 0.40, h * 0.46), color: Colors.cyanAccent, fontSize: 11, bold: true);
+    }
+
+    if (step >= 5) {
+      _drawText(canvas, 'Volume = (√2 / 12) a³  |  Height = √(2/3) a', Offset(w * 0.18, h * 0.08), color: const Color(0xFF10B981), fontSize: 11, bold: true);
+      _drawText(canvas, 'Total Surface Area = √3 a²  (4 equilateral triangles)', Offset(w * 0.14, h * 0.88), color: Colors.amberAccent, fontSize: 10.5, bold: true);
+    }
+  }
+
+  // Height and Distance Visualizer
+  void _drawHeightAndDistance(Canvas canvas, Size size, {int step = 5}) {
+    final w = size.width;
+    final h = size.height;
+
+    final pTowerTop = Offset(w * 0.75, h * 0.20);
+    final pTowerBottom = Offset(w * 0.75, h * 0.78);
+    final pObserver = Offset(w * 0.20, h * 0.78);
+
+    final wirePaint = Paint()..color = Colors.white..strokeWidth = 2.4..style = PaintingStyle.stroke;
+
+    if (step >= 1) {
+      canvas.drawLine(pObserver, pTowerBottom, wirePaint);
+      canvas.drawLine(pTowerBottom, pTowerTop, Paint()..color = Colors.amberAccent..strokeWidth = 3.0);
+      canvas.drawLine(pObserver, pTowerTop, Paint()..color = themeColor..strokeWidth = 2.0);
+
+      const double box = 12.0;
+      canvas.drawPath(
+        Path()..moveTo(pTowerBottom.dx - box, pTowerBottom.dy)..lineTo(pTowerBottom.dx - box, pTowerBottom.dy - box)..lineTo(pTowerBottom.dx, pTowerBottom.dy - box),
+        Paint()..color = Colors.white70..strokeWidth = 1.4..style = PaintingStyle.stroke,
+      );
+    }
+
+    if (step >= 2) {
+      _drawPointWithLabel(canvas, pTowerTop, 'Top (Tower)', alignTop: true, pointColor: Colors.amberAccent);
+      _drawPointWithLabel(canvas, pTowerBottom, 'Base', alignBottom: true);
+      _drawPointWithLabel(canvas, pObserver, 'Observer', alignBottom: true, alignLeft: true);
+
+      canvas.drawArc(Rect.fromCircle(center: pObserver, radius: 26), -0.65, 0.65, false, Paint()..color = Colors.cyanAccent..strokeWidth = 1.8..style = PaintingStyle.stroke);
+      _drawText(canvas, 'Angle θ', Offset(pObserver.dx + 30, pObserver.dy - 16), color: Colors.cyanAccent, fontSize: 11, bold: true);
+
+      _drawText(canvas, 'Height (h)', Offset(pTowerBottom.dx + 8, (pTowerTop.dy + pTowerBottom.dy) / 2), color: Colors.amberAccent, fontSize: 11.5, bold: true);
+      _drawText(canvas, 'Distance (d)', Offset((pObserver.dx + pTowerBottom.dx) / 2 - 20, pTowerBottom.dy + 8), color: Colors.cyanAccent, fontSize: 11.5, bold: true);
+    }
+
+    if (step >= 5) {
+      _drawText(canvas, 'tan θ = Height / Distance  ⇒  Height = d × tan θ', Offset(w * 0.16, h * 0.08), color: const Color(0xFF10B981), fontSize: 11, bold: true);
+      _drawText(canvas, 'Standard Ratios: 30° → 1 : √3  |  45° → 1 : 1  |  60° → √3 : 1', Offset(w * 0.12, h * 0.88), color: Colors.amberAccent, fontSize: 10.5, bold: true);
+    }
+  }
+
 
   void _drawDashedLine(Canvas canvas, Offset p1, Offset p2, Paint paint, {double dashWidth = 5, double dashSpace = 4}) {
     final double dx = p2.dx - p1.dx;

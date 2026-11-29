@@ -12,7 +12,7 @@ class QuadrilateralTheoremsData {
       title: 'Midpoints of Diagonals of a Trapezium',
       subtitle: 'समलंब चतुर्भुज के विकर्णों के मध्य-बिंदुओं को मिलाने वाले रेखाखंड की लंबाई',
       formula: 'PQ = (AB − CD) / 2  (where AB ∥ CD and AB > CD)',
-      diagramType: null,
+      diagramType: 'trapezium',
       keyConditions: [
         'In a trapezium ABCD where AB ∥ CD and AB > CD, let P be the midpoint of diagonal AC and Q be the midpoint of diagonal BD.',
         'The length of line segment PQ is strictly equal to half the positive difference of the parallel sides: PQ = (AB − CD) / 2.',
@@ -158,7 +158,7 @@ class QuadrilateralTheoremsData {
       title: 'Tangency Points of Two Incircles in a Quadrilateral',
       subtitle: 'चतुर्भुज के विकर्ण पर बने दो अंतःवृत्तों के स्पर्श-बिंदुओं के बीच की दूरी',
       formula: 'PQ = |(a + b) − (c + d)| / 2',
-      diagramType: null,
+      diagramType: 'cyclic_quad',
       keyConditions: [
         'Consider quadrilateral ABCD with side lengths AB = a, BC = b, CD = c, and DA = d divided into △ABD and △BCD by diagonal BD.',
         'If the incircle of △ABD touches diagonal BD at P, and the incircle of △BCD touches BD at Q:',
@@ -305,7 +305,7 @@ class QuadrilateralTheoremsData {
       title: 'Area Ratio in Parallelogram (Adjacent Midpoints)',
       subtitle: 'समांतर चतुर्भुज की दो आसन्न भुजाओं के मध्य-बिंदुओं से बने त्रिभुज का क्षेत्रफल',
       formula: 'Area(△APQ) / Area(▱ABCD) = 3 / 8 (37.5%)',
-      diagramType: null,
+      diagramType: 'parallelogram',
       keyConditions: [
         'In any parallelogram ABCD (including rectangle, rhombus, square), let P be the midpoint of BC and Q be the midpoint of adjacent side CD.',
         'When vertex A is connected to midpoints P and Q, the triangle △APQ occupies exactly 3/8 (37.5%) of total parallelogram area.',

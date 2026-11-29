@@ -13,7 +13,7 @@ class Mensuration3DConceptFormulas {
       title: 'Cube | घन (3D Mensuration)',
       subtitle: 'आयतन = a³, LSA = 4a², TSA = 6a², मुख्य विकर्ण = a√3',
       formula: 'Volume = a³  |  LSA = 4a²  |  TSA = 6a²  |  Space Diagonal = a√3',
-      diagramType: null,
+      diagramType: 'cube_3d',
       keyConditions: [
         'Volume V = a³ (भुजा का घन).',
         'Lateral Surface Area (LSA / 4 दीवारों का क्षेत्रफल): LSA = 4a².',
@@ -41,6 +41,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_cube_q1',
           topicId: 'mens_3d_cube',
+          diagramType: 'cube_3d',
           examBadge: 'SSC CGL',
           difficulty: 1,
           prompt: 'The total surface area of a cube is 726 cm². Find its volume.\nएक घन का संपूर्ण पृष्ठीय क्षेत्रफल 726 सेमी2 है। इसका आयतन ज्ञात कीजिए।',
@@ -51,6 +52,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_cube_q2',
           topicId: 'mens_3d_cube',
+          diagramType: 'cube_3d',
           examBadge: 'SSC CHSL',
           difficulty: 1,
           prompt: 'The longest diagonal of a cube is 8√3 cm. Find its lateral surface area.\nएक घन का सबसे लंबा विकर्ण 8√3 सेमी है। इसका पार्श्व पृष्ठीय क्षेत्रफल ज्ञात कीजिए।',
@@ -61,6 +63,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_cube_q3',
           topicId: 'mens_3d_cube',
+          diagramType: 'cube_3d',
           examBadge: 'RRB NTPC',
           difficulty: 1,
           prompt: 'Three metallic cubes of edges 3 cm, 4 cm, and 5 cm are melted to form a\nsingle cube. Find the edge of the new cube.\n3 सेमी, 4 सेमी और 5 सेमी भुजा वाले तीन धातु के घनों को पिघलाकर एक नया घन बनाया जाता है। नए घन की भुजा ज्ञात\nकीजिए।',
@@ -71,6 +74,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_cube_q4',
           topicId: 'mens_3d_cube',
+          diagramType: 'cube_3d',
           examBadge: 'SSC CPO',
           difficulty: 2,
           prompt: 'If each edge of a cube is increased by 20%, find the percentage increase in\nits TSA.\nयदि एक घन की प्रत्येक भुजा 20% बढ़ा दी जाए, तो उसके संपूर्ण पृष्ठीय क्षेत्रफल में प्रतिशत वृद्धि ज्ञात कीजिए।',
@@ -81,6 +85,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_cube_q5',
           topicId: 'mens_3d_cube',
+          diagramType: 'cube_3d',
           examBadge: 'IBPS PO',
           difficulty: 2,
           prompt: 'The volumes of two cubes are in the ratio 27 : 64. Find the ratio of their total\nsurface areas.\nदो घनों के आयतनों का अनुपात 27 : 64 है। उनके संपूर्ण पृष्ठीय क्षेत्रफलों का अनुपात ज्ञात कीजिए।',
@@ -91,6 +96,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_cube_q6',
           topicId: 'mens_3d_cube',
+          diagramType: 'cube_3d',
           examBadge: 'SSC CGL',
           difficulty: 1,
           prompt: 'A solid cube of side 12 cm is cut into smaller cubes of side 3 cm. How many\nsmaller cubes are formed?\n12 सेमी भुजा वाले एक ठोस घन को 3 सेमी भुजा वाले छोटे घनों में काटा जाता है। कुल कितने छोटे घन बनेंगे?',
@@ -101,6 +107,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_cube_q7',
           topicId: 'mens_3d_cube',
+          diagramType: 'cube_3d',
           examBadge: 'RRB Group D',
           difficulty: 1,
           prompt: 'If the numerical value of the volume of a cube equals its total surface\narea, find its edge.\nयदि एक घन के आयतन का संख्यात्मक मान उसके संपूर्ण पृष्ठीय क्षेत्रफल के बराबर है, तो उसकी भुजा ज्ञात कीजिए।',
@@ -111,6 +118,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_cube_q8',
           topicId: 'mens_3d_cube',
+          diagramType: 'cube_3d',
           examBadge: 'SSC MTS',
           difficulty: 1,
           prompt: 'Three cubes of side 5 cm each are joined end-to-end. Find the TSA of the\nresulting cuboid.\n5 सेमी भुजा वाले तीन घनों को सिरे से सिरा मिलाकर जोड़ा जाता है। परिणामी घनाभ का TSA ज्ञात कीजिए।',
@@ -121,6 +129,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_cube_q9',
           topicId: 'mens_3d_cube',
+          diagramType: 'cube_3d',
           examBadge: 'RRB ALP',
           difficulty: 1,
           prompt: 'Find the cost of painting the outer surface of a closed cube of side 10 cm at\n₹5 per cm².\n10 सेमी भुजा वाले एक बंद घन की बाहरी सतह को ₹5 प्रति सेमी2 की दर से पेंट करने की लागत ज्ञात कीजिए।',
@@ -131,6 +140,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_cube_q10',
           topicId: 'mens_3d_cube',
+          diagramType: 'cube_3d',
           examBadge: 'SSC CGL Tier-II',
           difficulty: 2,
           prompt: 'Find the volume of the largest sphere that can be carved out of a\ncube of side 14 cm (π = 22/7).\n14 सेमी भुजा वाले एक घन से काटे जा सकने वाले सबसे बड़े गोले का आयतन ज्ञात कीजिए (π = 22/7)।',
@@ -150,7 +160,7 @@ class Mensuration3DConceptFormulas {
       title: 'Cuboid | घनाभ (3D Mensuration)',
       subtitle: 'आयतन = l×b×h, 4 दीवारों का क्षेत्रफल = 2(l + b)h, TSA = 2(lb + bh + hl), विकर्ण = √(l² + b² + h²)',
       formula: 'Volume = l × b × h  |  LSA = 2(l + b)h  |  TSA = 2(lb + bh + hl)  |  Diagonal = √(l² + b² + h²)',
-      diagramType: null,
+      diagramType: 'cuboid_3d',
       keyConditions: [
         'Volume V = l × b × h.',
         'Area of 4 walls (LSA / पार्श्व पृष्ठीय क्षेत्रफल): LSA = 2(l + b)h = Perimeter of base × height.',
@@ -177,6 +187,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_cuboid_q1',
           topicId: 'mens_3d_cuboid',
+          diagramType: 'cuboid_3d',
           examBadge: 'SSC CGL',
           difficulty: 1,
           prompt: 'Find the length of the longest rod that can be placed in a room of\ndimensions 12 m × 9 m × 8 m.\n12 मी × 9 मी × 8 मी विमाओं वाले कमरे में रखी जा सकने वाली सबसे लंबी छड़ की लंबाई ज्ञात कीजिए।',
@@ -187,6 +198,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_cuboid_q2',
           topicId: 'mens_3d_cuboid',
+          diagramType: 'cuboid_3d',
           examBadge: 'SSC CHSL',
           difficulty: 1,
           prompt: 'The areas of three adjacent faces of a cuboid are 12 cm², 15 cm², and 20\ncm2. Find its volume.\nएक घनाभ के तीन आसन्न फलकों के क्षेत्रफल 12 सेमी2, 15 सेमी2 और 20 सेमी2 हैं। इसका आयतन ज्ञात कीजिए।',
@@ -197,6 +209,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_cuboid_q3',
           topicId: 'mens_3d_cuboid',
+          diagramType: 'cuboid_3d',
           examBadge: 'RRB NTPC',
           difficulty: 1,
           prompt: 'A cuboid of dimensions 18 cm × 12 cm × 8 cm is melted to form a cube.\nFind the side of the cube.\n18 सेमी × 12 सेमी × 8 सेमी विमाओं वाले एक घनाभ को पिघलाकर एक घन बनाया जाता है। घन की भुजा ज्ञात कीजिए।',
@@ -207,6 +220,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_cuboid_q4',
           topicId: 'mens_3d_cuboid',
+          diagramType: 'cuboid_3d',
           examBadge: 'SSC CPO',
           difficulty: 2,
           prompt: 'The sum of length, breadth, and height of a cuboid is 20 cm and its diagonal\nis 12 cm. Find its TSA.\nएक घनाभ की लंबाई, चौड़ाई और ऊँचाई का योग 20 सेमी है और इसका विकर्ण 12 सेमी है। इसका TSA ज्ञात कीजिए।',
@@ -217,6 +231,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_cuboid_q5',
           topicId: 'mens_3d_cuboid',
+          diagramType: 'cuboid_3d',
           examBadge: 'IBPS Clerk',
           difficulty: 1,
           prompt: 'Find the cost of whitewashing the 4 walls of a room 15 m × 10 m × 4 m at\n₹12 per m².\n15 मी × 10 मी × 4 मी के कमरे की चारों दीवारों पर ₹12 प्रति मी2 की दर से सफेदी करने की लागत ज्ञात कीजिए।',
@@ -227,6 +242,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_cuboid_q6',
           topicId: 'mens_3d_cuboid',
+          diagramType: 'cuboid_3d',
           examBadge: 'SSC MTS',
           difficulty: 1,
           prompt: 'How many bricks of size 25 cm × 12.5 cm × 7.5 cm are needed to build a wall\n15 m × 1.8 m × 0.375 m?\n15 मी × 1.8 मी × 0.375 मी की दीवार बनाने के लिए 25 सेमी × 12.5 सेमी × 7.5 सेमी की कितनी ईंटें चाहिए?',
@@ -237,6 +253,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_cuboid_q7',
           topicId: 'mens_3d_cuboid',
+          diagramType: 'cuboid_3d',
           examBadge: 'RRB Group D',
           difficulty: 1,
           prompt: 'The ratio of l, b, h of a cuboid is 5 : 4 : 2 and its volume is 320 cm³. Find\nits TSA.\nएक घनाभ की l, b, h का अनुपात 5 : 4 : 2 है और इसका आयतन 320 सेमी3 है। इसका TSA ज्ञात कीजिए।',
@@ -247,6 +264,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_cuboid_q8',
           topicId: 'mens_3d_cuboid',
+          diagramType: 'cuboid_3d',
           examBadge: 'SSC CGL',
           difficulty: 1,
           prompt: 'A rectangular tank 20 m × 15 m contains water up to 3 m. Find the area of\nthe wet surface.\n20 मी × 15 मी के एक आयताकार टैंक में 3 मीटर तक पानी भरा है। गीली सतह का क्षेत्रफल ज्ञात कीजिए।',
@@ -257,6 +275,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_cuboid_q9',
           topicId: 'mens_3d_cuboid',
+          diagramType: 'cuboid_3d',
           examBadge: 'SSC Selection Post',
           difficulty: 1,
           prompt: 'If l increases by 10%, b by 20%, and h decreases by 10%, find the %\nchange in volume.\nयदि l में 10% वृद्धि, b में 20% वृद्धि और h में 10% कमी हो, तो आयतन में प्रतिशत परिवर्तन ज्ञात कीजिए।',
@@ -267,6 +286,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_cuboid_q10',
           topicId: 'mens_3d_cuboid',
+          diagramType: 'cuboid_3d',
           examBadge: 'RRB JE',
           difficulty: 2,
           prompt: 'A wooden box (open at top) has external dimensions 22 cm × 18 cm × 12 cm\nand thickness 1 cm. Find the volume of wood.\nऊपर से खुले एक लकड़ी के बक्से की बाहरी विमाएँ 22 सेमी × 18 सेमी × 12 सेमी और मोटाई 1 सेमी है। लकड़ी का आयतन\nज्ञात कीजिए।',
@@ -286,7 +306,7 @@ class Mensuration3DConceptFormulas {
       title: 'Right Circular Cylinder | लंब वृत्तीय बेलन (3D Mensuration)',
       subtitle: 'आयतन = πr²h, वक्र पृष्ठ CSA = 2πrh, संपूर्ण पृष्ठ TSA = 2πr(r + h)',
       formula: 'Volume = πr²h  |  CSA = 2πrh  |  TSA = 2πr(r + h)',
-      diagramType: null,
+      diagramType: 'cylinder_3d',
       keyConditions: [
         'Volume V = πr²h = (Area of base) × height.',
         'Curved Surface Area (CSA): CSA = 2πrh = (Circumference of base) × height.',
@@ -313,6 +333,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_cylinder_q1',
           topicId: 'mens_3d_cylinder',
+          diagramType: 'cylinder_3d',
           examBadge: 'SSC CGL',
           difficulty: 1,
           prompt: 'Find the volume and CSA of a cylinder of radius 7 cm and height 15 cm (π =\n22/7).\n7 सेमी त्रिज्या और 15 सेमी ऊँचाई वाले बेलन का आयतन और वक्र पृष्ठीय क्षेत्रफल ज्ञात कीजिए (π = 22/7)।',
@@ -323,6 +344,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_cylinder_q2',
           topicId: 'mens_3d_cylinder',
+          diagramType: 'cylinder_3d',
           examBadge: 'SSC CHSL',
           difficulty: 1,
           prompt: 'The CSA of a cylinder is 880 cm² and its height is 20 cm. Find its volume (π =\n22/7).\nएक बेलन का CSA 880 सेमी2 है और इसकी ऊँचाई 20 सेमी है। इसका आयतन ज्ञात कीजिए (π = 22/7)।',
@@ -333,6 +355,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_cylinder_q3',
           topicId: 'mens_3d_cylinder',
+          diagramType: 'cylinder_3d',
           examBadge: 'RRB NTPC',
           difficulty: 1,
           prompt: 'A road roller of diameter 84 cm and length 1.5 m makes 500 revolutions.\nFind the area levelled (π = 22/7).\n84 सेमी व्यास और 1.5 मीटर लंबा एक रोड रोलर 500 चक्कर लगाता है। समतल किया गया क्षेत्रफल ज्ञात कीजिए।',
@@ -343,6 +366,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_cylinder_q4',
           topicId: 'mens_3d_cylinder',
+          diagramType: 'cylinder_3d',
           examBadge: 'SSC CPO',
           difficulty: 2,
           prompt: 'The radii of two cylinders are in the ratio 2 : 3 and their heights are in the\nratio 5 : 3. Find the ratio of their volumes.\nदो बेलनों की त्रिज्याओं का अनुपात 2 : 3 और ऊँचाइयों का अनुपात 5 : 3 है। उनके आयतनों का अनुपात ज्ञात कीजिए।',
@@ -353,6 +377,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_cylinder_q5',
           topicId: 'mens_3d_cylinder',
+          diagramType: 'cylinder_3d',
           examBadge: 'IBPS PO',
           difficulty: 2,
           prompt: 'A rectangular sheet 44 cm × 18 cm is rolled along its length to form a\ncylinder. Find its volume (π = 22/7).\n44 सेमी × 18 सेमी की एक आयताकार शीट को लंबाई के अनुदिश मोड़कर बेलन बनाया जाता है। इसका आयतन ज्ञात कीजिए।',
@@ -363,6 +388,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_cylinder_q6',
           topicId: 'mens_3d_cylinder',
+          diagramType: 'cylinder_3d',
           examBadge: 'SSC CGL',
           difficulty: 1,
           prompt: 'The ratio of CSA to TSA of a cylinder is 1 : 2. If TSA is 616 cm², find its volume\n(π = 22/7).\nएक बेलन के CSA और TSA का अनुपात 1 : 2 है। यदि TSA = 616 सेमी2 है, तो आयतन ज्ञात कीजिए।',
@@ -373,6 +399,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_cylinder_q7',
           topicId: 'mens_3d_cylinder',
+          diagramType: 'cylinder_3d',
           examBadge: 'RRB Group D',
           difficulty: 1,
           prompt: 'A well of diameter 7 m is dug 20 m deep. Find the volume of earth dug\nout (π = 22/7).\n7 मीटर व्यास का एक कुआँ 20 मीटर गहरा खोदा जाता है। निकाली गई मिट्टी का आयतन ज्ञात कीजिए।',
@@ -383,6 +410,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_cylinder_q8',
           topicId: 'mens_3d_cylinder',
+          diagramType: 'cylinder_3d',
           examBadge: 'SSC MTS',
           difficulty: 1,
           prompt: 'If the radius of a cylinder is doubled and height is halved, what is the %\nchange in its volume?\nयदि एक बेलन की त्रिज्या दोगुनी और ऊँचाई आधी कर दी जाए, तो इसके आयतन में कितने प्रतिशत परिवर्तन होगा?',
@@ -393,6 +421,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_cylinder_q9',
           topicId: 'mens_3d_cylinder',
+          diagramType: 'cylinder_3d',
           examBadge: 'RRB ALP',
           difficulty: 1,
           prompt: 'A metallic cylinder of radius 6 cm and height 16 cm is melted into a sphere.\nFind the radius of the sphere.\n6 सेमी त्रिज्या और 16 सेमी ऊँचाई वाले धातु के बेलन को पिघलाकर एक गोला बनाया जाता है। गोले की त्रिज्या ज्ञात कीजिए।',
@@ -403,6 +432,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_cylinder_q10',
           topicId: 'mens_3d_cylinder',
+          diagramType: 'cylinder_3d',
           examBadge: 'SSC CGL Tier-II',
           difficulty: 2,
           prompt: 'Water flows through a cylindrical pipe of inner radius 1 cm at 7 m/s.\nHow many litres flow in 1 minute?\n1 सेमी आंतरिक त्रिज्या वाले बेलनाकार पाइप से पानी 7 मी/से की गति से बहता है। 1 मिनट में कितने लीटर पानी बहेगा?',
@@ -422,7 +452,7 @@ class Mensuration3DConceptFormulas {
       title: 'Hollow Cylinder / Pipe | खोखला बेलन (3D Mensuration)',
       subtitle: 'धातु का आयतन = π(R² − r²)h, CSA = 2π(R + r)h, TSA = 2π(R + r)(h + R − r)',
       formula: 'Volume of Metal = π(R² − r²)h  |  CSA = 2π(R + r)h  |  TSA = 2π(R + r)(h + R − r)',
-      diagramType: null,
+      diagramType: 'hollow_cylinder_3d',
       keyConditions: [
         'Volume of material (धातु का आयतन): V = π(R² − r²)h = π(R + r)(R − r)h.',
         'Thickness of pipe t = R − r.',
@@ -448,6 +478,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_hollow_cylinder_q1',
           topicId: 'mens_3d_hollow_cylinder',
+          diagramType: 'hollow_cylinder_3d',
           examBadge: 'SSC CGL',
           difficulty: 1,
           prompt: 'A hollow cylindrical pipe has outer radius 10 cm, inner radius 8 cm, and\nheight 14 cm. Find the volume of metal (π = 22/7).\nएक खोखले बेलनाकार पाइप की बाहरी त्रिज्या 10 सेमी, आंतरिक त्रिज्या 8 सेमी और ऊँचाई 14 सेमी है। धातु का आयतन ज्ञात\nकीजिए।',
@@ -458,6 +489,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_hollow_cylinder_q2',
           topicId: 'mens_3d_hollow_cylinder',
+          diagramType: 'hollow_cylinder_3d',
           examBadge: 'SSC CHSL',
           difficulty: 1,
           prompt: 'Find the total surface area of a hollow cylinder with R = 7 cm, r = 5 cm, and\nh = 12 cm (π = 22/7).\nR = 7 सेमी, r = 5 सेमी और h = 12 सेमी वाले खोखले बेलन का संपूर्ण पृष्ठीय क्षेत्रफल ज्ञात कीजिए।',
@@ -468,6 +500,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_hollow_cylinder_q3',
           topicId: 'mens_3d_hollow_cylinder',
+          diagramType: 'hollow_cylinder_3d',
           examBadge: 'RRB NTPC',
           difficulty: 1,
           prompt: 'A hollow iron pipe is 21 cm long, outer diameter 8 cm, and thickness 1 cm.\nFind its weight if 1 cm³ weighs 8 g.\nएक खोखला लोहे का पाइप 21 सेमी लंबा, बाहरी व्यास 8 सेमी और मोटाई 1 सेमी है। यदि 1 सेमी3 का वजन 8 ग्राम है, तो कुल\nवजन ज्ञात कीजिए।',
@@ -478,6 +511,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_hollow_cylinder_q4',
           topicId: 'mens_3d_hollow_cylinder',
+          diagramType: 'hollow_cylinder_3d',
           examBadge: 'SSC CPO',
           difficulty: 2,
           prompt: 'The difference between outer and inner CSA of a hollow cylinder 14 cm tall\nis 88 cm². Find its thickness (R − r).\n14 सेमी ऊँचे खोखले बेलन के बाहरी और आंतरिक CSA का अंतर 88 सेमी2 है। इसकी मोटाई (R − r) ज्ञात कीजिए।',
@@ -488,6 +522,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_hollow_cylinder_q5',
           topicId: 'mens_3d_hollow_cylinder',
+          diagramType: 'hollow_cylinder_3d',
           examBadge: 'SSC CGL Tier-II',
           difficulty: 2,
           prompt: 'In Q4 above, if the volume of metal used is 176 cm³, find the outer\nradius R.\nउपरोक्त प्रश्न 4 में, यदि प्रयुक्त धातु का आयतन 176 सेमी3 है, तो बाहरी त्रिज्या R ज्ञात कीजिए।',
@@ -498,6 +533,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_hollow_cylinder_q6',
           topicId: 'mens_3d_hollow_cylinder',
+          diagramType: 'hollow_cylinder_3d',
           examBadge: 'RRB Group D',
           difficulty: 1,
           prompt: 'Find the combined inner and outer CSA of a pipe of R = 11 cm, r = 10 cm,\nand length 10 cm (π = 22/7).\nR = 11 सेमी, r = 10 सेमी और लंबाई 10 सेमी वाले पाइप का कुल (आंतरिक + बाहरी) CSA ज्ञात कीजिए।',
@@ -508,6 +544,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_hollow_cylinder_q7',
           topicId: 'mens_3d_hollow_cylinder',
+          diagramType: 'hollow_cylinder_3d',
           examBadge: 'SSC MTS',
           difficulty: 1,
           prompt: 'A hollow cylinder of R = 5 cm, r = 3 cm, h = 9 cm is melted into a solid\ncylinder of radius 4 cm. Find its height.\nR = 5 सेमी, r = 3 सेमी, h = 9 सेमी वाले खोखले बेलन को पिघलाकर 4 सेमी त्रिज्या का ठोस बेलन बनाया जाता है। इसकी\nऊँचाई ज्ञात कीजिए।',
@@ -518,6 +555,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_hollow_cylinder_q8',
           topicId: 'mens_3d_hollow_cylinder',
+          diagramType: 'hollow_cylinder_3d',
           examBadge: 'IBPS PO',
           difficulty: 2,
           prompt: 'A cylindrical shell has inner radius 6 cm, thickness 2 cm, and height 7 cm.\nFind its material volume (π = 22/7).\nएक बेलनाकार खोल की आंतरिक त्रिज्या 6 सेमी, मोटाई 2 सेमी और ऊँचाई 7 सेमी है। इसके पदार्थ का आयतन ज्ञात कीजिए।',
@@ -528,6 +566,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_hollow_cylinder_q9',
           topicId: 'mens_3d_hollow_cylinder',
+          diagramType: 'hollow_cylinder_3d',
           examBadge: 'RRB ALP',
           difficulty: 1,
           prompt: 'The outer and inner diameters of a 35 cm long pipe are 12 cm and 10 cm.\nFind the volume of metal (π = 22/7).\n35 सेमी लंबे पाइप के बाहरी और आंतरिक व्यास 12 सेमी और 10 सेमी हैं। धातु का आयतन ज्ञात कीजिए।',
@@ -538,6 +577,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_hollow_cylinder_q10',
           topicId: 'mens_3d_hollow_cylinder',
+          diagramType: 'hollow_cylinder_3d',
           examBadge: 'SSC Selection Post',
           difficulty: 1,
           prompt: 'A hollow cylinder of height 7 cm has R + r = 10 cm and R − r = 2\ncm. Find its TSA (π = 22/7).\n7 सेमी ऊँचे खोखले बेलन के लिए R + r = 10 सेमी और R − r = 2 सेमी है। इसका TSA ज्ञात कीजिए।',
@@ -557,7 +597,7 @@ class Mensuration3DConceptFormulas {
       title: 'Right Circular Cone | लंब वृत्तीय शंकु (3D Mensuration)',
       subtitle: 'आयतन = ⅓ πr²h, तिर्यक ऊँचाई l = √(r² + h²), CSA = πrl, TSA = πr(l + r)',
       formula: 'Volume = ⅓ πr²h  |  Slant Height l = √(r² + h²)  |  CSA = πrl  |  TSA = πr(l + r)',
-      diagramType: null,
+      diagramType: 'cone_3d',
       keyConditions: [
         'Volume V = ⅓ πr²h (बेलन के आयतन का ठीक एक तिहाई).',
         'Slant Height l = √(r² + h²) (तिर्यक ऊँचाई पाइथागोरस से निकलती है).',
@@ -585,6 +625,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_cone_q1',
           topicId: 'mens_3d_cone',
+          diagramType: 'cone_3d',
           examBadge: 'SSC CGL',
           difficulty: 1,
           prompt: 'The radius of a cone is 7 cm and its height is 24 cm. Find its CSA and TSA (π =\n22/7).\nएक शंकु की त्रिज्या 7 सेमी और ऊँचाई 24 सेमी है। इसका CSA और TSA ज्ञात कीजिए।',
@@ -595,6 +636,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_cone_q2',
           topicId: 'mens_3d_cone',
+          diagramType: 'cone_3d',
           examBadge: 'SSC CHSL',
           difficulty: 1,
           prompt: 'The CSA of a cone is 550 cm² and slant height is 25 cm. Find its volume (π =\n22/7).\nएक शंकु का CSA 550 सेमी2 और तिर्यक ऊँचाई 25 सेमी है। इसका आयतन ज्ञात कीजिए।',
@@ -605,6 +647,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_cone_q3',
           topicId: 'mens_3d_cone',
+          diagramType: 'cone_3d',
           examBadge: 'RRB NTPC',
           difficulty: 1,
           prompt: 'A conical tent has base radius 14 m and height 48 m. How much canvas is\nneeded to make it (π = 22/7)?\nएक शंक्वाकार तंबू के आधार की त्रिज्या 14 मीटर और ऊँचाई 48 मीटर है। इसे बनाने के लिए कितने कैनवास की आवश्यकता\nहोगी?',
@@ -615,6 +658,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_cone_q4',
           topicId: 'mens_3d_cone',
+          diagramType: 'cone_3d',
           examBadge: 'SSC CPO',
           difficulty: 2,
           prompt: 'The ratio of radii of two cones is 3 : 4 and heights is 4 : 3. Find the ratio of\ntheir volumes.\nदो शंकुओं की त्रिज्याओं का अनुपात 3 : 4 और ऊँचाइयों का अनुपात 4 : 3 है। उनके आयतनों का अनुपात ज्ञात कीजिए।',
@@ -625,6 +669,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_cone_q5',
           topicId: 'mens_3d_cone',
+          diagramType: 'cone_3d',
           examBadge: 'IBPS PO',
           difficulty: 2,
           prompt: 'A solid cone of radius 6 cm and height 24 cm is melted into a sphere. Find\nthe radius of the sphere.\n6 सेमी त्रिज्या और 24 सेमी ऊँचाई वाले ठोस शंकु को पिघलाकर एक गोला बनाया जाता है। गोले की त्रिज्या ज्ञात कीजिए।',
@@ -635,6 +680,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_cone_q6',
           topicId: 'mens_3d_cone',
+          diagramType: 'cone_3d',
           examBadge: 'SSC CGL',
           difficulty: 1,
           prompt: 'A cylinder and a cone have equal bases and equal heights. Find the ratio of\ntheir volumes.\nएक बेलन और एक शंकु के आधार और ऊँचाई समान हैं। उनके आयतनों का अनुपात ज्ञात कीजिए।',
@@ -645,6 +691,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_cone_q7',
           topicId: 'mens_3d_cone',
+          diagramType: 'cone_3d',
           examBadge: 'RRB Group D',
           difficulty: 1,
           prompt: 'A right triangle of sides 5 cm, 12 cm, 13 cm is revolved about its 12 cm\nside. Find the volume of the cone formed.\n5 सेमी, 12 सेमी, 13 सेमी भुजाओं वाले समकोण त्रिभुज को 12 सेमी वाली भुजा के परितः घुमाया जाता है। बने शंकु का आयतन\nज्ञात कीजिए।',
@@ -655,6 +702,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_cone_q8',
           topicId: 'mens_3d_cone',
+          diagramType: 'cone_3d',
           examBadge: 'SSC MTS',
           difficulty: 1,
           prompt: 'A sector of radius 14 cm and angle 90° is rolled into a cone. Find the base\nradius of the cone.\n14 सेमी त्रिज्या और 90° कोण वाले त्रिज्यखंड को मोड़कर एक शंकु बनाया जाता है। शंकु के आधार की त्रिज्या ज्ञात कीजिए।',
@@ -665,6 +713,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_cone_q9',
           topicId: 'mens_3d_cone',
+          diagramType: 'cone_3d',
           examBadge: 'RRB ALP',
           difficulty: 1,
           prompt: 'A cone of height 15 cm is cut parallel to its base at height 5 cm from the\nvertex. Find the ratio of small cone volume to total volume.\n15 सेमी ऊँचे शंकु को शीर्ष से 5 सेमी की दूरी पर आधार के समानांतर काटा जाता है। छोटे शंकु और पूरे शंकु के आयतन का\nअनुपात ज्ञात कीजिए।',
@@ -675,6 +724,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_cone_q10',
           topicId: 'mens_3d_cone',
+          diagramType: 'cone_3d',
           examBadge: 'SSC CGL Tier-II',
           difficulty: 2,
           prompt: 'Find the height of a cone whose volume is 1570 cm³ and base area is\n314 cm².\nउस शंकु की ऊँचाई ज्ञात कीजिए जिसका आयतन 1570 सेमी3 और आधार का क्षेत्रफल 314 सेमी2 है।',
@@ -694,7 +744,7 @@ class Mensuration3DConceptFormulas {
       title: 'Frustum of a Cone | शंकु का छिन्नक (3D Mensuration)',
       subtitle: 'आयतन = ⅓ πh(R² + r² + Rr), तिर्यक ऊँचाई l = √[h² + (R − r)²], CSA = π(R + r)l, TSA',
       formula: 'Volume = ⅓ πh(R² + r² + Rr)  |  Slant Height l = √[h² + (R − r)²]  |  CSA = π(R + r)l',
-      diagramType: null,
+      diagramType: 'frustum',
       keyConditions: [
         'Volume V = ⅓ πh(R² + r² + Rr) (बाल्टी या गिलास का आयतन).',
         'Slant Height l = √[h² + (R − r)²].',
@@ -720,6 +770,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_frustum_q1',
           topicId: 'mens_3d_frustum',
+          diagramType: 'frustum',
           examBadge: 'SSC CGL',
           difficulty: 1,
           prompt: 'A bucket in the form of a frustum has radii 14 cm and 7 cm and height 15\ncm. Find its volume (π = 22/7).\nछिन्नक के आकार की एक बाल्टी की त्रिज्याएँ 14 सेमी और 7 सेमी तथा ऊँचाई 15 सेमी है। इसका आयतन ज्ञात कीजिए।',
@@ -730,6 +781,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_frustum_q2',
           topicId: 'mens_3d_frustum',
+          diagramType: 'frustum',
           examBadge: 'SSC CHSL',
           difficulty: 1,
           prompt: 'Find the slant height of a frustum with radii 12 cm and 7 cm and height 12\ncm.\n12 सेमी और 7 सेमी त्रिज्याओं तथा 12 सेमी ऊँचाई वाले छिन्नक की तिर्यक ऊँचाई ज्ञात कीजिए।',
@@ -740,6 +792,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_frustum_q3',
           topicId: 'mens_3d_frustum',
+          diagramType: 'frustum',
           examBadge: 'RRB NTPC',
           difficulty: 1,
           prompt: 'The slant height of a frustum is 10 cm and the perimeters of its circular\nends are 36 cm and 12 cm. Find its CSA.\nएक छिन्नक की तिर्यक ऊँचाई 10 सेमी है और इसके वृत्ताकार सिरों की परिधियाँ 36 सेमी और 12 सेमी हैं। इसका CSA ज्ञात\nकीजिए।',
@@ -750,6 +803,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_frustum_q4',
           topicId: 'mens_3d_frustum',
+          diagramType: 'frustum',
           examBadge: 'SSC CPO',
           difficulty: 2,
           prompt: 'A frustum has R = 10 cm, r = 4 cm, and h = 8 cm. Find its CSA (in terms of π).\nएक छिन्नक की R = 10 सेमी, r = 4 सेमी और h = 8 सेमी है। इसका CSA (π के रूप में) ज्ञात कीजिए।',
@@ -760,6 +814,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_frustum_q5',
           topicId: 'mens_3d_frustum',
+          diagramType: 'frustum',
           examBadge: 'SSC CGL Tier-II',
           difficulty: 2,
           prompt: 'Find the TSA of a solid frustum with R = 10 cm, r = 4 cm, and h = 8 cm\n(in terms of π).\nR = 10 सेमी, r = 4 सेमी और h = 8 सेमी वाले ठोस छिन्नक का TSA (π के रूप में) ज्ञात कीजिए।',
@@ -770,6 +825,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_frustum_q6',
           topicId: 'mens_3d_frustum',
+          diagramType: 'frustum',
           examBadge: 'RRB Group D',
           difficulty: 1,
           prompt: 'A cone is cut parallel to its base at half its height. Find the ratio of the\nvolume of the upper cone to the lower frustum.\nएक शंकु को आधी ऊँचाई पर आधार के समानांतर काटा जाता है। ऊपरी शंकु और निचले छिन्नक के आयतन का अनुपात ज्ञात\nकीजिए।',
@@ -780,6 +836,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_frustum_q7',
           topicId: 'mens_3d_frustum',
+          diagramType: 'frustum',
           examBadge: 'IBPS PO',
           difficulty: 2,
           prompt: 'A drinking glass (frustum) is 14 cm high with radii 4 cm and 2 cm. Find its\ncapacity in cm³ (π = 22/7).\n14 सेमी ऊँचे एक गिलास (छिन्नक) की त्रिज्याएँ 4 सेमी और 2 सेमी हैं। इसकी धारिता ज्ञात कीजिए।',
@@ -790,6 +847,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_frustum_q8',
           topicId: 'mens_3d_frustum',
+          diagramType: 'frustum',
           examBadge: 'SSC MTS',
           difficulty: 1,
           prompt: 'A frustum has R = 6 cm, r = 3 cm, and volume 189π cm³. Find its height.\nएक छिन्नक की R = 6 सेमी, r = 3 सेमी और आयतन 189π सेमी3 है। इसकी ऊँचाई ज्ञात कीजिए।',
@@ -800,6 +858,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_frustum_q9',
           topicId: 'mens_3d_frustum',
+          diagramType: 'frustum',
           examBadge: 'RRB JE',
           difficulty: 2,
           prompt: 'Find the CSA of a frustum with R = 9 cm, r = 2 cm, and height 24 cm (π = 22/7).\nR = 9 सेमी, r = 2 सेमी और ऊँचाई 24 सेमी वाले छिन्नक का CSA ज्ञात कीजिए।',
@@ -810,6 +869,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_frustum_q10',
           topicId: 'mens_3d_frustum',
+          diagramType: 'frustum',
           examBadge: 'SSC CGL',
           difficulty: 1,
           prompt: 'A frustum of radii 28 cm and 7 cm and height 45 cm is filled with water.\nFind its capacity in litres (π = 22/7).\n28 सेमी और 7 सेमी त्रिज्याओं तथा 45 सेमी ऊँचाई वाले छिन्नक में पानी भरा है। इसकी धारिता लीटर में ज्ञात कीजिए।',
@@ -829,7 +889,7 @@ class Mensuration3DConceptFormulas {
       title: 'Sphere | गोला (3D Mensuration)',
       subtitle: 'आयतन = ⁴⁄₃ πr³, पृष्ठीय क्षेत्रफल (CSA = TSA) = 4πr²',
       formula: 'Volume = ⁴⁄₃ πr³  |  Surface Area = 4πr²',
-      diagramType: null,
+      diagramType: 'sphere_3d',
       keyConditions: [
         'Volume V = ⁴⁄₃ πr³.',
         'Surface Area (CSA = TSA): Area = 4πr² (Exactly equal to area of 4 great circles).',
@@ -856,6 +916,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_sphere_q1',
           topicId: 'mens_3d_sphere',
+          diagramType: 'sphere_3d',
           examBadge: 'SSC CGL',
           difficulty: 1,
           prompt: 'Find the surface area of a sphere whose volume is 38808 cm³ (π = 22/7).\nउस गोले का पृष्ठीय क्षेत्रफल ज्ञात कीजिए जिसका आयतन 38808 सेमी3 है।',
@@ -866,6 +927,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_sphere_q2',
           topicId: 'mens_3d_sphere',
+          diagramType: 'sphere_3d',
           examBadge: 'SSC CHSL',
           difficulty: 1,
           prompt: 'Three spheres of radii 3 cm, 4 cm, and 5 cm are melted into a single sphere.\nFind its radius.\n3 सेमी, 4 सेमी और 5 सेमी त्रिज्या के तीन गोलों को पिघलाकर एक बड़ा गोला बनाया जाता है। इसकी त्रिज्या ज्ञात कीजिए।',
@@ -876,6 +938,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_sphere_q3',
           topicId: 'mens_3d_sphere',
+          diagramType: 'sphere_3d',
           examBadge: 'RRB NTPC',
           difficulty: 1,
           prompt: 'How many spherical balls of radius 1 cm can be made by melting a sphere\nof radius 8 cm?\n8 सेमी त्रिज्या वाले एक गोले को पिघलाकर 1 सेमी त्रिज्या वाली कितनी गोलियाँ बनाई जा सकती हैं?',
@@ -886,6 +949,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_sphere_q4',
           topicId: 'mens_3d_sphere',
+          diagramType: 'sphere_3d',
           examBadge: 'SSC CPO',
           difficulty: 2,
           prompt: 'The surface areas of two spheres are in the ratio 16 : 25. Find the ratio of\ntheir volumes.\nदो गोलों के पृष्ठीय क्षेत्रफलों का अनुपात 16 : 25 है। उनके आयतनों का अनुपात ज्ञात कीजिए।',
@@ -896,6 +960,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_sphere_q5',
           topicId: 'mens_3d_sphere',
+          diagramType: 'sphere_3d',
           examBadge: 'IBPS Clerk',
           difficulty: 1,
           prompt: 'If the radius of a sphere is increased by 50%, find the percentage increase\nin its surface area.\nयदि एक गोले की त्रिज्या 50% बढ़ा दी जाए, तो उसके पृष्ठीय क्षेत्रफल में प्रतिशत वृद्धि ज्ञात कीजिए।',
@@ -906,6 +971,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_sphere_q6',
           topicId: 'mens_3d_sphere',
+          diagramType: 'sphere_3d',
           examBadge: 'SSC CGL',
           difficulty: 1,
           prompt: 'A metallic sphere of radius 6 cm is melted and drawn into a wire of radius\n0.2 cm. Find the length of the wire.\n6 सेमी त्रिज्या वाले धातु के गोले को पिघलाकर 0.2 सेमी त्रिज्या का तार बनाया जाता है। तार की लंबाई ज्ञात कीजिए।',
@@ -916,6 +982,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_sphere_q7',
           topicId: 'mens_3d_sphere',
+          diagramType: 'sphere_3d',
           examBadge: 'RRB Group D',
           difficulty: 1,
           prompt: 'If the numerical value of volume and surface area of a sphere are\nequal, find its diameter.\nयदि एक गोले के आयतन और पृष्ठीय क्षेत्रफल का संख्यात्मक मान बराबर है, तो इसका व्यास ज्ञात कीजिए।',
@@ -926,6 +993,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_sphere_q8',
           topicId: 'mens_3d_sphere',
+          diagramType: 'sphere_3d',
           examBadge: 'SSC MTS',
           difficulty: 1,
           prompt: 'A sphere of radius 7 cm is cut into two equal halves. Find the increase in\ntotal surface area (π = 22/7).\n7 सेमी त्रिज्या वाले गोले को दो बराबर भागों में काटा जाता है। संपूर्ण पृष्ठीय क्षेत्रफल में वृद्धि ज्ञात कीजिए।',
@@ -936,6 +1004,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_sphere_q9',
           topicId: 'mens_3d_sphere',
+          diagramType: 'sphere_3d',
           examBadge: 'RRB ALP',
           difficulty: 1,
           prompt: 'Find the volume of a sphere whose surface area is 616 cm² (π = 22/7).\nउस गोले का आयतन ज्ञात कीजिए जिसका पृष्ठीय क्षेत्रफल 616 सेमी2 है।',
@@ -946,6 +1015,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_sphere_q10',
           topicId: 'mens_3d_sphere',
+          diagramType: 'sphere_3d',
           examBadge: 'SSC CGL Tier-II',
           difficulty: 2,
           prompt: 'A solid sphere of radius 10.5 cm is melted into small cones each of\nradius 3.5 cm and height 3 cm. Find the number of cones.\n10.5 सेमी त्रिज्या वाले ठोस गोले को पिघलाकर 3.5 सेमी त्रिज्या और 3 सेमी ऊँचाई के छोटे शंकु बनाए जाते हैं। शंकुओं की\nसंख्या ज्ञात कीजिए।',
@@ -965,7 +1035,7 @@ class Mensuration3DConceptFormulas {
       title: 'Hollow Sphere / Spherical Shell | खोखला गोला (3D Mensuration)',
       subtitle: 'धातु का आयतन = ⁴⁄₃ π(R³ − r³), बाहरी क्षेत्रफल = 4πR², आंतरिक क्षेत्रफल = 4πr²',
       formula: 'Volume of Metal = ⁴⁄₃ π(R³ − r³)  |  Outer Area = 4πR²  |  Inner Area = 4πr²',
-      diagramType: null,
+      diagramType: 'spherical_shell_3d',
       keyConditions: [
         'Volume of metal (धातु का आयतन): V = ⁴⁄₃ π(R³ − r³).',
         'Thickness t = R − r.',
@@ -991,6 +1061,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_hollow_sphere_q1',
           topicId: 'mens_3d_hollow_sphere',
+          diagramType: 'spherical_shell_3d',
           examBadge: 'SSC CGL',
           difficulty: 1,
           prompt: 'A hollow metallic sphere has outer radius 5 cm and inner radius 3 cm. Find\nthe volume of metal (in terms of π).\nएक खोखले धातु के गोले की बाहरी त्रिज्या 5 सेमी और आंतरिक त्रिज्या 3 सेमी है। धातु का आयतन (π के रूप में) ज्ञात कीजिए।',
@@ -1001,6 +1072,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_hollow_sphere_q2',
           topicId: 'mens_3d_hollow_sphere',
+          diagramType: 'spherical_shell_3d',
           examBadge: 'SSC CHSL',
           difficulty: 1,
           prompt: 'A spherical shell of outer radius 6 cm and inner radius 3 cm is melted into a\nsolid cylinder of height 7 cm. Find its radius.\n6 सेमी बाहरी और 3 सेमी आंतरिक त्रिज्या वाले गोलीय खोल को पिघलाकर 7 सेमी ऊँचा ठोस बेलन बनाया जाता है। इसकी\nत्रिज्या ज्ञात कीजिए।',
@@ -1011,6 +1083,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_hollow_sphere_q3',
           topicId: 'mens_3d_hollow_sphere',
+          diagramType: 'spherical_shell_3d',
           examBadge: 'RRB NTPC',
           difficulty: 1,
           prompt: 'A hollow sphere has external diameter 10 cm and internal diameter 6 cm.\nIt is melted into a cone of base diameter 8 cm. Find cone height.\n10 सेमी बाहरी और 6 सेमी आंतरिक व्यास वाले खोखले गोले को पिघलाकर 8 सेमी व्यास का शंकु बनाया जाता है। शंकु की\nऊँचाई ज्ञात कीजिए।',
@@ -1021,6 +1094,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_hollow_sphere_q4',
           topicId: 'mens_3d_hollow_sphere',
+          diagramType: 'spherical_shell_3d',
           examBadge: 'SSC CPO',
           difficulty: 2,
           prompt: 'The outer and inner radii of a spherical shell are 9 cm and 7 cm. Find the\ndifference between its outer and inner surface areas (π = 22/7).\nएक गोलीय खोल की बाहरी और आंतरिक त्रिज्याएँ 9 सेमी और 7 सेमी हैं। इसके बाहरी और आंतरिक पृष्ठीय क्षेत्रफलों का अंतर\nज्ञात कीजिए।',
@@ -1031,6 +1105,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_hollow_sphere_q5',
           topicId: 'mens_3d_hollow_sphere',
+          diagramType: 'spherical_shell_3d',
           examBadge: 'SSC CGL Tier-II',
           difficulty: 2,
           prompt: 'A hollow sphere of outer radius 4 cm and thickness 1 cm is melted\ninto a solid cone of height 37 cm. Find the cone\'s radius.\n4 सेमी बाहरी त्रिज्या और 1 सेमी मोटाई वाले खोखले गोले को पिघलाकर 37 सेमी ऊँचा ठोस शंकु बनाया जाता है। शंकु की\nत्रिज्या ज्ञात कीजिए।',
@@ -1041,6 +1116,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_hollow_sphere_q6',
           topicId: 'mens_3d_hollow_sphere',
+          diagramType: 'spherical_shell_3d',
           examBadge: 'RRB Group D',
           difficulty: 1,
           prompt: 'Find the volume of metal in a hollow sphere of R = 7 cm and r = 0 cm?\nWait — R = 7 cm and r = 3.5 cm (π = 22/7).\nR = 7 सेमी और r = 3.5 सेमी वाले खोखले गोले में धातु का आयतन ज्ञात कीजिए।',
@@ -1051,6 +1127,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_hollow_sphere_q7',
           topicId: 'mens_3d_hollow_sphere',
+          diagramType: 'spherical_shell_3d',
           examBadge: 'SSC MTS',
           difficulty: 1,
           prompt: 'A hollow sphere has outer radius 10 cm and inner radius 9 cm. Find the\nvolume of material (in terms of π).\nएक खोखले गोले की बाहरी त्रिज्या 10 सेमी और आंतरिक त्रिज्या 9 सेमी है। पदार्थ का आयतन (π के रूप में) ज्ञात कीजिए।',
@@ -1061,6 +1138,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_hollow_sphere_q8',
           topicId: 'mens_3d_hollow_sphere',
+          diagramType: 'spherical_shell_3d',
           examBadge: 'IBPS PO',
           difficulty: 2,
           prompt: 'The ratio of outer radius to inner radius of a hollow sphere is 2 : 1. Find the\nratio of material volume to hollow space volume.\nएक खोखले गोले की बाहरी और आंतरिक त्रिज्या का अनुपात 2 : 1 है। धातु के आयतन और खोखले भाग के आयतन का अनुपात\nज्ञात कीजिए।',
@@ -1071,6 +1149,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_hollow_sphere_q9',
           topicId: 'mens_3d_hollow_sphere',
+          diagramType: 'spherical_shell_3d',
           examBadge: 'RRB ALP',
           difficulty: 1,
           prompt: 'A hollow sphere of R = 5 cm, r = 4 cm has density 7 g/cm³. Find its\napproximate weight (π = 22/7).\nR = 5 सेमी, r = 4 सेमी वाले खोखले गोले का घनत्व 7 ग्राम/सेमी3 है। इसका लगभग वजन ज्ञात कीजिए।',
@@ -1081,6 +1160,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_hollow_sphere_q10',
           topicId: 'mens_3d_hollow_sphere',
+          diagramType: 'spherical_shell_3d',
           examBadge: 'SSC Selection Post',
           difficulty: 1,
           prompt: 'A spherical shell of outer radius 10 cm and inner radius 6 cm is\nmelted into a solid sphere. Find the cube of its radius.\n10 सेमी बाहरी और 6 सेमी आंतरिक त्रिज्या वाले गोलीय खोल को पिघलाकर ठोस गोला बनाया जाता है। इसकी त्रिज्या का घन\nज्ञात कीजिए।',
@@ -1100,7 +1180,7 @@ class Mensuration3DConceptFormulas {
       title: 'Solid Hemisphere | ठोस अर्धगोला (3D Mensuration)',
       subtitle: 'आयतन = ⅔ πr³, वक्र पृष्ठ CSA = 2πr², संपूर्ण पृष्ठ TSA = 3πr²',
       formula: 'Volume = ⅔ πr³  |  CSA = 2πr²  |  TSA = 3πr²  |  Sphere TSA : Hemisphere TSA = 4 : 3',
-      diagramType: null,
+      diagramType: 'hemisphere_3d',
       keyConditions: [
         'Volume V = ⅔ πr³ (पूर्ण गोले का आधा).',
         'Curved Surface Area (CSA): CSA = 2πr².',
@@ -1126,6 +1206,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_hemisphere_q1',
           topicId: 'mens_3d_hemisphere',
+          diagramType: 'hemisphere_3d',
           examBadge: 'SSC CGL',
           difficulty: 1,
           prompt: 'Find the total surface area of a solid hemisphere of radius 7 cm (π = 22/7).\n7 सेमी त्रिज्या वाले ठोस अर्धगोले का संपूर्ण पृष्ठीय क्षेत्रफल ज्ञात कीजिए।',
@@ -1136,6 +1217,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_hemisphere_q2',
           topicId: 'mens_3d_hemisphere',
+          diagramType: 'hemisphere_3d',
           examBadge: 'SSC CHSL',
           difficulty: 1,
           prompt: 'The TSA of a solid hemisphere is 1848 cm². Find its radius (π = 22/7).\nएक ठोस अर्धगोले का TSA 1848 सेमी2 है। इसकी त्रिज्या ज्ञात कीजिए।',
@@ -1146,6 +1228,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_hemisphere_q3',
           topicId: 'mens_3d_hemisphere',
+          diagramType: 'hemisphere_3d',
           examBadge: 'RRB NTPC',
           difficulty: 1,
           prompt: 'Find the volume of a solid hemisphere of radius 21 cm (π = 22/7).\n21 सेमी त्रिज्या वाले ठोस अर्धगोले का आयतन ज्ञात कीजिए।',
@@ -1156,6 +1239,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_hemisphere_q4',
           topicId: 'mens_3d_hemisphere',
+          diagramType: 'hemisphere_3d',
           examBadge: 'SSC CPO',
           difficulty: 2,
           prompt: 'The ratio of TSA of a sphere to TSA of a solid hemisphere of the same radius\nis:\nसमान त्रिज्या वाले गोले के TSA और ठोस अर्धगोले के TSA का अनुपात क्या है?',
@@ -1166,6 +1250,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_hemisphere_q5',
           topicId: 'mens_3d_hemisphere',
+          diagramType: 'hemisphere_3d',
           examBadge: 'IBPS Clerk',
           difficulty: 1,
           prompt: 'A solid hemisphere of radius 9 cm is melted into a cone of height 18 cm.\nFind the base radius of the cone.\n9 सेमी त्रिज्या वाले ठोस अर्धगोले को पिघलाकर 18 सेमी ऊँचा शंकु बनाया जाता है। शंकु के आधार की त्रिज्या ज्ञात कीजिए।',
@@ -1176,6 +1261,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_hemisphere_q6',
           topicId: 'mens_3d_hemisphere',
+          diagramType: 'hemisphere_3d',
           examBadge: 'SSC CGL',
           difficulty: 1,
           prompt: 'A hemispherical dome has base circumference 44 m. Find the cost of\npainting its curved surface at ₹20/m² (π = 22/7).\nएक अर्धगोलाकार गुंबद के आधार की परिधि 44 मीटर है। ₹20/मी2 की दर से इसके वक्र पृष्ठ को पेंट करने की लागत ज्ञात\nकीजिए।',
@@ -1186,6 +1272,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_hemisphere_q7',
           topicId: 'mens_3d_hemisphere',
+          diagramType: 'hemisphere_3d',
           examBadge: 'RRB Group D',
           difficulty: 1,
           prompt: 'Find the volume of the largest cone that can be cut from a solid\nhemisphere of radius 7 cm (π = 22/7).\n7 सेमी त्रिज्या वाले ठोस अर्धगोले से काटे जा सकने वाले सबसे बड़े शंकु का आयतन ज्ञात कीजिए।',
@@ -1196,6 +1283,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_hemisphere_q8',
           topicId: 'mens_3d_hemisphere',
+          diagramType: 'hemisphere_3d',
           examBadge: 'SSC MTS',
           difficulty: 1,
           prompt: 'If the volume of a solid hemisphere is 19404 cm³, find its curved surface\narea (π = 22/7).\nयदि एक ठोस अर्धगोले का आयतन 19404 सेमी3 है, तो इसका वक्र पृष्ठीय क्षेत्रफल ज्ञात कीजिए।',
@@ -1206,6 +1294,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_hemisphere_q9',
           topicId: 'mens_3d_hemisphere',
+          diagramType: 'hemisphere_3d',
           examBadge: 'RRB ALP',
           difficulty: 1,
           prompt: 'Two solid hemispheres of radius 6 cm are joined base-to-base. Find the TSA\nof the resulting solid (in terms of π).\n6 सेमी त्रिज्या वाले दो ठोस अर्धगोलों को आधार से आधार मिलाकर जोड़ा जाता है। बने ठोस का TSA ज्ञात कीजिए।',
@@ -1216,6 +1305,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_hemisphere_q10',
           topicId: 'mens_3d_hemisphere',
+          diagramType: 'hemisphere_3d',
           examBadge: 'SSC CGL Tier-II',
           difficulty: 2,
           prompt: 'A solid hemisphere of radius 10 cm is melted into 8 equal small\nspheres. Find the radius of each small sphere.\n10 सेमी त्रिज्या वाले ठोस अर्धगोले को पिघलाकर 8 समान छोटे गोले बनाए जाते हैं। प्रत्येक छोटे गोले की त्रिज्या ज्ञात कीजिए।',
@@ -1235,7 +1325,7 @@ class Mensuration3DConceptFormulas {
       title: 'Hemispherical Bowl | अर्धगोलाकार कटोरा (3D Mensuration)',
       subtitle: 'धातु का आयतन = ⅔ π(R³ − r³), आंतरिक धारिता = ⅔ πr³, TSA = π(3R² + r²)',
       formula: 'Volume of Metal = ⅔ π(R³ − r³)  |  Inner Capacity = ⅔ πr³  |  TSA = π(3R² + r²)',
-      diagramType: null,
+      diagramType: 'hemisphere_bowl_3d',
       keyConditions: [
         'Volume of material (धातु का आयतन): V = ⅔ π(R³ − r³).',
         'Internal liquid capacity (आंतरिक धारिता): Capacity = ⅔ πr³.',
@@ -1262,6 +1352,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_hemispherical_bowl_q1',
           topicId: 'mens_3d_hemispherical_bowl',
+          diagramType: 'hemisphere_bowl_3d',
           examBadge: 'SSC CGL',
           difficulty: 1,
           prompt: 'A hemispherical bowl of internal radius 9 cm is full of liquid. This liquid is\npoured into cylindrical bottles of radius 1.5 cm and height 4 cm. How many bottles are\nneeded?\n9 सेमी आंतरिक त्रिज्या का एक अर्धगोलाकार कटोरा द्रव से भरा है। इसे 1.5 सेमी त्रिज्या और 4 सेमी ऊँचाई की बेलनाकार\nबोतलों में भरा जाता है। कितनी बोतलें चाहिए?',
@@ -1272,6 +1363,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_hemispherical_bowl_q2',
           topicId: 'mens_3d_hemispherical_bowl',
+          diagramType: 'hemisphere_bowl_3d',
           examBadge: 'SSC CHSL',
           difficulty: 1,
           prompt: 'A hemispherical bowl has outer radius 5 cm and inner radius 4 cm. Find its\nTSA (in terms of π).\nएक अर्धगोलाकार कटोरे की बाहरी त्रिज्या 5 सेमी और आंतरिक त्रिज्या 4 सेमी है। इसका TSA (π के रूप में) ज्ञात कीजिए।',
@@ -1282,6 +1374,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_hemispherical_bowl_q3',
           topicId: 'mens_3d_hemispherical_bowl',
+          diagramType: 'hemisphere_bowl_3d',
           examBadge: 'RRB NTPC',
           difficulty: 1,
           prompt: 'A hemispherical steel bowl is 0.25 cm thick. Its inner radius is 5 cm. Find\nits outer CSA (π = 22/7).\nस्टील का एक अर्धगोलाकार कटोरा 0.25 सेमी मोटा है। इसकी आंतरिक त्रिज्या 5 सेमी है। इसका बाहरी CSA ज्ञात कीजिए।',
@@ -1292,6 +1385,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_hemispherical_bowl_q4',
           topicId: 'mens_3d_hemispherical_bowl',
+          diagramType: 'hemisphere_bowl_3d',
           examBadge: 'SSC CPO',
           difficulty: 2,
           prompt: 'Find the volume of metal used in a hemispherical bowl of R = 7 cm and r = 6\ncm (in terms of π).\nR = 7 सेमी और r = 6 सेमी वाले अर्धगोलाकार कटोरे में प्रयुक्त धातु का आयतन ज्ञात कीजिए।',
@@ -1302,6 +1396,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_hemispherical_bowl_q5',
           topicId: 'mens_3d_hemispherical_bowl',
+          diagramType: 'hemisphere_bowl_3d',
           examBadge: 'IBPS PO',
           difficulty: 2,
           prompt: 'A hemispherical bowl of inner diameter 36 cm is full of water. Find its\ncapacity in litres (π = 3.14).\n36 सेमी आंतरिक व्यास वाला एक अर्धगोलाकार कटोरा पानी से भरा है। इसकी धारिता लीटर में ज्ञात कीजिए (π = 3.14)।',
@@ -1312,6 +1407,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_hemispherical_bowl_q6',
           topicId: 'mens_3d_hemispherical_bowl',
+          diagramType: 'hemisphere_bowl_3d',
           examBadge: 'SSC CGL',
           difficulty: 1,
           prompt: 'Find the area of the top rim (ring) of a hemispherical bowl with outer radius\n10 cm and thickness 2 cm (π = 3.14).\n10 सेमी बाहरी त्रिज्या और 2 सेमी मोटाई वाले अर्धगोलाकार कटोरे के ऊपरी किनारे (वलय) का क्षेत्रफल ज्ञात कीजिए।',
@@ -1322,6 +1418,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_hemispherical_bowl_q7',
           topicId: 'mens_3d_hemispherical_bowl',
+          diagramType: 'hemisphere_bowl_3d',
           examBadge: 'RRB Group D',
           difficulty: 1,
           prompt: 'A hemispherical bowl of inner radius 7 cm is to be tin-plated inside at\n₹10 per cm². Find the cost (π = 22/7).\n7 सेमी आंतरिक त्रिज्या वाले अर्धगोलाकार कटोरे के अंदर ₹10 प्रति सेमी2 की दर से कलई करने की लागत ज्ञात कीजिए।',
@@ -1332,6 +1429,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_hemispherical_bowl_q8',
           topicId: 'mens_3d_hemispherical_bowl',
+          diagramType: 'hemisphere_bowl_3d',
           examBadge: 'SSC MTS',
           difficulty: 1,
           prompt: 'A bowl of R = 6 cm and r = 3 cm is melted into a solid hemisphere. Find the\ncube of its radius.\nR = 6 सेमी और r = 3 सेमी वाले कटोरे को पिघलाकर एक ठोस अर्धगोला बनाया जाता है। इसकी त्रिज्या का घन ज्ञात कीजिए।',
@@ -1342,6 +1440,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_hemispherical_bowl_q9',
           topicId: 'mens_3d_hemispherical_bowl',
+          diagramType: 'hemisphere_bowl_3d',
           examBadge: 'RRB JE',
           difficulty: 2,
           prompt: 'The inner radius of a hemispherical bowl is 10.5 cm. How many litres of milk\ncan it hold (π = 22/7)?\nएक अर्धगोलाकार कटोरे की आंतरिक त्रिज्या 10.5 सेमी है। इसमें कितने लीटर दूध आ सकता है?',
@@ -1352,6 +1451,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_hemispherical_bowl_q10',
           topicId: 'mens_3d_hemispherical_bowl',
+          diagramType: 'hemisphere_bowl_3d',
           examBadge: 'SSC CGL Tier-II',
           difficulty: 2,
           prompt: 'A hemispherical bowl has R = 14 cm and r = 7 cm. Find its TSA (π =\n22/7).\nएक अर्धगोलाकार कटोरे की R = 14 सेमी और r = 7 सेमी है। इसका TSA ज्ञात कीजिए।',
@@ -1371,7 +1471,7 @@ class Mensuration3DConceptFormulas {
       title: 'Right Prism | लंब प्रिज्म (3D Mensuration)',
       subtitle: 'आयतन = Base Area × Height, LSA = Base Perimeter × Height, TSA = LSA + 2 × Base Area',
       formula: 'Volume = Base Area × Height  |  LSA = Base Perimeter × Height  |  TSA = LSA + 2 × Base Area',
-      diagramType: null,
+      diagramType: 'prism_3d',
       keyConditions: [
         'A right prism has identical parallel polygonal bases at the top and bottom with vertical rectangular faces.',
         'Volume = (Base Area) × Height.',
@@ -1399,6 +1499,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_prism_q1',
           topicId: 'mens_3d_prism',
+          diagramType: 'prism_3d',
           examBadge: 'SSC CGL',
           difficulty: 1,
           prompt: 'The base of a right prism is an equilateral triangle of side 8 cm and height of\nthe prism is 10 cm. Find its volume.\nएक लंब प्रिज्म का आधार 8 सेमी भुजा वाला समबाहु त्रिभुज है और प्रिज्म की ऊँचाई 10 सेमी है। इसका आयतन ज्ञात कीजिए।',
@@ -1409,6 +1510,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_prism_q2',
           topicId: 'mens_3d_prism',
+          diagramType: 'prism_3d',
           examBadge: 'SSC CHSL',
           difficulty: 1,
           prompt: 'Find the LSA of a right prism of height 15 cm whose base is a triangle with\nsides 5 cm, 12 cm, and 13 cm.\n15 सेमी ऊँचे लंब प्रिज्म का LSA ज्ञात कीजिए जिसका आधार 5 सेमी, 12 सेमी और 13 सेमी भुजाओं वाला त्रिभुज है।',
@@ -1419,6 +1521,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_prism_q3',
           topicId: 'mens_3d_prism',
+          diagramType: 'prism_3d',
           examBadge: 'SSC CGL Tier-II',
           difficulty: 2,
           prompt: 'Find the TSA of the prism in Q2 above (base sides 5, 12, 13 cm; height\n15 cm).\nउपरोक्त प्रश्न 2 के प्रिज्म का संपूर्ण पृष्ठीय क्षेत्रफल (TSA) ज्ञात कीजिए।',
@@ -1429,6 +1532,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_prism_q4',
           topicId: 'mens_3d_prism',
+          diagramType: 'prism_3d',
           examBadge: 'RRB NTPC',
           difficulty: 1,
           prompt: 'The base of a right prism is a regular hexagon of side 4 cm and height is\n10 cm. Find its volume.\nएक लंब प्रिज्म का आधार 4 सेमी भुजा वाला समषट्भुज है और ऊँचाई 10 सेमी है। इसका आयतन ज्ञात कीजिए।',
@@ -1439,6 +1543,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_prism_q5',
           topicId: 'mens_3d_prism',
+          diagramType: 'prism_3d',
           examBadge: 'SSC CPO',
           difficulty: 2,
           prompt: 'The base of a right prism is a trapezium with parallel sides 11 cm and 15 cm,\ndistance 9 cm. If volume is 1755 cm³, find its height.\nएक लंब प्रिज्म का आधार समलंब चतुर्भुज है जिसकी समानांतर भुजाएँ 11 सेमी और 15 सेमी तथा दूरी 9 सेमी है। यदि आयतन\n1755 सेमी3 है, तो ऊँचाई ज्ञात कीजिए।',
@@ -1449,6 +1554,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_prism_q6',
           topicId: 'mens_3d_prism',
+          diagramType: 'prism_3d',
           examBadge: 'SSC CGL',
           difficulty: 1,
           prompt: 'A right prism has a square base of side 6 cm and LSA = 288 cm². Find its\nvolume.\nएक लंब प्रिज्म का आधार 6 सेमी भुजा वाला वर्ग है और LSA = 288 सेमी2 है। इसका आयतन ज्ञात कीजिए।',
@@ -1459,6 +1565,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_prism_q7',
           topicId: 'mens_3d_prism',
+          diagramType: 'prism_3d',
           examBadge: 'RRB Group D',
           difficulty: 1,
           prompt: 'The base of a right prism is a rhombus with diagonals 10 cm and 24 cm.\nIf height is 12 cm, find its volume.\nएक लंब प्रिज्म का आधार समचतुर्भुज है जिसके विकर्ण 10 सेमी और 24 सेमी हैं। यदि ऊँचाई 12 सेमी है, तो आयतन ज्ञात\nकीजिए।',
@@ -1469,6 +1576,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_prism_q8',
           topicId: 'mens_3d_prism',
+          diagramType: 'prism_3d',
           examBadge: 'SSC MTS',
           difficulty: 1,
           prompt: 'Find the LSA of the rhombus-based prism in Q7 (diagonals 10 cm, 24 cm;\nheight 12 cm).\nप्रश्न 7 के समचतुर्भुज आधार वाले प्रिज्म का LSA ज्ञात कीजिए।',
@@ -1479,6 +1587,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_prism_q9',
           topicId: 'mens_3d_prism',
+          diagramType: 'prism_3d',
           examBadge: 'IBPS PO',
           difficulty: 2,
           prompt: 'The base of a right prism is a triangle of sides 13 cm, 14 cm, 15 cm and\nvolume is 840 cm³. Find its height.\nएक लंब प्रिज्म का आधार 13, 14, 15 सेमी भुजाओं वाला त्रिभुज है और आयतन 840 सेमी3 है। इसकी ऊँचाई ज्ञात कीजिए।',
@@ -1489,6 +1598,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_prism_q10',
           topicId: 'mens_3d_prism',
+          diagramType: 'prism_3d',
           examBadge: 'SSC Selection Post',
           difficulty: 1,
           prompt: 'If the height of a prism is doubled and base area is tripled, its\nvolume becomes how many times?\nयदि प्रिज्म की ऊँचाई दोगुनी और आधार का क्षेत्रफल तीन गुना कर दिया जाए, तो इसका आयतन कितने गुना हो जाएगा?',
@@ -1508,7 +1618,7 @@ class Mensuration3DConceptFormulas {
       title: 'Right Pyramid & Tetrahedron | लंब पिरामिड एवं समचतुष्फलक (3D Mensuration)',
       subtitle: 'आयतन = ⅓ × Base Area × Height, LSA = ½ × Base Perimeter × Slant Height (l), समचतुष्फलक',
       formula: 'Volume = ⅓ × Base Area × Height  |  LSA = ½ × Base Perimeter × l  |  TSA = LSA + Base Area',
-      diagramType: null,
+      diagramType: 'pyramid_3d',
       keyConditions: [
         'Volume = ⅓ × (Base Area) × Height (ठीक प्रिज्म का एक-तिहाई).',
         'Lateral Surface Area (LSA): LSA = ½ × (Base Perimeter) × Slant Height (l).',
@@ -1538,6 +1648,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_pyramid_q1',
           topicId: 'mens_3d_pyramid',
+          diagramType: 'pyramid_3d',
           examBadge: 'SSC CGL',
           difficulty: 1,
           prompt: 'The base of a right pyramid is a square of side 10 cm and its height is 12 cm.\nFind its volume.\nएक लंब पिरामिड का आधार 10 सेमी भुजा वाला वर्ग है और इसकी ऊँचाई 12 सेमी है। इसका आयतन ज्ञात कीजिए।',
@@ -1548,6 +1659,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_pyramid_q2',
           topicId: 'mens_3d_pyramid',
+          diagramType: 'pyramid_3d',
           examBadge: 'SSC CGL Tier-II',
           difficulty: 2,
           prompt: 'Find the LSA and TSA of the square pyramid in Q1 (base side 10 cm,\nheight 12 cm).\nप्रश्न 1 के वर्गाकार पिरामिड (आधार भुजा 10 सेमी, ऊँचाई 12 सेमी) का LSA और TSA ज्ञात कीजिए।',
@@ -1558,6 +1670,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_pyramid_q3',
           topicId: 'mens_3d_pyramid',
+          diagramType: 'pyramid_3d',
           examBadge: 'SSC CHSL',
           difficulty: 1,
           prompt: 'A right pyramid has a square base of side 16 cm and slant height 17 cm.\nFind its volume.\nएक लंब पिरामिड का आधार 16 सेमी भुजा वाला वर्ग है और तिर्यक ऊँचाई 17 सेमी है। इसका आयतन ज्ञात कीजिए।',
@@ -1568,6 +1681,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_pyramid_q4',
           topicId: 'mens_3d_pyramid',
+          diagramType: 'pyramid_3d',
           examBadge: 'RRB NTPC',
           difficulty: 1,
           prompt: 'The base of a right pyramid is an equilateral triangle of side 12 cm and\nheight is 10 cm. Find its volume.\nएक लंब पिरामिड का आधार 12 सेमी भुजा वाला समबाहु त्रिभुज है और ऊँचाई 10 सेमी है। इसका आयतन ज्ञात कीजिए।',
@@ -1578,6 +1692,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_pyramid_q5',
           topicId: 'mens_3d_pyramid',
+          diagramType: 'pyramid_3d',
           examBadge: 'SSC CPO',
           difficulty: 2,
           prompt: 'Find the volume of a regular tetrahedron (pyramid with 4 equilateral faces)\nof edge 6 cm.\n6 सेमी भुजा वाले समचतुष्फलक (regular tetrahedron) का आयतन ज्ञात कीजिए।',
@@ -1588,6 +1703,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_pyramid_q6',
           topicId: 'mens_3d_pyramid',
+          diagramType: 'pyramid_3d',
           examBadge: 'SSC CGL',
           difficulty: 1,
           prompt: 'Find the TSA of a regular tetrahedron of edge 8 cm.\n8 सेमी भुजा वाले समचतुष्फलक का संपूर्ण पृष्ठीय क्षेत्रफल ज्ञात कीजिए।',
@@ -1598,6 +1714,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_pyramid_q7',
           topicId: 'mens_3d_pyramid',
+          diagramType: 'pyramid_3d',
           examBadge: 'RRB Group D',
           difficulty: 1,
           prompt: 'The base of a right pyramid is a rectangle 16 cm × 12 cm and its height\nis 15 cm. Find its volume.\nएक लंब पिरामिड का आधार 16 सेमी × 12 सेमी का आयत है और ऊँचाई 15 सेमी है। इसका आयतन ज्ञात कीजिए।',
@@ -1608,6 +1725,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_pyramid_q8',
           topicId: 'mens_3d_pyramid',
+          diagramType: 'pyramid_3d',
           examBadge: 'SSC MTS',
           difficulty: 1,
           prompt: 'A pyramid has a square base of perimeter 48 cm and slant height 10 cm.\nFind its LSA.\nएक पिरामिड के वर्गाकार आधार का परिमाप 48 सेमी और तिर्यक ऊँचाई 10 सेमी है। इसका LSA ज्ञात कीजिए।',
@@ -1618,6 +1736,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_pyramid_q9',
           topicId: 'mens_3d_pyramid',
+          diagramType: 'pyramid_3d',
           examBadge: 'RRB ALP',
           difficulty: 1,
           prompt: 'The base of a pyramid is a regular hexagon of side 6 cm and height is 12 cm.\nFind its volume.\nएक पिरामिड का आधार 6 सेमी भुजा वाला समषट्भुज है और ऊँचाई 12 सेमी है। इसका आयतन ज्ञात कीजिए।',
@@ -1628,6 +1747,7 @@ class Mensuration3DConceptFormulas {
         QuestionModel(
           id: 'mens_3d_pyramid_q10',
           topicId: 'mens_3d_pyramid',
+          diagramType: 'pyramid_3d',
           examBadge: 'SSC CGL Tier-II',
           difficulty: 2,
           prompt: 'A right prism and a right pyramid have the same base and same\nheight. Find the ratio of their volumes.\nएक लंब प्रिज्म और एक लंब पिरामिड का आधार और ऊँचाई समान हैं। उनके आयतनों का अनुपात ज्ञात कीजिए।',

@@ -13,7 +13,7 @@ class Mensuration2DConceptFormulas {
       title: 'Rectangle | आयत (2D Mensuration)',
       subtitle: 'क्षेत्रफल = l × b, परिमाप = 2(l + b), विकर्ण = √(l² + b²) एवं रास्ते के क्षेत्रफल सूत्र',
       formula: 'Area = l × b  |  Perimeter = 2(l + b)  |  Diagonal d = √(l² + b²)',
-      diagramType: null,
+      diagramType: 'rectangle',
       keyConditions: [
         'Area = l × b  |  Perimeter = 2(l + b)  |  Diagonal (d) = √(l² + b²).',
         'Outer Path Area (रास्ता बाहर की तरफ): Area = 2w(l + b + 2w), where w is path width.',
@@ -39,6 +39,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_rectangle_q1',
           topicId: 'mens_2d_rectangle',
+          diagramType: 'rectangle',
           examBadge: 'SSC CGL 2025',
           difficulty: 1,
           prompt: 'The length of a rectangle is 3 times its breadth. If its perimeter is 96 cm, find its area.\nएक आयत की लंबाई उसकी चौड़ाई की 3 गुनी है। यदि इसका परिमाप 96 सेमी है, तो इसका क्षेत्रफल ज्ञात कीजिए।',
@@ -49,6 +50,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_rectangle_q2',
           topicId: 'mens_2d_rectangle',
+          diagramType: 'rectangle',
           examBadge: 'RRB NTPC 2025',
           difficulty: 1,
           prompt: 'The diagonal of a rectangular field is 29 m and its area is 420 m². What is the perimeter of\nthe field?\nएक आयताकार मैदान का विकर्ण 29 मीटर है और इसका क्षेत्रफल 420 वर्ग मीटर है। मैदान का परिमाप क्या है?',
@@ -59,6 +61,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_rectangle_q3',
           topicId: 'mens_2d_rectangle',
+          diagramType: 'rectangle',
           examBadge: 'SSC CHSL 2025',
           difficulty: 1,
           prompt: 'A rectangular garden 60 m long and 40 m wide has a 2.5 m wide path running all around\noutside it. Find the area of the path.\n60 मीटर लंबे और 40 मीटर चौड़े एक आयताकार बगीचे के चारों ओर बाहर की तरफ 2.5 मीटर चौड़ा रास्ता है। रास्ते का क्षेत्रफल\nज्ञात कीजिए।',
@@ -69,6 +72,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_rectangle_q4',
           topicId: 'mens_2d_rectangle',
+          diagramType: 'rectangle',
           examBadge: 'IBPS PO 2025',
           difficulty: 2,
           prompt: 'A rectangular lawn 80 m × 60 m has two crossroads each 4 m wide running parallel to its\nsides. Find the cost of gravelling them at ₹25/m².\n80 मी × 60 मी के एक आयताकार लॉन में भुजाओं के समानांतर 4 मीटर चौड़ी दो सड़कें एक-दूसरे को काटती हैं। ₹25/मी2 की\nदर से बजरी बिछाने की लागत ज्ञात कीजिए।',
@@ -79,6 +83,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_rectangle_q5',
           topicId: 'mens_2d_rectangle',
+          diagramType: 'rectangle',
           examBadge: 'SSC CPO 2024',
           difficulty: 2,
           prompt: 'If the length of a rectangle is increased by 25% and breadth is decreased by 20%, what is\nthe percentage change in its area?\nयदि एक आयत की लंबाई 25% बढ़ा दी जाए और चौड़ाई 20% घटा दी जाए, तो इसके क्षेत्रफल में प्रतिशत परिवर्तन क्या होगा?',
@@ -89,6 +94,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_rectangle_q6',
           topicId: 'mens_2d_rectangle',
+          diagramType: 'rectangle',
           examBadge: 'RRB Group D 2025',
           difficulty: 1,
           prompt: 'The ratio of length and breadth of a rectangle is 5 : 3 and the difference between them is\n16 cm. Find the diagonal of the rectangle.\nएक आयत की लंबाई और चौड़ाई का अनुपात 5 : 3 है और उनके बीच का अंतर 16 सेमी है। आयत का विकर्ण ज्ञात कीजिए।',
@@ -99,6 +105,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_rectangle_q7',
           topicId: 'mens_2d_rectangle',
+          diagramType: 'rectangle',
           examBadge: 'SSC CGL Tier-II 2025',
           difficulty: 2,
           prompt: 'The cost of carpeting a room 18 m long with a carpet 75 cm wide at ₹45 per metre is\n₹8,100. Find the breadth of the room.\n18 मीटर लंबे कमरे में 75 सेमी चौड़ा कालीन ₹45 प्रति मीटर की दर से बिछाने की लागत ₹8,100 है। कमरे की चौड़ाई ज्ञात\nकीजिए।',
@@ -109,6 +116,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_rectangle_q8',
           topicId: 'mens_2d_rectangle',
+          diagramType: 'rectangle',
           examBadge: 'SBI Clerk 2025',
           difficulty: 1,
           prompt: 'A wire in the shape of a circle of radius 28 cm is bent into a rectangle whose sides are in\nthe ratio 6 : 5. Find the smaller side (π = 22/7).\n28 सेमी त्रिज्या वाले वृत्त के आकार के एक तार को मोड़कर एक आयत बनाया जाता है जिसकी भुजाओं का अनुपात 6 : 5 है।\nछोटी भुजा ज्ञात कीजिए (π = 22/7)।',
@@ -119,6 +127,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_rectangle_q9',
           topicId: 'mens_2d_rectangle',
+          diagramType: 'rectangle',
           examBadge: 'SSC MTS 2025',
           difficulty: 1,
           prompt: 'How many square tiles of maximum possible side are required to pave a rectangular floor\nof size 15 m 17 cm by 9 m 2 cm?\n15 मी 17 सेमी लंबे और 9 मी 2 सेमी चौड़े आयताकार फर्श पर बिछाने के लिए अधिकतम संभव भुजा वाली कितनी वर्गाकार\nटाइलों की आवश्यकता होगी?',
@@ -129,6 +138,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_rectangle_q10',
           topicId: 'mens_2d_rectangle',
+          diagramType: 'rectangle',
           examBadge: 'RRB ALP 2026',
           difficulty: 1,
           prompt: 'The perimeter and area of a rectangle are 46 cm and 120 cm² respectively. Find the\ndifference between its length and breadth.\nएक आयत का परिमाप और क्षेत्रफल क्रमशः 46 सेमी और 120 वर्ग सेमी है। इसकी लंबाई और चौड़ाई के बीच का अंतर ज्ञात\nकीजिए।',
@@ -148,7 +158,7 @@ class Mensuration2DConceptFormulas {
       title: 'Square | वर्ग (2D Mensuration)',
       subtitle: 'क्षेत्रफल = a² = d²/2, परिमाप = 4a, विकर्ण = a√2, अंतःत्रिज्या व परित्रिज्या',
       formula: 'Area = a² = d²/2  |  Perimeter = 4a  |  Diagonal d = a√2  |  Inradius r = a/2, Circumradius R = a/√2',
-      diagramType: null,
+      diagramType: 'square',
       keyConditions: [
         'Area = a² = d² / 2 (Direct diagonal area formula: आधा विकर्ण का वर्ग).',
         'Perimeter = 4a  |  Diagonal (d) = a√2.',
@@ -175,6 +185,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_square_q1',
           topicId: 'mens_2d_square',
+          diagramType: 'square',
           examBadge: 'SSC CGL 2025',
           difficulty: 1,
           prompt: 'The diagonal of a square is 14√2 cm. Find the area of another square whose perimeter is\ndouble that of the first square.\nएक वर्ग का विकर्ण 14√2 सेमी है। उस दूसरे वर्ग का क्षेत्रफल ज्ञात कीजिए जिसका परिमाप पहले वर्ग के परिमाप का दोगुना है।',
@@ -185,6 +196,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_square_q2',
           topicId: 'mens_2d_square',
+          diagramType: 'square',
           examBadge: 'RRB NTPC 2025',
           difficulty: 1,
           prompt: 'If the area of a square is 242 cm², what is the length of its diagonal?\nयदि एक वर्ग का क्षेत्रफल 242 वर्ग सेमी है, तो इसके विकर्ण की लंबाई क्या है?',
@@ -195,6 +207,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_square_q3',
           topicId: 'mens_2d_square',
+          diagramType: 'square',
           examBadge: 'SSC CHSL 2025',
           difficulty: 1,
           prompt: 'The ratio of the areas of two squares is 16 : 25. Find the ratio of their perimeters.\nदो वर्गों के क्षेत्रफलों का अनुपात 16 : 25 है। उनके परिमापों का अनुपात ज्ञात कीजिए।',
@@ -205,6 +218,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_square_q4',
           topicId: 'mens_2d_square',
+          diagramType: 'square',
           examBadge: 'IBPS Clerk 2025',
           difficulty: 1,
           prompt: 'A square lawn has a 3 m wide path around it outside. If the area of the path is 180 m²,\nfind the area of the lawn.\nएक वर्गाकार लॉन के बाहर चारों ओर 3 मीटर चौड़ा रास्ता है। यदि रास्ते का क्षेत्रफल 180 वर्ग मीटर है, तो लॉन का क्षेत्रफल ज्ञात\nकीजिए।',
@@ -215,6 +229,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_square_q5',
           topicId: 'mens_2d_square',
+          diagramType: 'square',
           examBadge: 'SSC CPO 2025',
           difficulty: 2,
           prompt: 'Find the ratio of the area of the incircle to the area of the circumcircle of a square.\nएक वर्ग के अंतःवृत्त के क्षेत्रफल और परिवृत्त के क्षेत्रफल का अनुपात ज्ञात कीजिए।',
@@ -225,6 +240,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_square_q6',
           topicId: 'mens_2d_square',
+          diagramType: 'square',
           examBadge: 'RRB Group D 2025',
           difficulty: 1,
           prompt: 'The cost of fencing a square field at ₹18 per metre is ₹2,592. Find the area of the field.\n₹18 प्रति मीटर की दर से एक वर्गाकार मैदान में बाड़ लगाने की लागत ₹2,592 है। मैदान का क्षेत्रफल ज्ञात कीजिए।',
@@ -235,6 +251,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_square_q7',
           topicId: 'mens_2d_square',
+          diagramType: 'square',
           examBadge: 'SSC CGL Tier-II 2025',
           difficulty: 2,
           prompt: 'Five equal squares are placed side by side to form a single rectangle of perimeter 372 cm.\nFind the area of each square.\nपाँच समान वर्गों को अगल-बगल रखकर 372 सेमी परिमाप का एक आयत बनाया जाता है। प्रत्येक वर्ग का क्षेत्रफल ज्ञात कीजिए।',
@@ -245,6 +262,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_square_q8',
           topicId: 'mens_2d_square',
+          diagramType: 'square',
           examBadge: 'SSC Selection Post 2025',
           difficulty: 1,
           prompt: 'If each side of a square is increased by 15%, find the percentage increase in its diagonal\nand area respectively.\nयदि किसी वर्ग की प्रत्येक भुजा को 15% बढ़ा दिया जाए, तो उसके विकर्ण और क्षेत्रफल में क्रमशः प्रतिशत वृद्धि ज्ञात कीजिए।',
@@ -255,6 +273,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_square_q9',
           topicId: 'mens_2d_square',
+          diagramType: 'square',
           examBadge: 'RRB JE 2025',
           difficulty: 2,
           prompt: 'A square and an equilateral triangle have equal perimeters. If the diagonal of the square\nis 12√2 cm, find the area of the triangle.\nएक वर्ग और एक समबाहु त्रिभुज के परिमाप बराबर हैं। यदि वर्ग का विकर्ण 12√2 सेमी है, तो त्रिभुज का क्षेत्रफल ज्ञात कीजिए।',
@@ -265,6 +284,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_square_q10',
           topicId: 'mens_2d_square',
+          diagramType: 'square',
           examBadge: 'SSC CGL 2026',
           difficulty: 1,
           prompt: 'The difference between the areas of two squares is 95 cm² and the sum of their\nperimeters is 76 cm. Find the side of the larger square.\nदो वर्गों के क्षेत्रफलों का अंतर 95 वर्ग सेमी है और उनके परिमापों का योग 76 सेमी है। बड़े वर्ग की भुजा ज्ञात कीजिए।',
@@ -284,7 +304,7 @@ class Mensuration2DConceptFormulas {
       title: 'Scalene Triangle | विषमबाहु त्रिभुज (2D Mensuration)',
       subtitle: 'हीरोन का सूत्र: √[s(s − a)(s − b)(s − c)], अंतःत्रिज्या r = Δ/s, परित्रिज्या R = abc/(4Δ)',
       formula: 'Area = √[s(s − a)(s − b)(s − c)],  s = (a + b + c)/2  |  r = Δ/s,  R = abc/(4Δ)',
-      diagramType: null,
+      diagramType: 'scalene_triangle',
       keyConditions: [
         'Heron\'s Formula: Area Δ = √[s(s − a)(s − b)(s − c)], where semi-perimeter s = (a + b + c)/2.',
         'Sine Area Formula: Area = ½ ab sin C = ½ bc sin A = ½ ca sin B.',
@@ -310,6 +330,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_scalene_triangle_q1',
           topicId: 'mens_2d_scalene_triangle',
+          diagramType: 'scalene_triangle',
           examBadge: 'SSC CGL 2025',
           difficulty: 1,
           prompt: 'Find the area of a triangle whose sides are 13 cm, 14 cm, and 15 cm.\nउस त्रिभुज का क्षेत्रफल ज्ञात कीजिए जिसकी भुजाएँ 13 सेमी, 14 सेमी और 15 सेमी हैं।',
@@ -320,6 +341,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_scalene_triangle_q2',
           topicId: 'mens_2d_scalene_triangle',
+          diagramType: 'scalene_triangle',
           examBadge: 'SSC CPO 2025',
           difficulty: 2,
           prompt: 'For a triangle with sides 13 cm, 14 cm, and 15 cm, find the altitude drawn to the side of\nlength 14 cm.\n13 सेमी, 14 सेमी और 15 सेमी भुजाओं वाले त्रिभुज में 14 सेमी वाली भुजा पर डाले गए शीर्षलंब की लंबाई ज्ञात कीजिए।',
@@ -330,6 +352,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_scalene_triangle_q3',
           topicId: 'mens_2d_scalene_triangle',
+          diagramType: 'scalene_triangle',
           examBadge: 'RRB NTPC 2025',
           difficulty: 1,
           prompt: 'The sides of a triangular park are 26 m, 28 m, and 30 m. Find the cost of levelling it at ₹10\nper m².\nएक त्रिभुजाकार पार्क की भुजाएँ 26 मीटर, 28 मीटर और 30 मीटर हैं। ₹10 प्रति वर्ग मीटर की दर से समतल करने की लागत\nज्ञात कीजिए।',
@@ -340,6 +363,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_scalene_triangle_q4',
           topicId: 'mens_2d_scalene_triangle',
+          diagramType: 'scalene_triangle',
           examBadge: 'SSC CHSL 2025',
           difficulty: 1,
           prompt: 'The sides of a triangle are in the ratio 3 : 4 : 5 and its perimeter is 144 cm. Find its area.\nएक त्रिभुज की भुजाएँ 3 : 4 : 5 के अनुपात में हैं और इसका परिमाप 144 सेमी है। इसका क्षेत्रफल ज्ञात कीजिए।',
@@ -350,6 +374,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_scalene_triangle_q5',
           topicId: 'mens_2d_scalene_triangle',
+          diagramType: 'scalene_triangle',
           examBadge: 'SSC CGL Tier-II 2025',
           difficulty: 2,
           prompt: 'Find the inradius (r) and circumradius (R) of a triangle with sides 13 cm, 14 cm, and 15 cm.\n13 सेमी, 14 सेमी और 15 सेमी भुजाओं वाले त्रिभुज की अंतःत्रिज्या (r) और परित्रिज्या (R) ज्ञात कीजिए।',
@@ -360,6 +385,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_scalene_triangle_q6',
           topicId: 'mens_2d_scalene_triangle',
+          diagramType: 'scalene_triangle',
           examBadge: 'RRB Group D 2025',
           difficulty: 1,
           prompt: 'Two sides of a triangle are 12 cm and 15 cm, and the angle between them is 30°. Find the\narea of the triangle.\nएक त्रिभुज की दो भुजाएँ 12 सेमी और 15 सेमी हैं, और उनके बीच का कोण 30° है। त्रिभुज का क्षेत्रफल ज्ञात कीजिए।',
@@ -370,6 +396,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_scalene_triangle_q7',
           topicId: 'mens_2d_scalene_triangle',
+          diagramType: 'scalene_triangle',
           examBadge: 'IBPS PO 2025',
           difficulty: 2,
           prompt: 'The perimeter of a triangular field is 540 m and its sides are in the ratio 25 : 17 : 12. Find\nits area.\nएक त्रिभुजाकार मैदान का परिमाप 540 मीटर है और इसकी भुजाएँ 25 : 17 : 12 के अनुपात में हैं। इसका क्षेत्रफल ज्ञात\nकीजिए।',
@@ -380,6 +407,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_scalene_triangle_q8',
           topicId: 'mens_2d_scalene_triangle',
+          diagramType: 'scalene_triangle',
           examBadge: 'SSC Selection Post 2025',
           difficulty: 1,
           prompt: 'If the altitudes of a triangle are in the ratio 2 : 3 : 4, what is the ratio of its corresponding\nsides?\nयदि किसी त्रिभुज के शीर्षलंबों का अनुपात 2 : 3 : 4 है, तो उसकी संगत भुजाओं का अनुपात क्या होगा?',
@@ -390,6 +418,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_scalene_triangle_q9',
           topicId: 'mens_2d_scalene_triangle',
+          diagramType: 'scalene_triangle',
           examBadge: 'RRB ALP 2025',
           difficulty: 1,
           prompt: 'Find the area of a triangle whose sides are 11 cm, 60 cm, and 61 cm.\nउस त्रिभुज का क्षेत्रफल ज्ञात कीजिए जिसकी भुजाएँ 11 सेमी, 60 सेमी और 61 सेमी हैं।',
@@ -400,6 +429,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_scalene_triangle_q10',
           topicId: 'mens_2d_scalene_triangle',
+          diagramType: 'scalene_triangle',
           examBadge: 'SSC CGL 2026',
           difficulty: 1,
           prompt: 'The area of a triangle is 96 cm² and its perimeter is 48 cm. Find the radius of its incircle.\nएक त्रिभुज का क्षेत्रफल 96 वर्ग सेमी है और इसका परिमाप 48 सेमी है। इसके अंतःवृत्त की त्रिज्या ज्ञात कीजिए।',
@@ -419,7 +449,7 @@ class Mensuration2DConceptFormulas {
       title: 'Right-Angled Triangle | समकोण त्रिभुज (2D Mensuration)',
       subtitle: 'क्षेत्रफल = ½ × b × p, कर्ण पर लंब = (p × b)/h, r = (p + b − h)/2, R = h/2',
       formula: 'Area = ½ × b × p  |  Altitude to Hypotenuse = (p × b)/h  |  r = (p + b − h)/2,  R = h/2',
-      diagramType: null,
+      diagramType: 'right_triangle',
       keyConditions: [
         'Area = ½ × base × perpendicular = ½ × b × p.',
         'Hypotenuse h = √(p² + b²).',
@@ -446,6 +476,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_right_triangle_q1',
           topicId: 'mens_2d_right_triangle',
+          diagramType: 'right_triangle',
           examBadge: 'SSC CGL 2025',
           difficulty: 1,
           prompt: 'The hypotenuse of a right-angled triangle is 25 cm and its perimeter is 56 cm. Find its\narea.\nएक समकोण त्रिभुज का कर्ण 25 सेमी है और इसका परिमाप 56 सेमी है। इसका क्षेत्रफल ज्ञात कीजिए।',
@@ -456,6 +487,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_right_triangle_q2',
           topicId: 'mens_2d_right_triangle',
+          diagramType: 'right_triangle',
           examBadge: 'SSC CHSL 2025',
           difficulty: 1,
           prompt: 'In a right triangle with sides 9 cm, 40 cm, and 41 cm, find the perpendicular from the\nright-angled vertex to the hypotenuse.\n9 सेमी, 40 सेमी और 41 सेमी भुजाओं वाले समकोण त्रिभुज में समकोण शीर्ष से कर्ण पर डाले गए लंब की लंबाई ज्ञात कीजिए।',
@@ -466,6 +498,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_right_triangle_q3',
           topicId: 'mens_2d_right_triangle',
+          diagramType: 'right_triangle',
           examBadge: 'RRB NTPC 2025',
           difficulty: 1,
           prompt: 'Find the circumradius and inradius of a right-angled triangle whose perpendicular sides\nare 16 cm and 63 cm.\nउस समकोण त्रिभुज की परित्रिज्या और अंतःत्रिज्या ज्ञात कीजिए जिसकी लंबवत भुजाएँ 16 सेमी और 63 सेमी हैं।',
@@ -476,6 +509,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_right_triangle_q4',
           topicId: 'mens_2d_right_triangle',
+          diagramType: 'right_triangle',
           examBadge: 'SSC CPO 2025',
           difficulty: 2,
           prompt: 'The sides containing the right angle are in the ratio 8 : 15 and its area is 240 cm². Find its\nhypotenuse.\nसमकोण बनाने वाली भुजाओं का अनुपात 8 : 15 है और क्षेत्रफल 240 वर्ग सेमी है। इसका कर्ण ज्ञात कीजिए।',
@@ -486,6 +520,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_right_triangle_q5',
           topicId: 'mens_2d_right_triangle',
+          diagramType: 'right_triangle',
           examBadge: 'IBPS PO 2025',
           difficulty: 2,
           prompt: 'The hypotenuse of a right triangle is 1 cm more than twice the shortest side, and the\nother leg is 2 cm less than the hypotenuse. Find its area.\nएक समकोण त्रिभुज का कर्ण सबसे छोटी भुजा के दोगुने से 1 सेमी अधिक है, और दूसरी भुजा कर्ण से 2 सेमी कम है। क्षेत्रफल\nज्ञात कीजिए।',
@@ -496,6 +531,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_right_triangle_q6',
           topicId: 'mens_2d_right_triangle',
+          diagramType: 'right_triangle',
           examBadge: 'SSC CGL Tier-II 2025',
           difficulty: 2,
           prompt: 'If the area of a right-angled isosceles triangle is 72 cm², find its perimeter.\nयदि एक समद्विबाहु समकोण त्रिभुज का क्षेत्रफल 72 वर्ग सेमी है, तो इसका परिमाप ज्ञात कीजिए।',
@@ -506,6 +542,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_right_triangle_q7',
           topicId: 'mens_2d_right_triangle',
+          diagramType: 'right_triangle',
           examBadge: 'RRB Group D 2025',
           difficulty: 1,
           prompt: 'The hypotenuse of a right triangle is 37 cm and one side is 12 cm. Find the other side.\nएक समकोण त्रिभुज का कर्ण 37 सेमी है और एक भुजा 12 सेमी है। दूसरी भुजा ज्ञात कीजिए।',
@@ -516,6 +553,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_right_triangle_q8',
           topicId: 'mens_2d_right_triangle',
+          diagramType: 'right_triangle',
           examBadge: 'SSC MTS 2025',
           difficulty: 1,
           prompt: 'Find the area of the largest square inscribed in a right triangle with legs 12 cm and 15 cm\n(sharing the right angle).\n12 सेमी और 15 सेमी भुजाओं वाले समकोण त्रिभुज के अंदर (समकोण को साझा करते हुए) सबसे बड़े वर्ग का क्षेत्रफल ज्ञात\nकीजिए।',
@@ -526,6 +564,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_right_triangle_q9',
           topicId: 'mens_2d_right_triangle',
+          diagramType: 'right_triangle',
           examBadge: 'RRB ALP 2025',
           difficulty: 1,
           prompt: 'In a right triangle, the median to the hypotenuse is 14.5 cm and one leg is 20 cm. Find its\narea.\nएक समकोण त्रिभुज में कर्ण पर माध्यिका 14.5 सेमी है और एक भुजा 20 सेमी है। इसका क्षेत्रफल ज्ञात कीजिए।',
@@ -536,6 +575,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_right_triangle_q10',
           topicId: 'mens_2d_right_triangle',
+          diagramType: 'right_triangle',
           examBadge: 'SSC CGL 2026',
           difficulty: 1,
           prompt: 'The sum of the two legs of a right-angled triangle is 49 cm and the hypotenuse is 41 cm.\nFind its area.\nएक समकोण त्रिभुज की दो भुजाओं का योग 49 सेमी है और कर्ण 41 सेमी है। इसका क्षेत्रफल ज्ञात कीजिए।',
@@ -555,7 +595,7 @@ class Mensuration2DConceptFormulas {
       title: 'Equilateral Triangle | समबाहु त्रिभुज (2D Mensuration)',
       subtitle: 'क्षेत्रफल = (√3/4)a² = h²/√3, ऊँचाई h = (√3/2)a, r = a/(2√3), R = a/√3 (R : r = 2 : 1)',
       formula: 'Area = (√3/4)a² = h²/√3  |  Height h = (√3/2)a  |  r = a/(2√3),  R = a/√3  |  R : r = 2 : 1',
-      diagramType: null,
+      diagramType: 'equilateral_triangle',
       keyConditions: [
         'Area = (√3/4)a² = h² / √3 (Direct formula from height: h²/√3).',
         'Height h = (√3/2)a  ⇒  Side a = 2h / √3.',
@@ -582,6 +622,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_equilateral_triangle_q1',
           topicId: 'mens_2d_equilateral_triangle',
+          diagramType: 'equilateral_triangle',
           examBadge: 'SSC CGL 2025',
           difficulty: 1,
           prompt: 'If the height of an equilateral triangle is 12 cm, find its area.\nयदि एक समबाहु त्रिभुज की ऊँचाई 12 सेमी है, तो इसका क्षेत्रफल ज्ञात कीजिए।',
@@ -592,6 +633,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_equilateral_triangle_q2',
           topicId: 'mens_2d_equilateral_triangle',
+          diagramType: 'equilateral_triangle',
           examBadge: 'SSC CHSL 2025',
           difficulty: 1,
           prompt: 'The area of an equilateral triangle is 81√3 cm². Find its perimeter.\nएक समबाहु त्रिभुज का क्षेत्रफल 81√3 वर्ग सेमी है। इसका परिमाप ज्ञात कीजिए।',
@@ -602,6 +644,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_equilateral_triangle_q3',
           topicId: 'mens_2d_equilateral_triangle',
+          diagramType: 'equilateral_triangle',
           examBadge: 'RRB NTPC 2025',
           difficulty: 1,
           prompt: 'Find the ratio of the area of the circumcircle to the area of the incircle of an equilateral\ntriangle.\nएक समबाहु त्रिभुज के परिवृत्त और अंतःवृत्त के क्षेत्रफलों का अनुपात ज्ञात कीजिए।',
@@ -612,6 +655,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_equilateral_triangle_q4',
           topicId: 'mens_2d_equilateral_triangle',
+          diagramType: 'equilateral_triangle',
           examBadge: 'SSC CPO 2025',
           difficulty: 2,
           prompt: 'From an interior point of an equilateral triangle, perpendiculars to the three sides are 6\ncm, 8 cm, and 10 cm. Find its perimeter.\nएक समबाहु त्रिभुज के अंदर स्थित किसी बिंदु से तीनों भुजाओं पर डाले गए लंब 6 सेमी, 8 सेमी और 10 सेमी हैं। परिमाप ज्ञात\nकीजिए।',
@@ -622,6 +666,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_equilateral_triangle_q5',
           topicId: 'mens_2d_equilateral_triangle',
+          diagramType: 'equilateral_triangle',
           examBadge: 'SSC CGL Tier-II 2025',
           difficulty: 2,
           prompt: 'If the numerical value of the area of an equilateral triangle equals 3 times its perimeter,\nfind its side.\nयदि एक समबाहु त्रिभुज के क्षेत्रफल का संख्यात्मक मान उसके परिमाप के 3 गुने के बराबर है, तो उसकी भुजा ज्ञात कीजिए।',
@@ -632,6 +677,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_equilateral_triangle_q6',
           topicId: 'mens_2d_equilateral_triangle',
+          diagramType: 'equilateral_triangle',
           examBadge: 'RRB Group D 2025',
           difficulty: 1,
           prompt: 'Find the inradius of an equilateral triangle of side 18√3 cm.\n18√3 सेमी भुजा वाले समबाहु त्रिभुज की अंतःत्रिज्या ज्ञात कीजिए।',
@@ -642,6 +688,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_equilateral_triangle_q7',
           topicId: 'mens_2d_equilateral_triangle',
+          diagramType: 'equilateral_triangle',
           examBadge: 'IBPS Clerk 2025',
           difficulty: 1,
           prompt: 'A wire of length 66 cm is bent into an equilateral triangle. Find its area (take √3 = 1.73).\n66 सेमी लंबे तार को मोड़कर एक समबाहु त्रिभुज बनाया जाता है। इसका क्षेत्रफल ज्ञात कीजिए (√3 = 1.73 लें)।',
@@ -652,6 +699,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_equilateral_triangle_q8',
           topicId: 'mens_2d_equilateral_triangle',
+          diagramType: 'equilateral_triangle',
           examBadge: 'SSC Selection Post 2025',
           difficulty: 1,
           prompt: 'The circumradius of an equilateral triangle is 14 cm. Find the area of the triangle.\nएक समबाहु त्रिभुज की परित्रिज्या 14 सेमी है। त्रिभुज का क्षेत्रफल ज्ञात कीजिए।',
@@ -662,6 +710,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_equilateral_triangle_q9',
           topicId: 'mens_2d_equilateral_triangle',
+          diagramType: 'equilateral_triangle',
           examBadge: 'RRB JE 2025',
           difficulty: 2,
           prompt: 'What is the area of the largest circle inscribed in an equilateral triangle of side 14 cm (π =\n22/7)?\n14 सेमी भुजा वाले समबाहु त्रिभुज के अंदर बने सबसे बड़े वृत्त का क्षेत्रफल क्या है (π = 22/7)?',
@@ -672,6 +721,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_equilateral_triangle_q10',
           topicId: 'mens_2d_equilateral_triangle',
+          diagramType: 'equilateral_triangle',
           examBadge: 'SSC CGL 2026',
           difficulty: 1,
           prompt: 'The midpoints of the sides of an equilateral triangle of area 64√3 cm² are joined to form a\nsmaller triangle. Find the side of the smaller triangle.\n64√3 वर्ग सेमी क्षेत्रफल वाले समबाहु त्रिभुज की भुजाओं के मध्यबिंदुओं को मिलाकर बने छोटे त्रिभुज की भुजा ज्ञात कीजिए।',
@@ -691,7 +741,7 @@ class Mensuration2DConceptFormulas {
       title: 'Isosceles Triangle | समद्विबाहु त्रिभुज (2D Mensuration)',
       subtitle: 'क्षेत्रफल = (b/4)√(4a² − b²), ऊँचाई h = √[a² − (b/2)²], परिमाप = 2a + b',
       formula: 'Area = (b/4)√(4a² − b²) = ½ × b × h  |  Height h = √[a² − (b/2)²]',
-      diagramType: null,
+      diagramType: 'isosceles_triangle',
       keyConditions: [
         'Two sides are equal (a) and third side is base (b).',
         'The altitude to the base bisects the base into two equal halves of length b/2.',
@@ -718,6 +768,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_isosceles_triangle_q1',
           topicId: 'mens_2d_isosceles_triangle',
+          diagramType: 'isosceles_triangle',
           examBadge: 'SSC CGL 2025',
           difficulty: 1,
           prompt: 'Find the area of an isosceles triangle whose equal sides are 13 cm each and base is 10 cm.\nउस समद्विबाहु त्रिभुज का क्षेत्रफल ज्ञात कीजिए जिसकी प्रत्येक समान भुजा 13 सेमी और आधार 10 सेमी है।',
@@ -728,6 +779,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_isosceles_triangle_q2',
           topicId: 'mens_2d_isosceles_triangle',
+          diagramType: 'isosceles_triangle',
           examBadge: 'SSC CHSL 2025',
           difficulty: 1,
           prompt: 'The perimeter of an isosceles triangle is 50 cm. If its base is 16 cm, find the area of the\ntriangle.\nएक समद्विबाहु त्रिभुज का परिमाप 50 सेमी है। यदि इसका आधार 16 सेमी है, तो त्रिभुज का क्षेत्रफल ज्ञात कीजिए।',
@@ -738,6 +790,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_isosceles_triangle_q3',
           topicId: 'mens_2d_isosceles_triangle',
+          diagramType: 'isosceles_triangle',
           examBadge: 'RRB NTPC 2025',
           difficulty: 1,
           prompt: 'The ratio of the equal side to the base of an isosceles triangle is 5 : 6 and its perimeter is\n64 cm. Find its area.\nएक समद्विबाहु त्रिभुज की समान भुजा और आधार का अनुपात 5 : 6 है और परिमाप 64 सेमी है। क्षेत्रफल ज्ञात कीजिए।',
@@ -748,6 +801,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_isosceles_triangle_q4',
           topicId: 'mens_2d_isosceles_triangle',
+          diagramType: 'isosceles_triangle',
           examBadge: 'SSC CPO 2025',
           difficulty: 2,
           prompt: 'In an isosceles triangle, each equal side is 25 cm and the altitude to the base is 24 cm.\nFind its perimeter.\nएक समद्विबाहु त्रिभुज में प्रत्येक समान भुजा 25 सेमी और आधार पर शीर्षलंब 24 सेमी है। इसका परिमाप ज्ञात कीजिए।',
@@ -758,6 +812,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_isosceles_triangle_q5',
           topicId: 'mens_2d_isosceles_triangle',
+          diagramType: 'isosceles_triangle',
           examBadge: 'RRB Group D 2025',
           difficulty: 1,
           prompt: 'Find the area of an isosceles triangle with equal sides 10 cm each and the angle between\nthem is 45°.\n10 सेमी की समान भुजाओं वाले समद्विबाहु त्रिभुज का क्षेत्रफल ज्ञात कीजिए जिनके बीच का कोण 45° है।',
@@ -768,6 +823,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_isosceles_triangle_q6',
           topicId: 'mens_2d_isosceles_triangle',
+          diagramType: 'isosceles_triangle',
           examBadge: 'SSC CGL Tier-II 2025',
           difficulty: 2,
           prompt: 'The altitude drawn to the base of an isosceles triangle is 8 cm and the perimeter is 32 cm.\nFind its area.\nएक समद्विबाहु त्रिभुज के आधार पर शीर्षलंब 8 सेमी है और परिमाप 32 सेमी है। इसका क्षेत्रफल ज्ञात कीजिए।',
@@ -778,6 +834,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_isosceles_triangle_q7',
           topicId: 'mens_2d_isosceles_triangle',
+          diagramType: 'isosceles_triangle',
           examBadge: 'IBPS PO 2025',
           difficulty: 2,
           prompt: 'A triangular plot has two equal sides of 41 m each and base 18 m. Find the cost of turfing\nit at ₹20/m².\nएक त्रिभुजाकार भूखंड की दो समान भुजाएँ 41 मीटर प्रत्येक हैं और आधार 18 मीटर है। ₹20/मी2 की दर से घास लगाने की\nलागत ज्ञात कीजिए।',
@@ -788,6 +845,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_isosceles_triangle_q8',
           topicId: 'mens_2d_isosceles_triangle',
+          diagramType: 'isosceles_triangle',
           examBadge: 'SSC MTS 2025',
           difficulty: 1,
           prompt: 'If the base of an isosceles triangle is 24 cm and its area is 60 cm², find each equal side.\nयदि एक समद्विबाहु त्रिभुज का आधार 24 सेमी और क्षेत्रफल 60 वर्ग सेमी है, तो प्रत्येक समान भुजा ज्ञात कीजिए।',
@@ -798,6 +856,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_isosceles_triangle_q9',
           topicId: 'mens_2d_isosceles_triangle',
+          diagramType: 'isosceles_triangle',
           examBadge: 'RRB ALP 2025',
           difficulty: 1,
           prompt: 'The perimeter of an isosceles triangle is 36 cm and its base is 16 cm. Find the altitude to\nthe base.\nएक समद्विबाहु त्रिभुज का परिमाप 36 सेमी और आधार 16 सेमी है। आधार पर शीर्षलंब ज्ञात कीजिए।',
@@ -808,6 +867,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_isosceles_triangle_q10',
           topicId: 'mens_2d_isosceles_triangle',
+          diagramType: 'isosceles_triangle',
           examBadge: 'SSC CGL 2026',
           difficulty: 1,
           prompt: 'In an isosceles triangle with equal sides 17 cm and base 16 cm, find its inradius.\n17 सेमी समान भुजाओं और 16 सेमी आधार वाले समद्विबाहु त्रिभुज की अंतःत्रिज्या ज्ञात कीजिए।',
@@ -827,7 +887,7 @@ class Mensuration2DConceptFormulas {
       title: 'Parallelogram | समांतर चतुर्भुज (2D Mensuration)',
       subtitle: 'क्षेत्रफल = b × h = ab sin θ = ½ d₁d₂ sin α, परिमाप = 2(a + b), d₁² + d₂² = 2(a² + b²)',
       formula: 'Area = base × height = ab sin θ = ½ d₁d₂ sin α  |  d₁² + d₂² = 2(a² + b²)',
-      diagramType: null,
+      diagramType: 'parallelogram',
       keyConditions: [
         'Area = base × corresponding height = b₁ × h₁ = b₂ × h₂.',
         'Area with included angle: Area = a × b × sin θ.',
@@ -853,6 +913,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_parallelogram_q1',
           topicId: 'mens_2d_parallelogram',
+          diagramType: 'parallelogram',
           examBadge: 'SSC CGL 2025',
           difficulty: 1,
           prompt: 'The adjacent sides of a parallelogram are 21 cm and 20 cm, and the diagonal connecting\ntheir ends is 29 cm. Find its area.\nएक समांतर चतुर्भुज की आसन्न भुजाएँ 21 सेमी और 20 सेमी हैं, और विकर्ण 29 सेमी है। क्षेत्रफल ज्ञात कीजिए।',
@@ -863,6 +924,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_parallelogram_q2',
           topicId: 'mens_2d_parallelogram',
+          diagramType: 'parallelogram',
           examBadge: 'SSC CHSL 2025',
           difficulty: 1,
           prompt: 'The base of a parallelogram is twice its height. If its area is 512 cm², find its base.\nएक समांतर चतुर्भुज का आधार उसकी ऊँचाई का दोगुना है। यदि क्षेत्रफल 512 वर्ग सेमी है, तो आधार ज्ञात कीजिए।',
@@ -873,6 +935,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_parallelogram_q3',
           topicId: 'mens_2d_parallelogram',
+          diagramType: 'parallelogram',
           examBadge: 'RRB NTPC 2025',
           difficulty: 1,
           prompt: 'Two adjacent sides of a parallelogram are 36 cm and 27 cm. If the distance between\nlonger sides is 12 cm, find the distance between shorter sides.\nएक समांतर चतुर्भुज की दो आसन्न भुजाएँ 36 सेमी और 27 सेमी हैं। लंबी भुजाओं के बीच की दूरी 12 सेमी है, तो छोटी भुजाओं\nके बीच की दूरी ज्ञात कीजिए।',
@@ -883,6 +946,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_parallelogram_q4',
           topicId: 'mens_2d_parallelogram',
+          diagramType: 'parallelogram',
           examBadge: 'SSC CPO 2025',
           difficulty: 2,
           prompt: 'The adjacent sides of a parallelogram are 10 cm and 12 cm, and one diagonal is 14 cm.\nFind the other diagonal.\nएक समांतर चतुर्भुज की आसन्न भुजाएँ 10 सेमी और 12 सेमी हैं, और एक विकर्ण 14 सेमी है। दूसरा विकर्ण ज्ञात कीजिए।',
@@ -893,6 +957,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_parallelogram_q5',
           topicId: 'mens_2d_parallelogram',
+          diagramType: 'parallelogram',
           examBadge: 'SSC CGL Tier-II 2025',
           difficulty: 2,
           prompt: 'The adjacent sides of a parallelogram are 15 cm and 14 cm, and one diagonal is 13 cm.\nFind its area.\nएक समांतर चतुर्भुज की आसन्न भुजाएँ 15 सेमी और 14 सेमी हैं, और एक विकर्ण 13 सेमी है। क्षेत्रफल ज्ञात कीजिए।',
@@ -903,6 +968,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_parallelogram_q6',
           topicId: 'mens_2d_parallelogram',
+          diagramType: 'parallelogram',
           examBadge: 'RRB Group D 2025',
           difficulty: 1,
           prompt: 'Find the area of a parallelogram with adjacent sides 16 cm and 25 cm and included angle\n30°.\n16 सेमी और 25 सेमी आसन्न भुजाओं तथा 30° अंतःकोण वाले समांतर चतुर्भुज का क्षेत्रफल ज्ञात कीजिए।',
@@ -913,6 +979,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_parallelogram_q7',
           topicId: 'mens_2d_parallelogram',
+          diagramType: 'parallelogram',
           examBadge: 'IBPS Clerk 2025',
           difficulty: 1,
           prompt: 'The perimeter of a parallelogram is 140 cm and adjacent sides are in the ratio 4 : 3. Find\nthe longer side.\nएक समांतर चतुर्भुज का परिमाप 140 सेमी है और आसन्न भुजाएँ 4 : 3 के अनुपात में हैं। लंबी भुजा ज्ञात कीजिए।',
@@ -923,6 +990,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_parallelogram_q8',
           topicId: 'mens_2d_parallelogram',
+          diagramType: 'parallelogram',
           examBadge: 'SSC Selection Post 2025',
           difficulty: 1,
           prompt: 'A parallelogram and a rectangle stand on the same base of 24 cm between the same\nparallels. If the rectangle\'s area is 360 cm², find the parallelogram\'s height.\n24 सेमी के समान आधार पर स्थित एक समांतर चतुर्भुज और आयत का क्षेत्रफल बराबर (360 वर्ग सेमी) है। समांतर चतुर्भुज की\nऊँचाई ज्ञात कीजिए।',
@@ -933,6 +1001,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_parallelogram_q9',
           topicId: 'mens_2d_parallelogram',
+          diagramType: 'parallelogram',
           examBadge: 'RRB JE 2025',
           difficulty: 2,
           prompt: 'The diagonals of a parallelogram are 16 cm and 12 cm and intersect at 60°. Find its area.\nएक समांतर चतुर्भुज के विकर्ण 16 सेमी और 12 सेमी हैं तथा 60° पर प्रतिच्छेद करते हैं। क्षेत्रफल ज्ञात कीजिए।',
@@ -943,6 +1012,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_parallelogram_q10',
           topicId: 'mens_2d_parallelogram',
+          diagramType: 'parallelogram',
           examBadge: 'SSC CGL 2026',
           difficulty: 1,
           prompt: 'If the base of a parallelogram is increased by 20% and height by 10%, find the percentage\nincrease in area.\nयदि एक समांतर चतुर्भुज का आधार 20% और ऊँचाई 10% बढ़ा दी जाए, तो क्षेत्रफल में प्रतिशत वृद्धि ज्ञात कीजिए।',
@@ -962,7 +1032,7 @@ class Mensuration2DConceptFormulas {
       title: 'Rhombus | समचतुर्भुज (2D Mensuration)',
       subtitle: 'क्षेत्रफल = ½ d₁d₂ = a × h = a² sin θ, परिमाप = 4a, 4a² = d₁² + d₂²',
       formula: 'Area = ½ × d₁ × d₂ = a × h = a² sin θ  |  4a² = d₁² + d₂²  |  Inradius r = (d₁d₂)/(4a)',
-      diagramType: null,
+      diagramType: 'rhombus',
       keyConditions: [
         'All four sides are equal: AB = BC = CD = DA = a. Perimeter = 4a.',
         'Diagonals bisect each other perpendicularly at 90°: (d₁/2)² + (d₂/2)² = a²  ⇒  4a² = d₁² + d₂².',
@@ -988,6 +1058,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_rhombus_q1',
           topicId: 'mens_2d_rhombus',
+          diagramType: 'rhombus',
           examBadge: 'SSC CGL 2025',
           difficulty: 1,
           prompt: 'The diagonals of a rhombus are 24 cm and 32 cm. Find its perimeter.\nएक समचतुर्भुज के विकर्ण 24 सेमी और 32 सेमी हैं। इसका परिमाप ज्ञात कीजिए।',
@@ -998,6 +1069,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_rhombus_q2',
           topicId: 'mens_2d_rhombus',
+          diagramType: 'rhombus',
           examBadge: 'SSC CHSL 2025',
           difficulty: 1,
           prompt: 'The perimeter of a rhombus is 100 cm and one diagonal is 48 cm. Find its area.\nएक समचतुर्भुज का परिमाप 100 सेमी है और एक विकर्ण 48 सेमी है। इसका क्षेत्रफल ज्ञात कीजिए।',
@@ -1008,6 +1080,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_rhombus_q3',
           topicId: 'mens_2d_rhombus',
+          diagramType: 'rhombus',
           examBadge: 'RRB NTPC 2025',
           difficulty: 1,
           prompt: 'The area of a rhombus is 216 cm² and one diagonal is 24 cm. Find the side of the rhombus.\nएक समचतुर्भुज का क्षेत्रफल 216 वर्ग सेमी और एक विकर्ण 24 सेमी है। समचतुर्भुज की भुजा ज्ञात कीजिए।',
@@ -1018,6 +1091,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_rhombus_q4',
           topicId: 'mens_2d_rhombus',
+          diagramType: 'rhombus',
           examBadge: 'SSC CPO 2025',
           difficulty: 2,
           prompt: 'The side of a rhombus is 13 cm and one diagonal is 10 cm. Find its altitude.\nएक समचतुर्भुज की भुजा 13 सेमी और एक विकर्ण 10 सेमी है। इसकी ऊँचाई ज्ञात कीजिए।',
@@ -1028,6 +1102,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_rhombus_q5',
           topicId: 'mens_2d_rhombus',
+          diagramType: 'rhombus',
           examBadge: 'SSC CGL Tier-II 2025',
           difficulty: 2,
           prompt: 'One angle of a rhombus is 60° and its side is 16 cm. Find the lengths of its two diagonals.\nएक समचतुर्भुज का एक कोण 60° है और भुजा 16 सेमी है। दोनों विकर्णों की लंबाई ज्ञात कीजिए।',
@@ -1038,6 +1113,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_rhombus_q6',
           topicId: 'mens_2d_rhombus',
+          diagramType: 'rhombus',
           examBadge: 'RRB Group D 2025',
           difficulty: 1,
           prompt: 'The sum of the squares of the diagonals of a rhombus is 1600 cm². Find its side.\nएक समचतुर्भुज के विकर्णों के वर्गों का योग 1600 वर्ग सेमी है। इसकी भुजा ज्ञात कीजिए।',
@@ -1048,6 +1124,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_rhombus_q7',
           topicId: 'mens_2d_rhombus',
+          diagramType: 'rhombus',
           examBadge: 'IBPS PO 2025',
           difficulty: 2,
           prompt: 'The diagonals of a rhombus are in the ratio 3 : 4 and its area is 384 cm². Find its perimeter.\nएक समचतुर्भुज के विकर्ण 3 : 4 के अनुपात में हैं और क्षेत्रफल 384 वर्ग सेमी है। इसका परिमाप ज्ञात कीजिए।',
@@ -1058,6 +1135,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_rhombus_q8',
           topicId: 'mens_2d_rhombus',
+          diagramType: 'rhombus',
           examBadge: 'SSC MTS 2025',
           difficulty: 1,
           prompt: 'Find the radius of the circle inscribed in a rhombus with diagonals 12 cm and 16 cm.\n12 सेमी और 16 सेमी विकर्णों वाले समचतुर्भुज के अंदर बने वृत्त की त्रिज्या ज्ञात कीजिए।',
@@ -1068,6 +1146,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_rhombus_q9',
           topicId: 'mens_2d_rhombus',
+          diagramType: 'rhombus',
           examBadge: 'RRB ALP 2025',
           difficulty: 1,
           prompt: 'A rhombus has a perimeter of 148 cm and one diagonal of 70 cm. Find the other diagonal.\nएक समचतुर्भुज का परिमाप 148 सेमी और एक विकर्ण 70 सेमी है। दूसरा विकर्ण ज्ञात कीजिए।',
@@ -1078,6 +1157,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_rhombus_q10',
           topicId: 'mens_2d_rhombus',
+          diagramType: 'rhombus',
           examBadge: 'SSC CGL 2026',
           difficulty: 1,
           prompt: 'If the perimeter of a rhombus is 68 cm and its area is 240 cm², find the sum of its two\ndiagonals.\nयदि एक समचतुर्भुज का परिमाप 68 सेमी और क्षेत्रफल 240 वर्ग सेमी है, तो दोनों विकर्णों की लंबाई का योग ज्ञात कीजिए।',
@@ -1097,7 +1177,7 @@ class Mensuration2DConceptFormulas {
       title: 'Trapezium | समलंब चतुर्भुज (2D Mensuration)',
       subtitle: 'क्षेत्रफल = ½(a + b) × h = Median × h, माध्यिका Median = (a + b)/2',
       formula: 'Area = ½ × (a + b) × h = Median × h  |  Median = (a + b)/2',
-      diagramType: null,
+      diagramType: 'trapezium',
       keyConditions: [
         'Area = ½ × (sum of parallel sides) × perpendicular distance = ½(a + b)h.',
         'Median (मध्यिका): Segment connecting midpoints of non-parallel legs = (a + b) / 2.',
@@ -1121,6 +1201,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_trapezium_q1',
           topicId: 'mens_2d_trapezium',
+          diagramType: 'trapezium',
           examBadge: 'SSC CGL 2025',
           difficulty: 1,
           prompt: 'The parallel sides of a trapezium are 25 cm and 39 cm, and height is 14 cm. Find its area.\nएक समलंब चतुर्भुज की समानांतर भुजाएँ 25 सेमी और 39 सेमी हैं, और ऊँचाई 14 सेमी है। क्षेत्रफल ज्ञात कीजिए।',
@@ -1131,6 +1212,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_trapezium_q2',
           topicId: 'mens_2d_trapezium',
+          diagramType: 'trapezium',
           examBadge: 'SSC CHSL 2025',
           difficulty: 1,
           prompt: 'The area of a trapezium is 480 cm², height is 15 cm, and one parallel side is 20 cm. Find\nthe other parallel side.\nएक समलंब चतुर्भुज का क्षेत्रफल 480 वर्ग सेमी, ऊँचाई 15 सेमी और एक समानांतर भुजा 20 सेमी है। दूसरी समानांतर भुजा\nज्ञात कीजिए।',
@@ -1141,6 +1223,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_trapezium_q3',
           topicId: 'mens_2d_trapezium',
+          diagramType: 'trapezium',
           examBadge: 'RRB NTPC 2025',
           difficulty: 1,
           prompt: 'The parallel sides of an isosceles trapezium are 14 cm and 34 cm, and each non-parallel\nside is 26 cm. Find its area.\nएक समद्विबाहु समलंब चतुर्भुज की समानांतर भुजाएँ 14 सेमी और 34 सेमी हैं, और प्रत्येक असमानांतर भुजा 26 सेमी है।\nक्षेत्रफल ज्ञात कीजिए।',
@@ -1151,6 +1234,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_trapezium_q4',
           topicId: 'mens_2d_trapezium',
+          diagramType: 'trapezium',
           examBadge: 'SSC CPO 2025',
           difficulty: 2,
           prompt: 'The parallel sides of a trapezium are 20 cm and 10 cm, and non-parallel sides are 13 cm\neach. Find its area.\nएक समलंब चतुर्भुज की समानांतर भुजाएँ 20 सेमी और 10 सेमी हैं, और असमानांतर भुजाएँ 13 सेमी प्रत्येक हैं। क्षेत्रफल ज्ञात\nकीजिए।',
@@ -1161,6 +1245,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_trapezium_q5',
           topicId: 'mens_2d_trapezium',
+          diagramType: 'trapezium',
           examBadge: 'SSC CGL Tier-II 2025',
           difficulty: 2,
           prompt: 'The parallel sides of a trapezium are 60 cm and 77 cm, and non-parallel sides are 25 cm\nand 26 cm. Find its area.\nएक समलंब चतुर्भुज की समानांतर भुजाएँ 60 सेमी और 77 सेमी, तथा असमानांतर भुजाएँ 25 सेमी और 26 सेमी हैं। क्षेत्रफल\nज्ञात कीजिए।',
@@ -1171,6 +1256,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_trapezium_q6',
           topicId: 'mens_2d_trapezium',
+          diagramType: 'trapezium',
           examBadge: 'RRB Group D 2025',
           difficulty: 1,
           prompt: 'The parallel sides of a trapezium are in the ratio 3 : 5 and height is 12 cm. If area is 384\ncm2, find the longer parallel side.\nएक समलंब चतुर्भुज की समानांतर भुजाओं का अनुपात 3 : 5 और ऊँचाई 12 सेमी है। यदि क्षेत्रफल 384 वर्ग सेमी है, तो लंबी\nसमानांतर भुजा ज्ञात कीजिए।',
@@ -1181,6 +1267,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_trapezium_q7',
           topicId: 'mens_2d_trapezium',
+          diagramType: 'trapezium',
           examBadge: 'IBPS Clerk 2025',
           difficulty: 1,
           prompt: 'The line joining the midpoints of the non-parallel sides of a trapezium is 22 cm and its\nheight is 15 cm. Find its area.\nएक समलंब चतुर्भुज की असमानांतर भुजाओं के मध्यबिंदुओं को मिलाने वाली रेखा 22 सेमी और ऊँचाई 15 सेमी है। क्षेत्रफल ज्ञात\nकीजिए।',
@@ -1191,6 +1278,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_trapezium_q8',
           topicId: 'mens_2d_trapezium',
+          diagramType: 'trapezium',
           examBadge: 'SSC Selection Post 2025',
           difficulty: 1,
           prompt: 'The perimeter of an isosceles trapezium is 94 cm and its parallel sides are 22 cm and 38\ncm. Find its area.\nएक समद्विबाहु समलंब चतुर्भुज का परिमाप 94 सेमी और समानांतर भुजाएँ 22 सेमी तथा 38 सेमी हैं। इसका क्षेत्रफल ज्ञात\nकीजिए।',
@@ -1201,6 +1289,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_trapezium_q9',
           topicId: 'mens_2d_trapezium',
+          diagramType: 'trapezium',
           examBadge: 'RRB JE 2025',
           difficulty: 2,
           prompt: 'A trapezium field has parallel sides 55 m and 35 m, and height 20 m. Find the cost of\nploughing it at ₹12/m².\nएक समलंब खेत की समानांतर भुजाएँ 55 मी और 35 मी, तथा ऊँचाई 20 मी है। ₹12/मी2 की दर से जुताई की लागत ज्ञात\nकीजिए।',
@@ -1211,6 +1300,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_trapezium_q10',
           topicId: 'mens_2d_trapezium',
+          diagramType: 'trapezium',
           examBadge: 'SSC CGL 2026',
           difficulty: 1,
           prompt: 'In trapezium ABCD (AB || DC), AB = 30 cm, DC = 18 cm. Diagonals intersect at O. Find\nArea(ΔAOB) : Area(ΔCOD).\nसमलंब चतुर्भुज ABCD (AB || DC) में AB = 30 सेमी, DC = 18 सेमी है और विकर्ण O पर काटते हैं। ΔAOB और ΔCOD\nके क्षेत्रफलों का अनुपात ज्ञात कीजिए।',
@@ -1230,7 +1320,7 @@ class Mensuration2DConceptFormulas {
       title: 'Circle | वृत्त (2D Mensuration)',
       subtitle: 'क्षेत्रफल = πr², परिधि = 2πr = πd, स्केल नियम (Scale Rule: r = 7k ⇒ C = 44k, Area = 154k²)',
       formula: 'Area = πr²  |  Circumference = 2πr = πd  |  Scale Rule: r = 7k ⇒ C = 44k, Area = 154k²',
-      diagramType: null,
+      diagramType: 'circle',
       keyConditions: [
         'Area = πr²  |  Circumference C = 2πr = πd (where d = 2r).',
         'Master Scale Rule (7–44–154 Rule): When r = 7, C = 44, Area = 154. If radius is 7k, then C = 44k, Area = 154k².',
@@ -1255,6 +1345,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_circle_q1',
           topicId: 'mens_2d_circle',
+          diagramType: 'circle',
           examBadge: 'SSC CGL 2025',
           difficulty: 1,
           prompt: 'The circumference of a circle is 132 cm. Find its area (π = 22/7).\nएक वृत्त की परिधि 132 सेमी है। इसका क्षेत्रफल ज्ञात कीजिए (π = 22/7)।',
@@ -1265,6 +1356,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_circle_q2',
           topicId: 'mens_2d_circle',
+          diagramType: 'circle',
           examBadge: 'RRB NTPC 2025',
           difficulty: 1,
           prompt: 'How many revolutions will a wheel of diameter 70 cm make to travel 1.1 km (π = 22/7)?\n70 सेमी व्यास वाला पहिया 1.1 किमी की दूरी तय करने में कितने चक्कर लगाएगा (π = 22/7)?',
@@ -1275,6 +1367,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_circle_q3',
           topicId: 'mens_2d_circle',
+          diagramType: 'circle',
           examBadge: 'SSC CHSL 2025',
           difficulty: 1,
           prompt: 'The difference between the circumference and radius of a circle is 74 cm. Find its area (π =\n22/7).\nएक वृत्त की परिधि और त्रिज्या का अंतर 74 सेमी है। वृत्त का क्षेत्रफल ज्ञात कीजिए (π = 22/7)।',
@@ -1285,6 +1378,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_circle_q4',
           topicId: 'mens_2d_circle',
+          diagramType: 'circle',
           examBadge: 'SSC CPO 2025',
           difficulty: 2,
           prompt: 'The sum of areas of two externally touching circles is 153π cm² and distance between\ncentres is 15 cm. Find the larger radius.\nबाह्य स्पर्श करने वाले दो वृत्तों के क्षेत्रफलों का योग 153π वर्ग सेमी और केंद्रों की दूरी 15 सेमी है। बड़े वृत्त की त्रिज्या ज्ञात\nकीजिए।',
@@ -1295,6 +1389,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_circle_q5',
           topicId: 'mens_2d_circle',
+          diagramType: 'circle',
           examBadge: 'IBPS PO 2025',
           difficulty: 2,
           prompt: 'The area of a circle equals the sum of areas of two circles of diameters 10 cm and 24 cm.\nFind its diameter.\nएक वृत्त का क्षेत्रफल 10 सेमी और 24 सेमी व्यास वाले दो वृत्तों के क्षेत्रफलों के योग के बराबर है। इसका व्यास ज्ञात कीजिए।',
@@ -1305,6 +1400,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_circle_q6',
           topicId: 'mens_2d_circle',
+          diagramType: 'circle',
           examBadge: 'RRB Group D 2025',
           difficulty: 1,
           prompt: 'If the radius of a circle is decreased by 30%, by what percentage will its area decrease?\nयदि एक वृत्त की त्रिज्या 30% कम कर दी जाए, तो इसका क्षेत्रफल कितने प्रतिशत कम होगा?',
@@ -1315,6 +1411,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_circle_q7',
           topicId: 'mens_2d_circle',
+          diagramType: 'circle',
           examBadge: 'SSC CGL Tier-II 2025',
           difficulty: 2,
           prompt: 'Three circles of radius 7 cm touch each other externally. Find the area enclosed between\nthem (π = 22/7).\n7 सेमी त्रिज्या वाले तीन वृत्त एक-दूसरे को बाह्य स्पर्श करते हैं। उनके बीच घिरे क्षेत्र का क्षेत्रफल ज्ञात कीजिए (π = 22/7)।',
@@ -1325,6 +1422,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_circle_q8',
           topicId: 'mens_2d_circle',
+          diagramType: 'circle',
           examBadge: 'SSC MTS 2025',
           difficulty: 1,
           prompt: 'The ratio of radii of two circles is 4 : 7. What is the ratio of their circumferences?\nदो वृत्तों की त्रिज्याओं का अनुपात 4 : 7 है। उनकी परिधियों का अनुपात क्या है?',
@@ -1335,6 +1433,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_circle_q9',
           topicId: 'mens_2d_circle',
+          diagramType: 'circle',
           examBadge: 'RRB ALP 2025',
           difficulty: 1,
           prompt: 'A circular wire of radius 42 cm is cut and bent into a square. Find the side of the square (π\n= 22/7).\n42 सेमी त्रिज्या वाले वृत्ताकार तार को काटकर एक वर्ग बनाया जाता है। वर्ग की भुजा ज्ञात कीजिए (π = 22/7)।',
@@ -1345,6 +1444,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_circle_q10',
           topicId: 'mens_2d_circle',
+          diagramType: 'circle',
           examBadge: 'SSC CGL 2026',
           difficulty: 1,
           prompt: 'Four equal circles of maximum size are cut from a square sheet of side 28 cm. Find the\nremaining area (π = 22/7).\n28 सेमी भुजा वाली वर्गाकार शीट से अधिकतम आकार के चार समान वृत्त काटे जाते हैं। शेष क्षेत्रफल ज्ञात कीजिए (π = 22/7)।',
@@ -1364,7 +1464,7 @@ class Mensuration2DConceptFormulas {
       title: 'Semicircle | अर्धवृत्त (2D Mensuration)',
       subtitle: 'क्षेत्रफल = (πr²)/2, परिमाप = πr + 2r = (36/7)r, सबसे बड़ा त्रिभुज = r², सबसे बड़ा वर्ग = (4/5)r²',
       formula: 'Area = ½ πr²  |  Perimeter = πr + 2r = (36/7)r  |  Largest Inscribed Triangle = r²  |  Largest Square = (4/5)r²',
-      diagramType: null,
+      diagramType: 'semicircle',
       keyConditions: [
         'Area = (πr²) / 2 = 77k² (using 7-44-154 scale).',
         'Perimeter = curved arc + diameter = πr + 2r = r(22/7 + 2) = (36/7)r.',
@@ -1389,6 +1489,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_semicircle_q1',
           topicId: 'mens_2d_semicircle',
+          diagramType: 'semicircle',
           examBadge: 'SSC CGL 2025',
           difficulty: 1,
           prompt: 'The perimeter of a semicircular protractor is 108 cm. Find its diameter (π = 22/7).\nएक अर्धवृत्ताकार चाँदे का परिमाप 108 सेमी है। इसका व्यास ज्ञात कीजिए (π = 22/7)।',
@@ -1399,6 +1500,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_semicircle_q2',
           topicId: 'mens_2d_semicircle',
+          diagramType: 'semicircle',
           examBadge: 'SSC CHSL 2025',
           difficulty: 1,
           prompt: 'Find the area of a semicircle whose perimeter is 72 cm (π = 22/7).\nउस अर्धवृत्त का क्षेत्रफल ज्ञात कीजिए जिसका परिमाप 72 सेमी है (π = 22/7)।',
@@ -1409,6 +1511,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_semicircle_q3',
           topicId: 'mens_2d_semicircle',
+          diagramType: 'semicircle',
           examBadge: 'RRB NTPC 2025',
           difficulty: 1,
           prompt: 'What is the area of the largest triangle inscribed in a semicircle of radius 14 cm?\n14 सेमी त्रिज्या वाले अर्धवृत्त के अंदर बने सबसे बड़े त्रिभुज का क्षेत्रफल क्या है?',
@@ -1419,6 +1522,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_semicircle_q4',
           topicId: 'mens_2d_semicircle',
+          diagramType: 'semicircle',
           examBadge: 'SSC CPO 2025',
           difficulty: 2,
           prompt: 'The area of a semicircular park is 1925 m². Find the cost of fencing it at ₹15/m (π = 22/7).\nएक अर्धवृत्ताकार पार्क का क्षेत्रफल 1925 वर्ग मीटर है। ₹15/मीटर की दर से बाड़ लगाने की लागत ज्ञात कीजिए (π = 22/7)।',
@@ -1429,6 +1533,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_semicircle_q5',
           topicId: 'mens_2d_semicircle',
+          diagramType: 'semicircle',
           examBadge: 'SSC CGL Tier-II 2025',
           difficulty: 2,
           prompt: 'What is the area of the largest square that can be inscribed in a semicircle of radius r?\nr त्रिज्या वाले अर्धवृत्त के अंदर बनाए जा सकने वाले सबसे बड़े वर्ग का क्षेत्रफल क्या है?',
@@ -1439,6 +1544,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_semicircle_q6',
           topicId: 'mens_2d_semicircle',
+          diagramType: 'semicircle',
           examBadge: 'RRB Group D 2025',
           difficulty: 1,
           prompt: 'The radius of a semicircular window is 28 cm. Find its perimeter (π = 22/7).\nएक अर्धवृत्ताकार खिड़की की त्रिज्या 28 सेमी है। इसका परिमाप ज्ञात कीजिए (π = 22/7)।',
@@ -1449,6 +1555,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_semicircle_q7',
           topicId: 'mens_2d_semicircle',
+          diagramType: 'semicircle',
           examBadge: 'IBPS Clerk 2025',
           difficulty: 1,
           prompt: 'A wire forms a semicircle of radius 21 cm. If rebent into an equilateral triangle, find its\nside (π = 22/7).\nएक तार 21 सेमी त्रिज्या का अर्धवृत्त बनाता है। इसे समबाहु त्रिभुज में मोड़ने पर उसकी भुजा ज्ञात कीजिए (π = 22/7)।',
@@ -1459,6 +1566,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_semicircle_q8',
           topicId: 'mens_2d_semicircle',
+          diagramType: 'semicircle',
           examBadge: 'SSC Selection Post 2025',
           difficulty: 1,
           prompt: 'Find the ratio of the perimeter of a circle to the perimeter of a semicircle of the same\nradius (π = 22/7).\nसमान त्रिज्या वाले वृत्त की परिधि और अर्धवृत्त के परिमाप का अनुपात ज्ञात कीजिए (π = 22/7)।',
@@ -1469,6 +1577,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_semicircle_q9',
           topicId: 'mens_2d_semicircle',
+          diagramType: 'semicircle',
           examBadge: 'RRB JE 2025',
           difficulty: 2,
           prompt: 'Three semicircles of diameter 7 cm are drawn outwards on the sides of an equilateral\ntriangle of side 7 cm. Find the total curved boundary (π = 22/7).\n7 सेमी भुजा वाले समबाहु त्रिभुज की तीनों भुजाओं पर 7 सेमी व्यास के तीन अर्धवृत्त बाहर की ओर खींचे गए हैं। कुल वक्र\nपरिसीमा ज्ञात कीजिए (π = 22/7)।',
@@ -1479,6 +1588,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_semicircle_q10',
           topicId: 'mens_2d_semicircle',
+          diagramType: 'semicircle',
           examBadge: 'SSC CGL 2026',
           difficulty: 1,
           prompt: 'A right triangle has legs 6 cm and 8 cm. Semicircles are drawn on all three sides as\ndiameters. Find the sum of their areas (π = 3.14).\nएक समकोण त्रिभुज की भुजाएँ 6 सेमी और 8 सेमी हैं। तीनों भुजाओं पर अर्धवृत्त खींचे गए हैं। उनके क्षेत्रफलों का योग ज्ञात\nकीजिए (π = 3.14)।',
@@ -1498,7 +1608,7 @@ class Mensuration2DConceptFormulas {
       title: 'Circular Ring & Shaded Regions | वृत्ताकार वलय एवं छायांकित भाग',
       subtitle: 'वलय क्षेत्रफल = π(R² − r²) = π(R + r)(R − r), चौड़ाई w = R − r, पत्ती का क्षेत्रफल = (4/7)a²',
       formula: 'Ring Area = π(R² − r²) = π(R + r)(R − r)  |  Leaf Area in Square = (4/7)a²',
-      diagramType: null,
+      diagramType: 'circular_ring',
       keyConditions: [
         'Ring Area = π(R² − r²) = π(R + r)(R − r).',
         'Track / Ring width w = R − r.',
@@ -1525,6 +1635,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_circular_ring_q1',
           topicId: 'mens_2d_circular_ring',
+          diagramType: 'circular_ring',
           examBadge: 'SSC CGL 2025',
           difficulty: 1,
           prompt: 'The outer and inner radii of a circular path are 21 m and 14 m. Find the area of the path (π\n= 22/7).\nएक वृत्ताकार पथ की बाहरी और आंतरिक त्रिज्याएँ 21 मीटर और 14 मीटर हैं। पथ का क्षेत्रफल ज्ञात कीजिए (π = 22/7)।',
@@ -1535,6 +1646,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_circular_ring_q2',
           topicId: 'mens_2d_circular_ring',
+          diagramType: 'circular_ring',
           examBadge: 'SSC CHSL 2025',
           difficulty: 1,
           prompt: 'The circumferences of two concentric circles are 176 cm and 132 cm. Find the width of the\nring (π = 22/7).\nदो संकेंद्रित वृत्तों की परिधियाँ 176 सेमी और 132 सेमी हैं। वलय की चौड़ाई ज्ञात कीजिए (π = 22/7)।',
@@ -1545,6 +1657,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_circular_ring_q3',
           topicId: 'mens_2d_circular_ring',
+          diagramType: 'circular_ring',
           examBadge: 'RRB NTPC 2025',
           difficulty: 1,
           prompt: 'A circular park of radius 35 m has a 7 m wide road outside it. Find the cost of paving the\nroad at ₹20/m² (π = 22/7).\n35 मीटर त्रिज्या वाले वृत्ताकार पार्क के बाहर 7 मीटर चौड़ी सड़क है। ₹20/मी2 की दर से सड़क पक्की करने की लागत ज्ञात\nकीजिए (π = 22/7)।',
@@ -1555,6 +1668,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_circular_ring_q4',
           topicId: 'mens_2d_circular_ring',
+          diagramType: 'circular_ring',
           examBadge: 'SSC CPO 2025',
           difficulty: 2,
           prompt: 'The area of a circular ring is 308 cm². If the inner radius is 7 cm, find the outer radius (π =\n22/7).\nएक वृत्ताकार वलय का क्षेत्रफल 308 वर्ग सेमी है। यदि आंतरिक त्रिज्या 7 सेमी है, तो बाहरी त्रिज्या ज्ञात कीजिए (π = 22/7)।',
@@ -1565,6 +1679,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_circular_ring_q5',
           topicId: 'mens_2d_circular_ring',
+          diagramType: 'circular_ring',
           examBadge: 'SSC CGL Tier-II 2025',
           difficulty: 2,
           prompt: 'A chord of length 24 cm of the larger of two concentric circles touches the smaller circle.\nFind the area of the ring.\nदो संकेंद्रित वृत्तों में बड़े वृत्त की 24 सेमी लंबी जीवा छोटे वृत्त को स्पर्श करती है। वलय का क्षेत्रफल ज्ञात कीजिए।',
@@ -1575,6 +1690,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_circular_ring_q6',
           topicId: 'mens_2d_circular_ring',
+          diagramType: 'circular_ring',
           examBadge: 'RRB Group D 2025',
           difficulty: 1,
           prompt: 'Four horses are tied at the 4 corners of a square field of side 28 m with 14 m ropes. Find\nthe ungrazed area (π = 22/7).\n28 मीटर भुजा वाले वर्गाकार मैदान के 4 कोनों पर 14 मीटर लंबी रस्सियों से चार घोड़े बँधे हैं। बिना चरा हुआ क्षेत्रफल ज्ञात\nकीजिए (π = 22/7)।',
@@ -1585,6 +1701,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_circular_ring_q7',
           topicId: 'mens_2d_circular_ring',
+          diagramType: 'circular_ring',
           examBadge: 'IBPS PO 2025',
           difficulty: 2,
           prompt: 'The ratio of outer and inner perimeters of a circular path is 23 : 22. If the path is 5 m wide,\nfind the inner diameter.\nएक वृत्ताकार पथ के बाहरी और आंतरिक परिमापों का अनुपात 23 : 22 है। यदि पथ 5 मीटर चौड़ा है, तो आंतरिक व्यास ज्ञात\nकीजिए।',
@@ -1595,6 +1712,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_circular_ring_q8',
           topicId: 'mens_2d_circular_ring',
+          diagramType: 'circular_ring',
           examBadge: 'SSC MTS 2025',
           difficulty: 1,
           prompt: 'Find the area of the shaded region between a square of side 14 cm and its inscribed circle\n(π = 22/7).\n14 सेमी भुजा वाले वर्ग और उसके अंतःवृत्त के बीच छायांकित भाग का क्षेत्रफल ज्ञात कीजिए (π = 22/7)।',
@@ -1605,6 +1723,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_circular_ring_q9',
           topicId: 'mens_2d_circular_ring',
+          diagramType: 'circular_ring',
           examBadge: 'RRB ALP 2025',
           difficulty: 1,
           prompt: 'Three cows are tied at the three vertices of a triangular field with 7 m ropes. Find the\ntotal area grazed (π = 22/7).\nएक त्रिभुजाकार मैदान के तीनों शीर्षों पर 7 मीटर लंबी रस्सियों से तीन गायें बँधी हैं। चरा गया कुल क्षेत्रफल ज्ञात कीजिए (π =\n22/7)।',
@@ -1615,6 +1734,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_circular_ring_q10',
           topicId: 'mens_2d_circular_ring',
+          diagramType: 'circular_ring',
           examBadge: 'SSC CGL 2026',
           difficulty: 1,
           prompt: 'Find the area of the leaf-shaped shaded region formed by two quadrants of radius 14 cm\ninside a square of side 14 cm (π = 22/7).\n14 सेमी भुजा वाले वर्ग के अंदर 14 सेमी त्रिज्या के दो चतुर्थांशों द्वारा बने पत्ती के आकार के छायांकित भाग का क्षेत्रफल ज्ञात\nकीजिए (π = 22/7)।',
@@ -1634,7 +1754,7 @@ class Mensuration2DConceptFormulas {
       title: 'Sector & Segment of a Circle | त्रिज्यखंड एवं वृत्तखंड',
       subtitle: 'चाप l = (θ/360°) × 2πr, त्रिज्यखंड क्षेत्रफल = (θ/360°) × πr² = ½ l r, वृत्तखंड = Sector − ½ r² sin θ',
       formula: 'Arc l = (θ/360°) × 2πr  |  Sector Area = (θ/360°) × πr² = ½ × l × r  |  Segment Area = Sector − ½ r² sin θ',
-      diagramType: null,
+      diagramType: 'sector_segment',
       keyConditions: [
         'Arc Length l = (θ / 360°) × 2πr.',
         'Sector Area = (θ / 360°) × πr² = ½ × l × r (Analogous to triangle ½ × base × height).',
@@ -1660,6 +1780,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_sector_segment_q1',
           topicId: 'mens_2d_sector_segment',
+          diagramType: 'sector_segment',
           examBadge: 'SSC CGL 2025',
           difficulty: 1,
           prompt: 'Find the area of a sector of a circle with radius 21 cm and central angle 120° (π = 22/7).\n21 सेमी त्रिज्या और 120° केंद्रीय कोण वाले त्रिज्यखंड का क्षेत्रफल ज्ञात कीजिए (π = 22/7)।',
@@ -1670,6 +1791,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_sector_segment_q2',
           topicId: 'mens_2d_sector_segment',
+          diagramType: 'sector_segment',
           examBadge: 'SSC CHSL 2025',
           difficulty: 1,
           prompt: 'The arc length of a circle of radius 14 cm is 22 cm. Find the area of the corresponding\nsector.\n14 सेमी त्रिज्या वाले वृत्त के चाप की लंबाई 22 सेमी है। संगत त्रिज्यखंड का क्षेत्रफल ज्ञात कीजिए।',
@@ -1680,6 +1802,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_sector_segment_q3',
           topicId: 'mens_2d_sector_segment',
+          diagramType: 'sector_segment',
           examBadge: 'RRB NTPC 2025',
           difficulty: 1,
           prompt: 'The minute hand of a clock is 14 cm long. Find the area swept by it in 15 minutes (π =\n22/7).\nएक घड़ी की मिनट की सुई 14 सेमी लंबी है। 15 मिनट में इसके द्वारा तय क्षेत्रफल ज्ञात कीजिए (π = 22/7)।',
@@ -1690,6 +1813,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_sector_segment_q4',
           topicId: 'mens_2d_sector_segment',
+          diagramType: 'sector_segment',
           examBadge: 'SSC CPO 2025',
           difficulty: 2,
           prompt: 'Find the perimeter of a sector of radius 10.5 cm and central angle 60° (π = 22/7).\n10.5 सेमी त्रिज्या और 60° केंद्रीय कोण वाले त्रिज्यखंड का परिमाप ज्ञात कीजिए (π = 22/7)।',
@@ -1700,6 +1824,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_sector_segment_q5',
           topicId: 'mens_2d_sector_segment',
+          diagramType: 'sector_segment',
           examBadge: 'SSC CGL Tier-II 2025',
           difficulty: 2,
           prompt: 'A chord of a circle of radius 14 cm subtends 90° at the centre. Find the area of the minor\nsegment (π = 22/7).\n14 सेमी त्रिज्या वाले वृत्त की जीवा केंद्र पर 90° का कोण बनाती है। लघु वृत्तखंड का क्षेत्रफल ज्ञात कीजिए (π = 22/7)।',
@@ -1710,6 +1835,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_sector_segment_q6',
           topicId: 'mens_2d_sector_segment',
+          diagramType: 'sector_segment',
           examBadge: 'RRB Group D 2025',
           difficulty: 1,
           prompt: 'The area of a sector is 154 cm² and radius is 21 cm. Find its central angle (π = 22/7).\nएक त्रिज्यखंड का क्षेत्रफल 154 वर्ग सेमी और त्रिज्या 21 सेमी है। इसका केंद्रीय कोण ज्ञात कीजिए (π = 22/7)।',
@@ -1720,6 +1846,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_sector_segment_q7',
           topicId: 'mens_2d_sector_segment',
+          diagramType: 'sector_segment',
           examBadge: 'IBPS PO 2025',
           difficulty: 2,
           prompt: 'Two non-overlapping car wipers each of length 21 cm sweep through 120°. Find the total\narea cleaned (π = 22/7).\n21 सेमी लंबाई के दो गैर-ओवरलैपिंग कार वाइपर 120° के कोण पर घूमते हैं। साफ किया गया कुल क्षेत्रफल ज्ञात कीजिए (π =\n22/7)।',
@@ -1730,6 +1857,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_sector_segment_q8',
           topicId: 'mens_2d_sector_segment',
+          diagramType: 'sector_segment',
           examBadge: 'SSC MTS 2025',
           difficulty: 1,
           prompt: 'The perimeter of a sector of radius 5.6 cm is 27.2 cm. Find its area.\n5.6 सेमी त्रिज्या वाले त्रिज्यखंड का परिमाप 27.2 सेमी है। इसका क्षेत्रफल ज्ञात कीजिए।',
@@ -1740,6 +1868,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_sector_segment_q9',
           topicId: 'mens_2d_sector_segment',
+          diagramType: 'sector_segment',
           examBadge: 'RRB ALP 2025',
           difficulty: 1,
           prompt: 'A sector of angle 120° is cut from a circle of radius 21 cm and rolled into a cone. Find the\ncone\'s base radius.\n21 सेमी त्रिज्या वाले वृत्त से 120° का त्रिज्यखंड काटकर शंकु बनाया जाता है। शंकु के आधार की त्रिज्या ज्ञात कीजिए।',
@@ -1750,6 +1879,7 @@ class Mensuration2DConceptFormulas {
         QuestionModel(
           id: 'mens_2d_sector_segment_q10',
           topicId: 'mens_2d_sector_segment',
+          diagramType: 'sector_segment',
           examBadge: 'SSC CGL 2026',
           difficulty: 1,
           prompt: 'Find the area of the minor segment of a circle of radius 21 cm if the chord subtends 60° at\nthe centre (π = 22/7, √3 = 1.73).\n21 सेमी त्रिज्या वाले वृत्त के लघु वृत्तखंड का क्षेत्रफल ज्ञात कीजिए यदि जीवा केंद्र पर 60° का कोण बनाती है (π = 22/7, √3 =\n1.73)।',

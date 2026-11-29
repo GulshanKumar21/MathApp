@@ -667,6 +667,38 @@ class _PracticeQuizScreenState extends State<PracticeQuizScreen> {
     });
   }
 
+  String? _lookupDiagramForTopic(String? topicId) {
+    if (topicId == null) return null;
+    final tid = topicId.toLowerCase();
+    if (tid.contains('rectangle')) return 'rectangle';
+    if (tid.contains('square')) return 'square';
+    if (tid.contains('scalene_triangle')) return 'scalene_triangle';
+    if (tid.contains('equilateral')) return 'equilateral_triangle';
+    if (tid.contains('right_triangle')) return 'right_triangle';
+    if (tid.contains('isosceles')) return 'isosceles_triangle';
+    if (tid.contains('parallelogram')) return 'parallelogram';
+    if (tid.contains('rhombus')) return 'rhombus';
+    if (tid.contains('trapezium')) return 'trapezium';
+    if (tid.contains('semicircle')) return 'semicircle';
+    if (tid.contains('circular_ring')) return 'circular_ring';
+    if (tid.contains('sector_segment')) return 'sector_segment';
+    if (tid.contains('circle')) return 'circle';
+    if (tid.contains('cube') && !tid.contains('cuboid')) return 'cube_3d';
+    if (tid.contains('cuboid')) return 'cuboid_3d';
+    if (tid.contains('hollow_cylinder')) return 'hollow_cylinder_3d';
+    if (tid.contains('cylinder')) return 'cylinder_3d';
+    if (tid.contains('cone')) return 'cone_3d';
+    if (tid.contains('frustum')) return 'frustum';
+    if (tid.contains('hemispherical_bowl')) return 'hemisphere_bowl_3d';
+    if (tid.contains('hemisphere')) return 'hemisphere_3d';
+    if (tid.contains('hollow_sphere')) return 'spherical_shell_3d';
+    if (tid.contains('sphere')) return 'sphere_3d';
+    if (tid.contains('prism')) return 'prism_3d';
+    if (tid.contains('pyramid')) return 'pyramid_3d';
+    if (tid.contains('height_distance')) return 'height_distance';
+    return null;
+  }
+
   void _useFiftyFifty() {
     if (_fiftyFiftyRemaining <= 0 || _isAnswered) return;
     final currentQ = _questions[_currentIndex];
@@ -1699,18 +1731,20 @@ class _PracticeQuizScreenState extends State<PracticeQuizScreen> {
                         ),
                       ),
                     ],
-                    if (currentQ.diagramType != null && currentQ.diagramType != 'none') ...[
-                      ClipRRect(
+                    Builder(builder: (context) {
+                      final qDiagram = currentQ.diagramType ?? _lookupDiagramForTopic(currentQ.topicId);
+                      if (qDiagram == null || qDiagram == 'none') return const SizedBox.shrink();
+                      return ClipRRect(
                         borderRadius: BorderRadius.circular(12),
                         child: ConceptGeometryVisualizer(
-                          diagramType: currentQ.diagramType,
+                          diagramType: qDiagram,
                           themeColor: const Color(0xFF06B6D4),
                           height: 140,
                           showControls: true,
                           margin: const EdgeInsets.only(bottom: 12),
                         ),
-                      ),
-                    ],
+                      );
+                    }),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [

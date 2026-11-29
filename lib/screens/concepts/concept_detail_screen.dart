@@ -485,12 +485,12 @@ class _ConceptDetailScreenState extends State<ConceptDetailScreen> {
                     ),
                     const SizedBox(height: 10),
                     _buildFormattedQuestionPrompt(q.prompt, color),
-                    if (_revealedFigures.contains(q.id) && q.diagramType != null) ...[
+                    if (_revealedFigures.contains(q.id) && (q.diagramType ?? widget.formula.diagramType) != null && (q.diagramType ?? widget.formula.diagramType) != 'none') ...[
                       const SizedBox(height: 10),
                       ClipRRect(
                         borderRadius: BorderRadius.circular(12),
                         child: ConceptGeometryVisualizer(
-                          diagramType: q.diagramType,
+                          diagramType: q.diagramType ?? widget.formula.diagramType,
                           themeColor: color,
                           height: 135,
                           showControls: true,
@@ -585,7 +585,7 @@ class _ConceptDetailScreenState extends State<ConceptDetailScreen> {
                     // Actions: Show Figure & Toggle Shortcut Solution
                     Row(
                       children: [
-                        if (q.diagramType != null) ...[
+                        if ((q.diagramType ?? widget.formula.diagramType) != null && (q.diagramType ?? widget.formula.diagramType) != 'none') ...[
                           InkWell(
                             onTap: () {
                               setState(() {
