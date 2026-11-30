@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
@@ -346,7 +347,7 @@ void main() {
     // Simulate notification 7010 currently visible in Android status bar
     fakeActiveNotifications.add({
       'id': 7010,
-      'title': '⚡ PrepVanta Recall • Day 1: 170 ÷ 5 = ?',
+      'title': '170 ÷ 5 = ? • Day 1',
       'channelId': 'prepvanta_recall_v2',
     });
 
@@ -425,5 +426,62 @@ void main() {
     expect(prefs.getInt('recall_queue_session_total'), 0);
     expect(prefs.getInt('recall_queue_session_solved'), 0);
     expect(prefs.getString('currently_displayed_recall_formula'), isNull);
+  });
+
+  test('Tablet-safe notification styling: question-first title, monochrome icon, no colorized/FLAG_NO_CLEAR, compact Day 2+ buttons', () async {
+    expect(
+      File('android/app/src/main/res/drawable/ic_stat_prepvanta.xml').existsSync(),
+      isTrue,
+    );
+
+    final prefs = await SharedPreferences.getInstance();
+    final svc = NotificationService();
+
+    // 1. Day 1 recall card
+    recordedCalls.clear();
+    await svc.scheduleCalculationMistakeReminder(
+      prompt: '170 ÷ 5 = ?',
+      correctAnswer: '34',
+      userAnswer: '24',
+      postImmediately: true,
+    );
+
+    final day1Call = recordedCalls.lastWhere((c) => c.method == 'show');
+    expect(day1Call.title, startsWith('170 ÷ 5 = ?'));
+    final day1Spec = Map<dynamic, dynamic>.from(
+      day1Call.rawArgs['platformSpecifics'] as Map,
+    );
+    expect(day1Spec['icon'], 'ic_stat_prepvanta');
+    expect(day1Spec['colorized'], isNot(isTrue));
+    expect(day1Spec['additionalFlags'], isNull);
+
+    // 2. Day 2+ active retrieval card (stage 4, original mistake > 24h ago)
+    fakeActiveNotifications.clear();
+    await prefs.setInt('repetition_stage_170 ÷ 5', 4);
+    await prefs.setString(
+      'recall_original_at_170 ÷ 5',
+      DateTime.now().subtract(const Duration(hours: 30)).toIso8601String(),
+    );
+    await prefs.setString(
+      'recall_due_at_170 ÷ 5',
+      DateTime.now().add(const Duration(minutes: 20)).toIso8601String(),
+    );
+    recordedCalls.clear();
+    await svc.rescheduleAllPendingMistakeAlarms();
+
+    final day2Call = recordedCalls.lastWhere((c) => c.method == 'zonedSchedule');
+    expect(day2Call.id, 7010);
+    expect(day2Call.title, startsWith('170 ÷ 5 = ?'));
+    expect(day2Call.title, contains('Day 2'));
+    final day2Spec = Map<dynamic, dynamic>.from(
+      day2Call.rawArgs['platformSpecifics'] as Map,
+    );
+    expect(day2Spec['icon'], 'ic_stat_prepvanta');
+    expect(day2Spec['colorized'], isNot(isTrue));
+    expect(day2Spec['additionalFlags'], isNull);
+    final actions = (day2Spec['actions'] as List)
+        .map((a) => Map<dynamic, dynamic>.from(a as Map)['title'] as String)
+        .toList();
+    expect(actions, ['Type Answer', 'Snooze 30m', 'Solve in App']);
   });
 }

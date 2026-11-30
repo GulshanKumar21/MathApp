@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Graduation cap mortarboard -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M12,3 L20.5,7 L12,11 L3.5,7 Z" />
+    <!-- Graduation cap band and tassel -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M7.5,9.6 L7.5,12 C9,13.1 10.5,13.5 12,13.5 C13.5,13.5 15,13.1 16.5,12 L16.5,9.6 L12,11.7 Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M5,7.8 L5,11.8 C4.6,12.1 4.7,12.8 5.3,12.8 C5.9,12.8 6,12.1 5.6,11.8 L5.6,8.1 Z" />
+    <!-- Open book outline -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="1.6"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M12,15.4 C9.8,14 7,13.8 4.2,14.3 L4.2,19.4 C7,19 9.8,19.4 12,20.8 C14.2,19.4 17,19 19.8,19.4 L19.8,14.3 C17,13.8 14.2,14 12,15.4 Z M12,15.4 L12,20.8" />
+</vector>

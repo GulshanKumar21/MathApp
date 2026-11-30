@@ -2,7 +2,6 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:math';
-import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -209,7 +208,7 @@ class NotificationService {
     if (_isInitialized) return;
     _ensureTimezones();
 
-    const androidInit = AndroidInitializationSettings('@mipmap/ic_launcher');
+    const androidInit = AndroidInitializationSettings('ic_stat_prepvanta');
     const darwinInit = DarwinInitializationSettings(
       requestAlertPermission: true,
       requestBadgePermission: true,
@@ -275,7 +274,7 @@ class NotificationService {
     if (_isInitialized) return;
     _ensureTimezones();
     const initSettings = InitializationSettings(
-      android: AndroidInitializationSettings('@mipmap/ic_launcher'),
+      android: AndroidInitializationSettings('ic_stat_prepvanta'),
     );
     await _plugin.initialize(settings: initSettings);
     _isInitialized = true;
@@ -919,69 +918,85 @@ class NotificationService {
 
   // ─────────────────────────────── STICKY RECALL ───────────────────────────
 
-  Future<void> _showStickyRecallNotification({
-    int? id,
+  /// Builds consistent, tablet- and phone-friendly recall notification content.
+  /// Puts the question first so narrow tablet split-shades and MIUI cards never clip it,
+  /// avoids `colorized: true` (broken contrast on some OEM tablets) and raw `additionalFlags`.
+  Future<
+      ({
+        String title,
+        String body,
+        String payload,
+        NotificationDetails details
+      })> _buildRecallNotificationSpec({
     required String formula,
     required String correctAnswer,
     bool silent = false,
     String prefix = '',
     String? rawOptions,
   }) async {
-    if (!_isInitialized) await init();
-
     final prefs = await SharedPreferences.getInstance();
     final stage = prefs.getInt('$_kRepStagePrefix$formula') ?? 1;
     final originalStr = prefs.getString('$_kRecallOriginalPrefix$formula');
-    final originalTime = originalStr != null ? DateTime.tryParse(originalStr) : null;
+    final originalTime =
+        originalStr != null ? DateTime.tryParse(originalStr) : null;
     final now = DateTime.now();
     // Day 1: Stage 1 (1h), Stage 2 (5h), Stage 3 (9h) or any recall within 24h of mistake
-    final bool isDay1 = stage <= 3 || (originalTime != null && now.difference(originalTime).inHours < 24);
+    final bool isDay1 = stage <= 3 ||
+        (originalTime != null && now.difference(originalTime).inHours < 24);
     final int dayNumber = isDay1
         ? 1
-        : (stage == 4 ? 2 : (stage == 5 ? 7 : (stage == 6 ? 15 : (stage == 7 ? 30 : 60))));
+        : (stage == 4
+            ? 2
+            : (stage == 5
+                ? 7
+                : (stage == 6 ? 15 : (stage == 7 ? 30 : 60))));
 
     // Queue position counter ([1/13] -> [2/13] -> ... -> [13/13])
     final queue = prefs.getStringList(_kPendingQueue) ?? [];
     final queueInfo = formatQueueBadge(prefs, queue);
 
-    final targetId = id ?? _kActiveRecallNotificationId;
+    final trimmedFormula = formula.trim();
+    final questionLine =
+        trimmedFormula.endsWith('?') || trimmedFormula.contains('=')
+            ? trimmedFormula
+            : '$trimmedFormula = ?';
 
     final payload = jsonEncode({
       'type': 'recall',
       'formula': formula,
       'correctAnswer': correctAnswer,
       'stage': stage,
-      'rawOptions': rawOptions ?? '',
+      if (rawOptions != null && rawOptions.isNotEmpty) 'rawOptions': rawOptions,
     });
 
-    List<AndroidNotificationAction> actions;
-    String titleText;
-    String bodyText;
+    final List<AndroidNotificationAction> actions;
+    final String titleText;
+    final String bodyText;
+    final String expandedBody;
 
     if (isDay1) {
-      // 🎯 Day 1: ONLY OPTIONS (3 wide buttons, immediate response)
+      // Day 1: ONLY 3 Option buttons for instant recall
       final options = _generateSmartOptions(formula, correctAnswer, rawOptions);
       final letters = ['(A)', '(B)', '(C)'];
-      actions = [];
-      for (int i = 0; i < options.length && i < 3; i++) {
-        final opt = options[i];
-        actions.add(
+      actions = [
+        for (int i = 0; i < options.length && i < 3; i++)
           AndroidNotificationAction(
-            'OPT_$opt',
-            '${letters[i]} $opt',
+            'OPT_${options[i]}',
+            '${letters[i]} ${options[i]}',
             showsUserInterface: false,
             cancelNotification: false,
           ),
-        );
-      }
-      titleText = '$prefix⚡ PrepVanta Recall • Day 1$queueInfo: $formula = ?';
-      bodyText = 'Tap an option button below to verify:';
+      ];
+      titleText = '$prefix$questionLine • Day 1$queueInfo';
+      bodyText = 'Tap (A), (B), or (C) below to answer';
+      expandedBody =
+          '$questionLine\nDay 1 Spaced Recall$queueInfo — tap an option below.';
     } else {
-      // 🧠 Day 2+: ONLY TYPE ANSWER (No options, pure active recall from memory)
-      actions = <AndroidNotificationAction>[
-        const AndroidNotificationAction(
+      // Day 2+: Type Answer + Snooze 30m + Solve in App (compact labels fit narrow tablet shades)
+      actions = const <AndroidNotificationAction>[
+        AndroidNotificationAction(
           'SUBMIT_ANSWER',
-          '✏️ Type Answer',
+          'Type Answer',
           showsUserInterface: false,
           cancelNotification: false,
           allowGeneratedReplies: false,
@@ -992,69 +1007,89 @@ class NotificationService {
             ),
           ],
         ),
-        const AndroidNotificationAction(
+        AndroidNotificationAction(
           'SNOOZE_30',
-          '⏱️ Snooze 30m',
+          'Snooze 30m',
           showsUserInterface: false,
           cancelNotification: false,
         ),
-        const AndroidNotificationAction(
+        AndroidNotificationAction(
           'OPEN_APP',
-          '📖 Solve in App',
+          'Solve in App',
           showsUserInterface: true,
           cancelNotification: false,
         ),
       ];
-      titleText = '$prefix🧠 Active Retrieval • Day $dayNumber$queueInfo: $formula = ?';
-      bodyText = 'No options! Retrieve from memory & tap "Type Answer":';
+      titleText = '$prefix$questionLine • Day $dayNumber$queueInfo';
+      bodyText = 'Recall from memory — tap Type Answer';
+      expandedBody =
+          '$questionLine\nDay $dayNumber Active Recall$queueInfo — type your answer from memory.';
     }
 
     final bigTextStyle = BigTextStyleInformation(
-      isDay1
-          ? '📐 $formula = ?\n\n'
-              '⚡ Day 1 Spaced Recall$queueInfo\n'
-              'Tap the correct option button below to verify your answer:'
-          : '📐 $formula = ?\n\n'
-              '🧠 Pure Active Recall (Day $dayNumber)$queueInfo\n'
-              'No options given! Retrieve the answer from memory and tap "Type Answer" below.',
-      contentTitle: isDay1
-          ? '$prefix⚡ PrepVanta Recall • Day 1$queueInfo'
-          : '$prefix🧠 Active Retrieval • Day $dayNumber$queueInfo',
-      summaryText: isDay1 ? 'Flash Drill • Day 1' : 'Pure Memory • Day $dayNumber',
+      expandedBody,
+      contentTitle: titleText,
     );
 
     final androidDetails = AndroidNotificationDetails(
       _kRecallChannel,
       'Spaced Recall & Revision',
-      channelDescription: 'PrepVanta spaced revision reminders and active recall',
+      channelDescription:
+          'PrepVanta spaced revision reminders and active recall',
+      icon: 'ic_stat_prepvanta',
       importance: Importance.max,
       priority: Priority.max,
       ongoing: true,
       autoCancel: false,
-      additionalFlags: Int32List.fromList([34]),
       category: AndroidNotificationCategory.reminder,
       visibility: NotificationVisibility.public,
       dismissIsolate: NotificationDismissedIsolate.background,
       color: const Color(0xFF6C5CE7),
-      colorized: true,
       ledColor: const Color(0xFF6C5CE7),
       ledOnMs: 1000,
       ledOffMs: 500,
       enableLights: true,
       playSound: !silent,
       enableVibration: !silent,
-      ticker: 'PrepVanta Spaced Recall',
+      ticker: 'PrepVanta Recall',
       styleInformation: bigTextStyle,
-      subText: isDay1 ? 'Flash Drill • Day 1' : 'Pure Memory • Day $dayNumber',
+      subText: isDay1 ? 'Flash Drill' : 'Memory Recall',
       actions: actions,
+    );
+
+    return (
+      title: titleText,
+      body: bodyText,
+      payload: payload,
+      details: NotificationDetails(android: androidDetails),
+    );
+  }
+
+  Future<void> _showStickyRecallNotification({
+    int? id,
+    required String formula,
+    required String correctAnswer,
+    bool silent = false,
+    String prefix = '',
+    String? rawOptions,
+  }) async {
+    if (!_isInitialized) await init();
+
+    final targetId = id ?? _kActiveRecallNotificationId;
+    final spec = await _buildRecallNotificationSpec(
+      formula: formula,
+      correctAnswer: correctAnswer,
+      silent: silent,
+      prefix: prefix,
+      rawOptions: rawOptions,
     );
 
     await _plugin.show(
       id: targetId,
-      title: titleText,
-      body: bodyText,
-      notificationDetails: NotificationDetails(android: androidDetails),
-      payload: payload,
+      title: spec.title,
+      body: spec.body,
+      notificationDetails: spec.details,
+      payload: spec.payload,
     );
   }
 
@@ -1126,30 +1161,31 @@ class NotificationService {
       final stage = prefs.getInt('$_kRepStagePrefix$formula') ?? 1;
 
       // Instant status bar confirmation feedback
-      await _plugin.show(
-        id: targetId,
-        title: '🎉 Correct: $formula = $correctAnswer',
-        body: 'Stage $stage complete. Advancing recall schedule.',
-        notificationDetails: NotificationDetails(
-          android: AndroidNotificationDetails(
-            _kRecallChannel,
-            'Spaced Recall & Revision',
-            importance: Importance.high,
-            priority: Priority.high,
-            ongoing: false,
-            autoCancel: true,
-            timeoutAfter: 3500,
-            color: const Color(0xFF10B981),
-            subText: 'Verified ✅',
-            styleInformation: BigTextStyleInformation(
-              '📐 Formula: $formula = $correctAnswer\n\n'
-              '✅ Verified! Your answer has been confirmed and advanced to the next spaced interval.',
-              contentTitle: '🎉 Correct: $formula = $correctAnswer',
-              summaryText: 'Verified ✅',
+      try {
+        await _plugin.show(
+          id: targetId,
+          title: 'Correct: $formula = $correctAnswer',
+          body: 'Stage $stage complete. Advancing recall schedule.',
+          notificationDetails: NotificationDetails(
+            android: AndroidNotificationDetails(
+              _kRecallChannel,
+              'Spaced Recall & Revision',
+              icon: 'ic_stat_prepvanta',
+              importance: Importance.high,
+              priority: Priority.high,
+              ongoing: false,
+              autoCancel: true,
+              timeoutAfter: 3500,
+              color: const Color(0xFF10B981),
+              subText: 'Verified',
+              styleInformation: BigTextStyleInformation(
+                '$formula = $correctAnswer\nStage $stage complete — advancing to next interval.',
+                contentTitle: 'Correct: $formula = $correctAnswer',
+              ),
             ),
           ),
-        ),
-      );
+        );
+      } catch (_) {}
 
       onMistakeResolved?.call(formula, correctAnswer);
 
@@ -1162,33 +1198,33 @@ class NotificationService {
 
       await _promoteNextQueueOrSchedule(prefs, targetId: targetId);
     } else {
-      // ❌ Incorrect Option Tapped
+      // Incorrect Option Tapped
       final prefs = await SharedPreferences.getInstance();
-      await _plugin.show(
-        id: targetId,
-        title: '❌ Incorrect: $formula = $correctAnswer',
-        body: 'Selected "$chosenOption". Review scheduled in 30 minutes.',
-        notificationDetails: NotificationDetails(
-          android: AndroidNotificationDetails(
-            _kRecallChannel,
-            'Spaced Recall & Revision',
-            importance: Importance.high,
-            priority: Priority.high,
-            ongoing: false,
-            autoCancel: true,
-            timeoutAfter: 4000,
-            color: const Color(0xFFEF4444),
-            subText: 'Rescheduled in 30m ⏱️',
-            styleInformation: BigTextStyleInformation(
-              '📐 Correct Answer: $formula = $correctAnswer\n\n'
-              '❌ You selected "$chosenOption".\n'
-              'Review scheduled in 30 minutes to lock it into your long-term memory.',
-              contentTitle: '❌ Incorrect: $formula = $correctAnswer',
-              summaryText: 'Rescheduled in 30m',
+      try {
+        await _plugin.show(
+          id: targetId,
+          title: 'Incorrect: $formula = $correctAnswer',
+          body: 'Selected "$chosenOption". Review in 30 minutes.',
+          notificationDetails: NotificationDetails(
+            android: AndroidNotificationDetails(
+              _kRecallChannel,
+              'Spaced Recall & Revision',
+              icon: 'ic_stat_prepvanta',
+              importance: Importance.high,
+              priority: Priority.high,
+              ongoing: false,
+              autoCancel: true,
+              timeoutAfter: 4000,
+              color: const Color(0xFFEF4444),
+              subText: 'Retry in 30m',
+              styleInformation: BigTextStyleInformation(
+                'Correct Answer: $formula = $correctAnswer\nYou selected "$chosenOption". Review scheduled in 30 minutes.',
+                contentTitle: 'Incorrect: $formula = $correctAnswer',
+              ),
             ),
           ),
-        ),
-      );
+        );
+      } catch (_) {}
 
       final dueAt = DateTime.now().add(const Duration(minutes: 30));
       await prefs.setString('$_kRecallDuePrefix$formula', dueAt.toIso8601String());
@@ -1320,30 +1356,31 @@ class NotificationService {
       await _removePendingQueueEntry(formula, incrementSolvedCount: true);
 
       // CRITICAL FIX: Update the EXACT SAME targetId to stop the RemoteInput spinner!
-      await _plugin.show(
-        id: targetId,
-        title: '🎉 Correct: $formula = $correctAnswer',
-        body: 'Answer verified. Memory stage advanced.',
-        notificationDetails: NotificationDetails(
-          android: AndroidNotificationDetails(
-            _kRecallChannel,
-            'Spaced Recall',
-            importance: Importance.high,
-            priority: Priority.high,
-            ongoing: false,
-            autoCancel: true,
-            timeoutAfter: 3500,
-            color: const Color(0xFF10B981),
-            subText: 'Verified ✅',
-            styleInformation: BigTextStyleInformation(
-              '📐 Formula: $formula = $correctAnswer\n\n'
-              '✅ Perfect! Active recall verified without options. Memory stage updated.',
-              contentTitle: '🎉 Correct: $formula = $correctAnswer',
-              summaryText: 'Verified ✅',
+      try {
+        await _plugin.show(
+          id: targetId,
+          title: 'Correct: $formula = $correctAnswer',
+          body: 'Answer verified. Memory stage advanced.',
+          notificationDetails: NotificationDetails(
+            android: AndroidNotificationDetails(
+              _kRecallChannel,
+              'Spaced Recall & Revision',
+              icon: 'ic_stat_prepvanta',
+              importance: Importance.high,
+              priority: Priority.high,
+              ongoing: false,
+              autoCancel: true,
+              timeoutAfter: 3500,
+              color: const Color(0xFF10B981),
+              subText: 'Verified',
+              styleInformation: BigTextStyleInformation(
+                '$formula = $correctAnswer\nActive recall verified — memory stage updated.',
+                contentTitle: 'Correct: $formula = $correctAnswer',
+              ),
             ),
           ),
-        ),
-      );
+        );
+      } catch (_) {}
 
       onMistakeResolved?.call(formula, correctAnswer);
 
@@ -1357,13 +1394,13 @@ class NotificationService {
 
       await _promoteNextQueueOrSchedule(prefs, targetId: targetId);
     } else {
-      // ❌ Wrong — reshow with error on the EXACT SAME targetId to stop spinner and refresh prompt
+      // Wrong — reshow with error on the EXACT SAME targetId to stop spinner and refresh prompt
       await _showStickyRecallNotification(
         id: targetId,
         formula: formula,
         correctAnswer: correctAnswer,
         silent: true,
-        prefix: '❌ Incorrect: Try again — ',
+        prefix: 'Incorrect: Try again — ',
       );
     }
   }
@@ -1387,30 +1424,31 @@ class NotificationService {
     await prefs.setString('$_kRecallDuePrefix$formula', snoozeDue.toIso8601String());
     await prefs.remove(_kLastScheduledRecallKey);
 
-    await _plugin.show(
-      id: targetId,
-      title: '⏱️ Snoozed: $formula',
-      body: 'Reminder rescheduled for 30 minutes later.',
-      notificationDetails: NotificationDetails(
-        android: AndroidNotificationDetails(
-          _kRecallChannel,
-          'Spaced Recall & Revision',
-          importance: Importance.high,
-          priority: Priority.high,
-          ongoing: false,
-          autoCancel: true,
-          timeoutAfter: 3000,
-          color: const Color(0xFF6C5CE7),
-          subText: 'Snoozed 30m',
-          styleInformation: BigTextStyleInformation(
-            'Formula: $formula\n\n'
-            '⏱️ Snoozed! We will remind you again in 30 minutes so you don\'t break your revision cycle.',
-            contentTitle: '⏱️ Snoozed: $formula',
-            summaryText: 'Snoozed 30m',
+    try {
+      await _plugin.show(
+        id: targetId,
+        title: 'Snoozed: $formula',
+        body: 'Reminder rescheduled for 30 minutes later.',
+        notificationDetails: NotificationDetails(
+          android: AndroidNotificationDetails(
+            _kRecallChannel,
+            'Spaced Recall & Revision',
+            icon: 'ic_stat_prepvanta',
+            importance: Importance.high,
+            priority: Priority.high,
+            ongoing: false,
+            autoCancel: true,
+            timeoutAfter: 3000,
+            color: const Color(0xFF6C5CE7),
+            subText: 'Snoozed 30m',
+            styleInformation: BigTextStyleInformation(
+              '$formula\nSnoozed — we will remind you again in 30 minutes.',
+              contentTitle: 'Snoozed: $formula',
+            ),
           ),
         ),
-      ),
-    );
+      );
+    } catch (_) {}
 
     await _scheduleRecallAtTime(
       id: targetId,
@@ -1440,57 +1478,57 @@ class NotificationService {
     final targetId = id ?? getNotificationIdForPrompt(formula);
 
     if (_isAnswerCorrect(chosenOption, correctAnswer)) {
-      await _plugin.show(
-        id: targetId,
-        title: '✅ Correct: $formula = $correctAnswer',
-        body: 'Solved in Starred Drill ($topicName).',
-        notificationDetails: NotificationDetails(
-          android: AndroidNotificationDetails(
-            _kStarredChannel,
-            'Starred Practice & Drills',
-            importance: Importance.high,
-            priority: Priority.high,
-            ongoing: false,
-            autoCancel: true,
-            timeoutAfter: 3500,
-            color: const Color(0xFF10B981),
-            subText: 'Starred Drill Verified ✅',
-            styleInformation: BigTextStyleInformation(
-              '⭐ Topic: $topicName\n'
-              '📐 Question: $formula = $correctAnswer\n\n'
-              '✅ Correct answer selected! Next starred drill will arrive on schedule.',
-              contentTitle: '✅ Correct: $formula = $correctAnswer',
-              summaryText: 'Verified ✅',
+      try {
+        await _plugin.show(
+          id: targetId,
+          title: 'Correct: $formula = $correctAnswer',
+          body: 'Solved in Starred Drill ($topicName).',
+          notificationDetails: NotificationDetails(
+            android: AndroidNotificationDetails(
+              _kStarredChannel,
+              'Starred Practice & Drills',
+              icon: 'ic_stat_prepvanta',
+              importance: Importance.high,
+              priority: Priority.high,
+              ongoing: false,
+              autoCancel: true,
+              timeoutAfter: 3500,
+              color: const Color(0xFF10B981),
+              subText: 'Verified',
+              styleInformation: BigTextStyleInformation(
+                '$topicName: $formula = $correctAnswer\nCorrect answer selected.',
+                contentTitle: 'Correct: $formula = $correctAnswer',
+              ),
             ),
           ),
-        ),
-      );
+        );
+      } catch (_) {}
     } else {
-      await _plugin.show(
-        id: targetId,
-        title: '❌ Incorrect: $formula = $correctAnswer',
-        body: 'Selected "$chosenOption". Correct answer: $correctAnswer.',
-        notificationDetails: NotificationDetails(
-          android: AndroidNotificationDetails(
-            _kStarredChannel,
-            'Starred Practice & Drills',
-            importance: Importance.high,
-            priority: Priority.high,
-            ongoing: false,
-            autoCancel: true,
-            timeoutAfter: 4500,
-            color: const Color(0xFFEF4444),
-            subText: 'Review Answer • $topicName',
-            styleInformation: BigTextStyleInformation(
-              '⭐ Topic: $topicName\n'
-              '❌ You selected "$chosenOption".\n'
-              '📐 Correct Answer: $formula = $correctAnswer',
-              contentTitle: '❌ Incorrect: $formula = $correctAnswer',
-              summaryText: 'Correct Answer: $correctAnswer',
+      try {
+        await _plugin.show(
+          id: targetId,
+          title: 'Incorrect: $formula = $correctAnswer',
+          body: 'Selected "$chosenOption". Correct answer: $correctAnswer.',
+          notificationDetails: NotificationDetails(
+            android: AndroidNotificationDetails(
+              _kStarredChannel,
+              'Starred Practice & Drills',
+              icon: 'ic_stat_prepvanta',
+              importance: Importance.high,
+              priority: Priority.high,
+              ongoing: false,
+              autoCancel: true,
+              timeoutAfter: 4500,
+              color: const Color(0xFFEF4444),
+              subText: topicName,
+              styleInformation: BigTextStyleInformation(
+                '$topicName — Correct Answer: $formula = $correctAnswer\nYou selected "$chosenOption".',
+                contentTitle: 'Incorrect: $formula = $correctAnswer',
+              ),
             ),
           ),
-        ),
-      );
+        );
+      } catch (_) {}
     }
 
     // Keep upcoming 5 starred slots replenished in the background
@@ -1750,131 +1788,18 @@ class NotificationService {
   }) async {
     if (!_isInitialized) return;
     final targetId = id ?? _kActiveRecallNotificationId;
-    final payload = jsonEncode({
-      'type': 'recall',
-      'formula': formula,
-      'correctAnswer': correctAnswer,
-    });
-
-    final prefs = await SharedPreferences.getInstance();
-    final stage = prefs.getInt('$_kRepStagePrefix$formula') ?? 1;
-    final originalStr = prefs.getString('$_kRecallOriginalPrefix$formula');
-    final originalTime = originalStr != null ? DateTime.tryParse(originalStr) : null;
-    final now = DateTime.now();
-    // Day 1: Stage 1 (1h), Stage 2 (5h), Stage 3 (9h) or any recall within 24h of mistake
-    final bool isDay1 = stage <= 3 || (originalTime != null && now.difference(originalTime).inHours < 24);
-    final int dayNumber = isDay1
-        ? 1
-        : (stage == 4 ? 2 : (stage == 5 ? 7 : (stage == 6 ? 15 : (stage == 7 ? 30 : 60))));
-
-    // Queue position counter ([1/13] -> [2/13] -> ... -> [13/13])
-    final queue = prefs.getStringList(_kPendingQueue) ?? [];
-    final queueInfo = formatQueueBadge(prefs, queue);
-
-    List<AndroidNotificationAction> actions;
-    String titleText;
-    String bodyText;
-
-    if (isDay1) {
-      // 🎯 Day 1: ONLY OPTIONS (3 wide buttons, immediate response)
-      final options = _generateSmartOptions(formula, correctAnswer);
-      final letters = ['(A)', '(B)', '(C)'];
-      actions = [];
-      for (int i = 0; i < options.length && i < 3; i++) {
-        final opt = options[i];
-        actions.add(
-          AndroidNotificationAction(
-            'OPT_$opt',
-            '${letters[i]} $opt',
-            showsUserInterface: false,
-            cancelNotification: false,
-          ),
-        );
-      }
-      titleText = '⚡ PrepVanta Recall • Day 1$queueInfo: $formula = ?';
-      bodyText = 'Tap an option button below to verify:';
-    } else {
-      // 🧠 Day 2+: ONLY TYPE ANSWER (No options, pure active recall from memory)
-      actions = <AndroidNotificationAction>[
-        const AndroidNotificationAction(
-          'SUBMIT_ANSWER',
-          '✏️ Type Answer',
-          showsUserInterface: false,
-          cancelNotification: false,
-          allowGeneratedReplies: false,
-          inputs: <AndroidNotificationActionInput>[
-            AndroidNotificationActionInput(
-              label: 'Write your answer…',
-              allowFreeFormInput: true,
-            ),
-          ],
-        ),
-        const AndroidNotificationAction(
-          'SNOOZE_30',
-          '⏱️ Snooze 30m',
-          showsUserInterface: false,
-          cancelNotification: false,
-        ),
-        const AndroidNotificationAction(
-          'OPEN_APP',
-          '📖 Solve in App',
-          showsUserInterface: true,
-          cancelNotification: false,
-        ),
-      ];
-      titleText = '🧠 Active Retrieval • Day $dayNumber$queueInfo: $formula = ?';
-      bodyText = 'No options! Retrieve from memory & tap "Type Answer":';
-    }
-
-    final bigTextStyle = BigTextStyleInformation(
-      isDay1
-          ? '📐 $formula = ?\n\n'
-              '⚡ Day 1 Spaced Recall$queueInfo\n'
-              'Tap the correct option button below to verify your answer:'
-          : '📐 $formula = ?\n\n'
-              '🧠 Pure Active Recall (Day $dayNumber)$queueInfo\n'
-              'No options given! Retrieve the answer from memory and tap "Type Answer" below.',
-      contentTitle: isDay1
-          ? '⚡ PrepVanta Recall • Day 1$queueInfo'
-          : '🧠 Active Retrieval • Day $dayNumber$queueInfo',
-      summaryText: isDay1 ? 'Flash Drill • Day 1' : 'Pure Memory • Day $dayNumber',
-    );
-
-    final details = NotificationDetails(
-      android: AndroidNotificationDetails(
-        _kRecallChannel,
-        'Spaced Recall & Revision',
-        channelDescription: 'PrepVanta spaced revision reminders and active recall',
-        importance: Importance.max,
-        priority: Priority.max,
-        ongoing: true,
-        autoCancel: false,
-        additionalFlags: Int32List.fromList([34]),
-        category: AndroidNotificationCategory.reminder,
-        visibility: NotificationVisibility.public,
-        dismissIsolate: NotificationDismissedIsolate.background,
-        color: const Color(0xFF6C5CE7),
-        colorized: true,
-        ledColor: const Color(0xFF6C5CE7),
-        ledOnMs: 1000,
-        ledOffMs: 500,
-        enableLights: true,
-        playSound: true,
-        enableVibration: true,
-        ticker: 'PrepVanta Spaced Recall',
-        styleInformation: bigTextStyle,
-        subText: isDay1 ? 'Flash Drill • Day 1' : 'Pure Memory • Day $dayNumber',
-        actions: actions,
-      ),
+    final spec = await _buildRecallNotificationSpec(
+      formula: formula,
+      correctAnswer: correctAnswer,
     );
 
     await _safeZonedSchedule(
       id: targetId,
-      title: titleText,
-      body: bodyText,
+      title: spec.title,
+      body: spec.body,
       scheduledDate: _tzFrom(dueAt),
-      notificationDetails: details,
-      payload: payload,
+      notificationDetails: spec.details,
+      payload: spec.payload,
     );
   }
 
@@ -2877,34 +2802,28 @@ class NotificationService {
         );
       }
 
-      titleText = '⭐ ${item.shortTopic}$countTag: $cleanDisplayPrompt';
-      bodyText = 'Tap the right option below or tap card to solve in app.';
+      titleText = '$cleanDisplayPrompt • ${item.shortTopic}$countTag';
+      bodyText = 'Tap (A), (B), or (C) below to answer';
       bigTextStyle = BigTextStyleInformation(
-        '📐 Question: $cleanDisplayPrompt\n\n'
-        '⭐ $slotLabel • ${item.topicName}\n'
-        'Tap an option button below to answer directly, or tap here to open the app.',
-        contentTitle: '⭐ ${item.shortTopic}$countTag: $cleanDisplayPrompt',
-        summaryText: slotLabel,
+        '$cleanDisplayPrompt\n$slotLabel • ${item.topicName} — tap an option or open app.',
+        contentTitle: titleText,
       );
     } else {
       // Large / Diagram Question: Show Topic Name cleanly; clicking opens app directly to solve it!
       actions = const <AndroidNotificationAction>[
         AndroidNotificationAction(
           'OPEN_APP',
-          '📖 Open & Solve',
+          'Solve in App',
           showsUserInterface: true,
           cancelNotification: false,
         ),
       ];
 
-      titleText = '⭐ Starred Topic$countTag: ${item.topicName}';
-      bodyText = 'Tap to open PrepVanta and solve this ${item.shortTopic} question.';
+      titleText = '${item.topicName}$countTag • Starred';
+      bodyText = 'Tap to open PrepVanta and solve this ${item.shortTopic} question';
       bigTextStyle = BigTextStyleInformation(
-        '📚 Topic: ${item.topicName}\n\n'
-        '⭐ $slotLabel\n'
-        'Tap this notification to open PrepVanta and solve the complete question.',
-        contentTitle: '⭐ Starred Topic$countTag: ${item.topicName}',
-        summaryText: slotLabel,
+        'Topic: ${item.topicName}\n$slotLabel — tap to open PrepVanta and solve.',
+        contentTitle: titleText,
       );
     }
 
@@ -2914,6 +2833,7 @@ class NotificationService {
         'Starred Practice & Drills',
         channelDescription:
             'Daily starred question practice and speed drill alerts',
+        icon: 'ic_stat_prepvanta',
         importance: Importance.max,
         priority: Priority.high,
         ongoing: false,
@@ -2922,7 +2842,6 @@ class NotificationService {
         visibility: NotificationVisibility.public,
         dismissIsolate: NotificationDismissedIsolate.background,
         color: const Color(0xFFF59E0B),
-        colorized: true,
         playSound: playSound,
         enableVibration: playSound,
         ticker: 'PrepVanta Starred Practice',
