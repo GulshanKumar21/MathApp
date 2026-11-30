@@ -72,6 +72,7 @@ const String _kQueueSessionSolved = 'recall_queue_session_solved';
 const String _kSpacedDueRegistry = 'spaced_stage_due_registry';
 const String _kLastScheduledRecallKey = 'last_scheduled_recall_key';
 const String _kBgResolvedFormulas = 'bg_resolved_formulas';
+const String _kMigratedSingleSlotV3 = 'migrated_single_slot_v3';
 const String _kRepStagePrefix = 'repetition_stage_';
 const String _kRecallDuePrefix = 'recall_due_at_';
 const String _kRecallOriginalPrefix = 'recall_original_at_';
@@ -190,6 +191,10 @@ class NotificationService {
   bool _isInitialized = false;
   bool _isAppInForeground = true;
   String? _pendingLaunchPayload;
+  Future<void>? _inFlightReschedule;
+  Future<void>? _inFlightRecallSchedule;
+  Future<void>? _inFlightStarredSchedule;
+  DateTime? _lastRescheduleAt;
 
   /// Provider sets this to get notified when a mistake is resolved.
   MistakeResolvedCallback? onMistakeResolved;
@@ -228,13 +233,21 @@ class NotificationService {
     await _requestPermissions();
     _isInitialized = true;
 
-    // Dismiss temporary status notifications & purge any legacy per-question recall alarms (id >= 10000)
-    // (NEVER call _plugin.cancelAll() here, as it erases future scheduled alarms from Android AlarmManager!)
+    // One-time cleanup on upgrade: clear any stale/legacy AlarmManager entries left by older builds,
+    // then purge orphaned IDs >= 10000 and register only the clean unified schedule.
     try {
+      final prefs = await SharedPreferences.getInstance();
+      if (prefs.getBool(_kMigratedSingleSlotV3) != true) {
+        try {
+          await _plugin.cancelAll();
+        } catch (_) {}
+        await prefs.remove(_kLastScheduledRecallKey);
+        await prefs.remove(_kStarredSlotTimestamps);
+        await prefs.setBool(_kMigratedSingleSlotV3, true);
+      }
       await _plugin.cancel(id: _kInstantTestId);
       await _plugin.cancel(id: _kMasteredId);
       await _purgeLegacyRecallNotifications();
-      final prefs = await SharedPreferences.getInstance();
       final rawQueue = prefs.getStringList(_kPendingQueue) ?? [];
       if (rawQueue.isNotEmpty) {
         final List<String> sanitized = [];
@@ -397,6 +410,10 @@ class NotificationService {
 
   void cancelAllTimers() {
     // In-memory timer cancellation for test harnesses
+  }
+
+  void resetRescheduleThrottleForTesting() {
+    _lastRescheduleAt = null;
   }
 
   List<String> generateRecallOptions(String answer, String prompt) {
@@ -732,7 +749,9 @@ class NotificationService {
     final ap = _plugin.resolvePlatformSpecificImplementation<
         AndroidFlutterLocalNotificationsPlugin>();
     await ap?.requestNotificationsPermission();
-    await ap?.requestExactAlarmsPermission();
+    // Do NOT redirect users to Android Settings on startup for exact alarms:
+    // _safeZonedSchedule already falls back cleanly to inexactAllowWhileIdle,
+    // and opening Settings during init() triggers paused->resumed lifecycle loops.
   }
 
   // ─────────────────────────────── FOREGROUND HANDLER ──────────────────────
@@ -818,7 +837,9 @@ class NotificationService {
     try {
       final pending = await _plugin.pendingNotificationRequests();
       for (final req in pending) {
-        if (req.id >= 10000) {
+        if (req.id >= 10000 ||
+            req.id == _kStarredDailyId ||
+            req.id == _kInstantTestId) {
           await _plugin.cancel(id: req.id);
         }
       }
@@ -1043,7 +1064,6 @@ class NotificationService {
       autoCancel: false,
       category: AndroidNotificationCategory.reminder,
       visibility: NotificationVisibility.public,
-      dismissIsolate: NotificationDismissedIsolate.background,
       color: const Color(0xFF6C5CE7),
       ledColor: const Color(0xFF6C5CE7),
       ledOnMs: 1000,
@@ -1811,6 +1831,29 @@ class NotificationService {
     SharedPreferences prefs, {
     bool forceUpdate = false,
   }) async {
+    final prev = _inFlightRecallSchedule;
+    if (prev != null) {
+      if (!forceUpdate) return prev;
+      await prev;
+    }
+    final future = _scheduleSingleNextRecallAlarmImpl(
+      prefs,
+      forceUpdate: forceUpdate,
+    );
+    _inFlightRecallSchedule = future;
+    try {
+      await future;
+    } finally {
+      if (identical(_inFlightRecallSchedule, future)) {
+        _inFlightRecallSchedule = null;
+      }
+    }
+  }
+
+  Future<void> _scheduleSingleNextRecallAlarmImpl(
+    SharedPreferences prefs, {
+    bool forceUpdate = false,
+  }) async {
     await _purgeLegacyRecallNotifications();
     if (!_isInitialized) return;
 
@@ -1918,9 +1961,9 @@ class NotificationService {
 
     DateTime dueAt = bestDue;
     // Prevent "+5 seconds" immediate popup on app pause/resume if dueAt has already passed:
-    // advance by +5 minutes cleanly AND persist so subsequent lifecycle calls don't loop.
+    // advance by +15 minutes cleanly AND persist so subsequent lifecycle calls don't loop.
     if (!dueAt.isAfter(now.add(const Duration(seconds: 30)))) {
-      dueAt = _applyQuietHours(now.add(const Duration(minutes: 5)));
+      dueAt = _applyQuietHours(now.add(const Duration(minutes: 15)));
       await prefs.setString('$_kRecallDuePrefix$formula', dueAt.toIso8601String());
     }
 
@@ -1988,11 +2031,33 @@ class NotificationService {
 
   // ─────────────────────────────── RESCHEDULE ALL PENDING ──────────────────
 
-  Future<void> rescheduleAllPendingMistakeAlarms() async {
+  Future<void> rescheduleAllPendingMistakeAlarms({bool force = false}) async {
     if (!_isInitialized) return;
-    final prefs = await SharedPreferences.getInstance();
-    await _scheduleSingleNextRecallAlarm(prefs, forceUpdate: false);
-    await scheduleStarredDailyPractice(forceReschedule: false);
+    final prev = _inFlightReschedule;
+    if (prev != null) {
+      if (!force) return prev;
+      await prev;
+    }
+    final now = DateTime.now();
+    if (!force &&
+        _lastRescheduleAt != null &&
+        now.difference(_lastRescheduleAt!) < const Duration(seconds: 5)) {
+      return;
+    }
+    final future = () async {
+      final prefs = await SharedPreferences.getInstance();
+      await _scheduleSingleNextRecallAlarm(prefs, forceUpdate: force);
+      await scheduleStarredDailyPractice(forceReschedule: force);
+      _lastRescheduleAt = DateTime.now();
+    }();
+    _inFlightReschedule = future;
+    try {
+      await future;
+    } finally {
+      if (identical(_inFlightReschedule, future)) {
+        _inFlightReschedule = null;
+      }
+    }
   }
 
   // ─────────────────────────────── FORCE POST ALL NOW ──────────────────────
@@ -2003,7 +2068,6 @@ class NotificationService {
     final queue = prefs.getStringList(_kPendingQueue) ?? [];
     if (queue.isEmpty) return 0;
 
-    int posted = 0;
     for (final item in queue) {
       final parts = item.split('|');
       if (parts.length < 2) continue;
@@ -2011,15 +2075,14 @@ class NotificationService {
       final correctAnswer = parts[1];
       if (_isSolved(prefs, formula)) continue;
 
-      final notifId = getNotificationIdForPrompt(formula);
       await _showStickyRecallNotification(
-        id: notifId,
+        id: _kActiveRecallNotificationId,
         formula: formula,
         correctAnswer: correctAnswer,
       );
-      posted++;
+      return 1;
     }
-    return posted;
+    return 0;
   }
 
   // ─────────────────────────────── MASTERED ────────────────────────────────
@@ -2546,6 +2609,25 @@ class NotificationService {
   /// Schedules up to 5 daily notification slots (08:30, 11:30, 14:30, 17:30, 20:30),
   /// each delivering `min(5, pool.length)` distinct starred questions without repeating.
   Future<void> scheduleStarredDailyPractice({bool forceReschedule = false}) async {
+    final prev = _inFlightStarredSchedule;
+    if (prev != null) {
+      if (!forceReschedule) return prev;
+      await prev;
+    }
+    final future = _scheduleStarredDailyPracticeImpl(
+      forceReschedule: forceReschedule,
+    );
+    _inFlightStarredSchedule = future;
+    try {
+      await future;
+    } finally {
+      if (identical(_inFlightStarredSchedule, future)) {
+        _inFlightStarredSchedule = null;
+      }
+    }
+  }
+
+  Future<void> _scheduleStarredDailyPracticeImpl({bool forceReschedule = false}) async {
     final prefs = await SharedPreferences.getInstance();
 
     final rawTables = prefs.getStringList(_kStarredTables) ?? [];
@@ -2840,7 +2922,6 @@ class NotificationService {
         autoCancel: true,
         category: AndroidNotificationCategory.reminder,
         visibility: NotificationVisibility.public,
-        dismissIsolate: NotificationDismissedIsolate.background,
         color: const Color(0xFFF59E0B),
         playSound: playSound,
         enableVibration: playSound,
@@ -3008,7 +3089,7 @@ class NotificationService {
 
     final now = DateTime.now();
     var alarmTime = DateTime(now.year, now.month, now.day, hour, minute);
-    if (alarmTime.isBefore(now)) {
+    if (!alarmTime.isAfter(now.add(const Duration(seconds: 60)))) {
       alarmTime = alarmTime.add(const Duration(days: 1));
     }
 

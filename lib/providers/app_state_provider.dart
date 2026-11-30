@@ -793,6 +793,7 @@ class AppStateProvider extends ChangeNotifier {
   }
 
   Timer? _targetedPushWatcherTimer;
+  bool _isCheckingTargetedPushes = false;
 
   void _startPeriodicTargetedPushWatcher() {
     if (Platform.environment.containsKey('FLUTTER_TEST')) return;
@@ -804,27 +805,55 @@ class AppStateProvider extends ChangeNotifier {
 
   // Check and deliver any targeted push notifications sent by Admin from Cloud Backend
   Future<void> checkAndDeliverTargetedPushes() async {
+    if (_isCheckingTargetedPushes) return;
+    _isCheckingTargetedPushes = true;
     try {
       final currentUid = _effectiveUid;
       final pushes = await BackendService().fetchTargetedPushesForStudent(
         studentUid: currentUid,
         studentEmail: _userEmail,
       );
+      if (pushes.isEmpty) return;
+
+      final deliveredList =
+          (_prefs?.getStringList('delivered_targeted_push_ids') ?? []).toList();
+      final deliveredSet = deliveredList.toSet();
+      bool deliveredIdsChanged = false;
+      bool broadcastsChanged = false;
 
       for (var push in pushes) {
         final pushId = push['id']?.toString() ?? '';
-        final title = push['title']?.toString() ?? '🎯 Question Recall';
+        final title = push['title']?.toString() ?? 'Question Recall';
         final body = push['body']?.toString() ?? '';
+        final effectiveKey =
+            pushId.isNotEmpty ? pushId : '${title.hashCode}_${body.hashCode}';
 
-        // Trigger local notification
-        if (_notificationsEnabled) {
-          await NotificationService().showNotification(
-            id: 9986,
-            title: title,
-            body: body,
-            payload: 'targeted_mistake_recall',
-            forceShow: true,
-          );
+        final bool alreadyDelivered = deliveredSet.contains(effectiveKey) ||
+            (pushId.isNotEmpty && _broadcasts.any((b) => b.id == pushId));
+
+        if (!alreadyDelivered) {
+          deliveredSet.add(effectiveKey);
+          deliveredList.add(effectiveKey);
+          if (deliveredList.length > 100) {
+            deliveredList.removeRange(0, deliveredList.length - 100);
+          }
+          deliveredIdsChanged = true;
+
+          // Persist delivery marker locally BEFORE showing so failed cloud updates can never loop
+          if (_prefs != null) {
+            await _prefs!.setStringList('delivered_targeted_push_ids', deliveredList);
+            deliveredIdsChanged = false;
+          }
+
+          if (_notificationsEnabled) {
+            await NotificationService().showNotification(
+              id: 9986,
+              title: title,
+              body: body,
+              payload: 'targeted_mistake_recall',
+              forceShow: true,
+            );
+          }
         }
 
         // Mark delivered in Cloud Backend
@@ -833,7 +862,7 @@ class AppStateProvider extends ChangeNotifier {
         }
 
         // Save to local inbox
-        if (!_broadcasts.any((b) => b.id == pushId)) {
+        if (pushId.isNotEmpty && !_broadcasts.any((b) => b.id == pushId)) {
           _broadcasts.insert(
             0,
             AdminBroadcastModel(
@@ -844,15 +873,21 @@ class AppStateProvider extends ChangeNotifier {
               sentAt: DateTime.now(),
             ),
           );
+          broadcastsChanged = true;
         }
       }
 
-      if (pushes.isNotEmpty) {
+      if (deliveredIdsChanged && _prefs != null) {
+        await _prefs!.setStringList('delivered_targeted_push_ids', deliveredList);
+      }
+      if (broadcastsChanged) {
         await _saveBroadcasts();
         notifyListeners();
       }
     } catch (e) {
       debugPrint('Targeted pushes check note: $e');
+    } finally {
+      _isCheckingTargetedPushes = false;
     }
   }
 
@@ -1855,10 +1890,6 @@ class AppStateProvider extends ChangeNotifier {
       _completedEnglishTopics.addAll(
         engTopics.map((e) => int.tryParse(e) ?? 0).where((e) => e > 0),
       );
-    }
-
-    if (_notificationsEnabled) {
-      unawaited(NotificationService().scheduleStarredDailyPractice(forceReschedule: false));
     }
 
     unawaited(checkAndDeliverTargetedPushes());

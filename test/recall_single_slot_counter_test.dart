@@ -140,6 +140,7 @@ void main() {
     fakeActiveNotifications.clear();
     cancelledIds.clear();
     NotificationService().onMistakeResolved = null;
+    NotificationService().resetRescheduleThrottleForTesting();
   });
 
   List<MistakeModel> build13DivisionMistakes() {
@@ -479,9 +480,58 @@ void main() {
     expect(day2Spec['icon'], 'ic_stat_prepvanta');
     expect(day2Spec['colorized'], isNot(isTrue));
     expect(day2Spec['additionalFlags'], isNull);
+    expect(day2Spec['dismissIsolate'], isNull);
     final actions = (day2Spec['actions'] as List)
         .map((a) => Map<dynamic, dynamic>.from(a as Map)['title'] as String)
         .toList();
     expect(actions, ['Type Answer', 'Snooze 30m', 'Solve in App']);
+  });
+
+  test('Loop prevention: concurrent/repeated lifecycle reschedules coalesce, overdue backs off +15m, and forcePost stays single-slot', () async {
+    final prefs = await SharedPreferences.getInstance();
+    final svc = NotificationService();
+    final mistakes13 = build13DivisionMistakes();
+
+    // Enqueue 13 mistakes with overdue dueAt (e.g. from previous day)
+    final pastIso = DateTime.now().subtract(const Duration(hours: 2)).toIso8601String();
+    await prefs.setStringList(
+      'pending_recall_queue',
+      mistakes13.map((m) => '${svc.cleanPrompt(m.prompt)}|${m.correctAnswer}').toList(),
+    );
+    await prefs.setString('recall_due_at_${svc.cleanPrompt(mistakes13.first.prompt)}', pastIso);
+
+    // Fire 3 concurrent + 1 immediate follow-up reschedule calls (simulates app open + lifecycle bounce)
+    recordedCalls.clear();
+    await Future.wait([
+      svc.rescheduleAllPendingMistakeAlarms(),
+      svc.rescheduleAllPendingMistakeAlarms(),
+      svc.rescheduleAllPendingMistakeAlarms(),
+    ]);
+    await svc.rescheduleAllPendingMistakeAlarms();
+
+    // At most 1 zonedSchedule call occurred on slot 7010, and zero immediate show() popups fired
+    final scheduledCalls = recordedCalls.where((c) => c.method == 'zonedSchedule').toList();
+    expect(scheduledCalls.length, 1);
+    expect(scheduledCalls.first.id, 7010);
+    expect(recordedCalls.where((c) => c.method == 'show'), isEmpty);
+
+    // Overdue dueAt was backed off >= 14 minutes into the future (never +5s)
+    final persistedDue = DateTime.tryParse(
+      prefs.getString('recall_due_at_${svc.cleanPrompt(mistakes13.first.prompt)}') ?? '',
+    );
+    expect(persistedDue, isNotNull);
+    // Account for quiet hours (22:00-08:00 moves to 08:30 next morning, always >= 14m ahead)
+    expect(
+      persistedDue!.isAfter(DateTime.now().add(const Duration(minutes: 14))),
+      isTrue,
+    );
+
+    // forcePostAllPendingMistakesNow must post ONLY 1 single notification onto ID 7010
+    recordedCalls.clear();
+    final postedCount = await svc.forcePostAllPendingMistakesNow();
+    expect(postedCount, 1);
+    final forceShows = recordedCalls.where((c) => c.method == 'show').toList();
+    expect(forceShows.length, 1);
+    expect(forceShows.first.id, 7010);
   });
 }

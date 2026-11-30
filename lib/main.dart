@@ -61,8 +61,8 @@ class _SpeedMathAppState extends State<SpeedMathApp> with WidgetsBindingObserver
       NotificationService().setAppInForeground(true);
       if (_wasInBackground) {
         _wasInBackground = false;
-        // Only re-register future scheduled alarms (NEVER fire notifications on app open)
-        NotificationService().rescheduleAllPendingMistakeAlarms();
+        // Do NOT reschedule or fire notifications on app open/resume:
+        // cold-start init() and paused already maintain future alarms safely.
       }
     } else if (state == AppLifecycleState.detached) {
       _wasInBackground = false;
