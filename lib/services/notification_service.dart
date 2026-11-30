@@ -68,6 +68,11 @@ const String _kAlarmChannel = 'math_alarm_v2';
 
 // SharedPreferences keys
 const String _kPendingQueue = 'pending_recall_queue';
+const String _kQueueSessionTotal = 'recall_queue_session_total';
+const String _kQueueSessionSolved = 'recall_queue_session_solved';
+const String _kSpacedDueRegistry = 'spaced_stage_due_registry';
+const String _kLastScheduledRecallKey = 'last_scheduled_recall_key';
+const String _kBgResolvedFormulas = 'bg_resolved_formulas';
 const String _kRepStagePrefix = 'repetition_stage_';
 const String _kRecallDuePrefix = 'recall_due_at_';
 const String _kRecallOriginalPrefix = 'recall_original_at_';
@@ -224,12 +229,12 @@ class NotificationService {
     await _requestPermissions();
     _isInitialized = true;
 
-    // Dismiss only currently active/stuck sticky notifications from status bar
+    // Dismiss temporary status notifications & purge any legacy per-question recall alarms (id >= 10000)
     // (NEVER call _plugin.cancelAll() here, as it erases future scheduled alarms from Android AlarmManager!)
     try {
-      await _plugin.cancel(id: _kActiveRecallNotificationId);
       await _plugin.cancel(id: _kInstantTestId);
       await _plugin.cancel(id: _kMasteredId);
+      await _purgeLegacyRecallNotifications();
       final prefs = await SharedPreferences.getInstance();
       final rawQueue = prefs.getStringList(_kPendingQueue) ?? [];
       if (rawQueue.isNotEmpty) {
@@ -805,6 +810,113 @@ class NotificationService {
     await _plugin.cancelAll();
   }
 
+  // ─────────────────────────────── SINGLE-SLOT RECALL HELPERS ────────────────
+
+  /// Cancels any legacy per-formula alarms (id >= 10000) or orphaned recall notifications
+  /// so multiple old questions never pile up or fire together.
+  Future<void> _purgeLegacyRecallNotifications() async {
+    if (!_isInitialized) return;
+    try {
+      final pending = await _plugin.pendingNotificationRequests();
+      for (final req in pending) {
+        if (req.id >= 10000) {
+          await _plugin.cancel(id: req.id);
+        }
+      }
+    } catch (_) {}
+    try {
+      final active = await _plugin.getActiveNotifications();
+      for (final notif in active) {
+        final nId = notif.id;
+        if (nId != null &&
+            (nId >= 10000 ||
+                (notif.channelId == _kRecallChannel &&
+                    nId != _kActiveRecallNotificationId))) {
+          await _plugin.cancel(id: nId);
+        }
+      }
+    } catch (_) {}
+  }
+
+  Future<bool> _isActiveNotificationVisible(int id) async {
+    if (!_isInitialized) return false;
+    try {
+      final active = await _plugin.getActiveNotifications();
+      return active.any((n) => n.id == id);
+    } catch (_) {
+      return false;
+    }
+  }
+
+  Future<bool> _isPendingAlarmScheduled(int id) async {
+    if (!_isInitialized) return false;
+    try {
+      final pending = await _plugin.pendingNotificationRequests();
+      return pending.any((r) => r.id == id);
+    } catch (_) {
+      return false;
+    }
+  }
+
+  /// Computes accurate [current/total] counter across a batch (e.g. [1/13] -> [2/13] -> [13/13]).
+  static String formatQueueBadge(SharedPreferences prefs, List<String> queue) {
+    if (queue.isEmpty) return '';
+    final int storedTotal = prefs.getInt(_kQueueSessionTotal) ?? queue.length;
+    final int solved = prefs.getInt(_kQueueSessionSolved) ?? 0;
+    final int total = max(queue.length, storedTotal);
+    if (total <= 1) return '';
+    final int currentPos = (solved + 1).clamp(1, total);
+    return ' [$currentPos/$total]';
+  }
+
+  Future<Map<String, dynamic>> _readSpacedDueRegistry(SharedPreferences prefs) async {
+    final raw = prefs.getString(_kSpacedDueRegistry);
+    if (raw == null || raw.isEmpty) return {};
+    try {
+      return Map<String, dynamic>.from(jsonDecode(raw) as Map);
+    } catch (_) {
+      return {};
+    }
+  }
+
+  Future<void> _upsertSpacedDueEntry(
+    SharedPreferences prefs, {
+    required String formula,
+    required String correctAnswer,
+    required DateTime dueAt,
+    required int stage,
+  }) async {
+    final clean = cleanPrompt(formula);
+    if (clean.isEmpty) return;
+    final reg = await _readSpacedDueRegistry(prefs);
+    reg[clean] = {
+      'ans': correctAnswer.trim(),
+      'dueAt': dueAt.toIso8601String(),
+      'stage': stage,
+    };
+    await prefs.setString(_kSpacedDueRegistry, jsonEncode(reg));
+  }
+
+  Future<void> _removeSpacedDueEntry(
+      SharedPreferences prefs, String formula) async {
+    final clean = cleanPrompt(formula);
+    final reg = await _readSpacedDueRegistry(prefs);
+    if (reg.remove(clean) != null || reg.remove(formula) != null) {
+      await prefs.setString(_kSpacedDueRegistry, jsonEncode(reg));
+    }
+  }
+
+  Future<void> _recordBgResolvedFormula(
+      SharedPreferences prefs, String formula) async {
+    final clean = cleanPrompt(formula);
+    if (clean.isEmpty) return;
+    final list = prefs.getStringList(_kBgResolvedFormulas) ?? [];
+    if (!list.contains(clean)) {
+      list.add(clean);
+      await prefs.setStringList(_kBgResolvedFormulas, list);
+    }
+  }
+
   // ─────────────────────────────── STICKY RECALL ───────────────────────────
 
   Future<void> _showStickyRecallNotification({
@@ -828,15 +940,11 @@ class NotificationService {
         ? 1
         : (stage == 4 ? 2 : (stage == 5 ? 7 : (stage == 6 ? 15 : (stage == 7 ? 30 : 60))));
 
-    // Queue position counter
+    // Queue position counter ([1/13] -> [2/13] -> ... -> [13/13])
     final queue = prefs.getStringList(_kPendingQueue) ?? [];
-    String cq(String s) => s.trim().toLowerCase();
-    final currentActive = prefs.getString('currently_displayed_recall_formula') ?? formula;
-    final qPos = queue.indexWhere((e) => cq(e.split('|')[0]) == cq(currentActive));
-    final queuePos = qPos >= 0 ? qPos + 1 : 1;
-    final queueInfo = queue.length > 1 ? ' [$queuePos/${queue.length}]' : '';
+    final queueInfo = formatQueueBadge(prefs, queue);
 
-    final targetId = id ?? getNotificationIdForPrompt(formula);
+    final targetId = id ?? _kActiveRecallNotificationId;
 
     final payload = jsonEncode({
       'type': 'recall',
@@ -976,9 +1084,10 @@ class NotificationService {
     if (_isSolved(prefs, formula)) return;
 
     // Gentle 30-minute reschedule on swipe away (prevents infinite loop & OS spam suppression)
-    final notifId = id ?? getNotificationIdForPrompt(formula);
+    final notifId = id ?? _kActiveRecallNotificationId;
     final dueAt = DateTime.now().add(const Duration(minutes: 30));
     await prefs.setString('$_kRecallDuePrefix$formula', dueAt.toIso8601String());
+    await prefs.remove(_kLastScheduledRecallKey);
     await _scheduleRecallAtTime(
       id: notifId,
       formula: formula,
@@ -1005,22 +1114,22 @@ class NotificationService {
     final correctAnswer = (data['correctAnswer'] as String?) ?? '';
     if (formula.isEmpty) return;
 
-    final targetId = id ?? getNotificationIdForPrompt(formula);
+    final targetId = id ?? _kActiveRecallNotificationId;
 
     if (_isAnswerCorrect(chosenOption, correctAnswer)) {
       // ✅ Correct Option Tapped!
       final prefs = await SharedPreferences.getInstance();
       await prefs.setBool('$_kIsSolvedPrefix$formula', true);
-
-      await _removePendingQueueEntry(formula);
+      await _recordBgResolvedFormula(prefs, formula);
+      await _removePendingQueueEntry(formula, incrementSolvedCount: true);
 
       final stage = prefs.getInt('$_kRepStagePrefix$formula') ?? 1;
 
-      // Instant status bar celebration feedback
+      // Instant status bar confirmation feedback
       await _plugin.show(
         id: targetId,
         title: '🎉 Correct: $formula = $correctAnswer',
-        body: 'Stage $stage complete. Next recall scheduled.',
+        body: 'Stage $stage complete. Advancing recall schedule.',
         notificationDetails: NotificationDetails(
           android: AndroidNotificationDetails(
             _kRecallChannel,
@@ -1044,49 +1153,14 @@ class NotificationService {
 
       onMistakeResolved?.call(formula, correctAnswer);
 
-      // Advance to next stage
-      final originalStr = prefs.getString('$_kRecallOriginalPrefix$formula') ??
-          DateTime.now().toIso8601String();
-      final originalTime = DateTime.tryParse(originalStr) ?? DateTime.now();
-      final nextStage = stage + 1;
+      await _advanceSolvedFormulaStage(
+        prefs: prefs,
+        formula: formula,
+        correctAnswer: correctAnswer,
+        currentStage: stage,
+      );
 
-      if (nextStage <= 8) {
-        await prefs.setInt('$_kRepStagePrefix$formula', nextStage);
-        await prefs.setBool('$_kIsSolvedPrefix$formula', false);
-        final delayMin = _stageDelayMinutes(nextStage, originalTime);
-        final dueAt = _applyQuietHours(
-            DateTime.now().add(Duration(minutes: delayMin)));
-        await prefs.setString(
-            '$_kRecallDuePrefix$formula', dueAt.toIso8601String());
-        await _scheduleRecallAtTime(
-          formula: formula,
-          correctAnswer: correctAnswer,
-          dueAt: dueAt,
-        );
-      } else {
-        await prefs.setBool('$_kIsSolvedPrefix$formula', true);
-        await _removePendingQueueEntry(formula);
-        await notifyCalculationMastered(prompt: formula, answer: correctAnswer);
-      }
-
-      // Promote next question from queue (handles 50+ mistakes sequentially without tray spam!)
-      final queue = prefs.getStringList(_kPendingQueue) ?? [];
-      if (queue.isNotEmpty) {
-        final nextParts = queue.first.split('|');
-        final nextFormula = nextParts[0];
-        final nextAns = nextParts.length > 1 ? nextParts[1] : '';
-        final nextOpts = nextParts.length > 2 ? nextParts[2] : '';
-        await prefs.setString('currently_displayed_recall_formula', nextFormula);
-
-        // Serve next question right away so student can solve all mistakes one-by-one
-        Future.delayed(const Duration(milliseconds: 1800), () async {
-          await _showStickyRecallNotification(
-            formula: nextFormula,
-            correctAnswer: nextAns,
-            rawOptions: nextOpts,
-          );
-        });
-      }
+      await _promoteNextQueueOrSchedule(prefs, targetId: targetId);
     } else {
       // ❌ Incorrect Option Tapped
       final prefs = await SharedPreferences.getInstance();
@@ -1118,13 +1192,107 @@ class NotificationService {
 
       final dueAt = DateTime.now().add(const Duration(minutes: 30));
       await prefs.setString('$_kRecallDuePrefix$formula', dueAt.toIso8601String());
-      await _scheduleRecallAtTime(
-        id: targetId,
+
+      // If more due questions exist behind this one in queue, move this wrong one to the back
+      // of the queue for 30m retry and serve the next queued question immediately!
+      final queue = prefs.getStringList(_kPendingQueue) ?? [];
+      final targetClean = cleanPrompt(formula);
+      if (queue.length > 1) {
+        final idx = queue.indexWhere((e) => cleanPrompt(e.split('|')[0]) == targetClean);
+        if (idx != -1) {
+          final entry = queue.removeAt(idx);
+          queue.add(entry);
+          await prefs.setStringList(_kPendingQueue, queue);
+        }
+        await _promoteNextQueueOrSchedule(prefs, targetId: targetId);
+      } else {
+        await prefs.remove(_kLastScheduledRecallKey);
+        await _scheduleSingleNextRecallAlarm(prefs, forceUpdate: true);
+      }
+    }
+  }
+
+  Future<void> _advanceSolvedFormulaStage({
+    required SharedPreferences prefs,
+    required String formula,
+    required String correctAnswer,
+    required int currentStage,
+  }) async {
+    final originalStr = prefs.getString('$_kRecallOriginalPrefix$formula') ??
+        DateTime.now().toIso8601String();
+    final originalTime = DateTime.tryParse(originalStr) ?? DateTime.now();
+    final nextStage = currentStage + 1;
+
+    if (nextStage <= 8) {
+      await prefs.setInt('$_kRepStagePrefix$formula', nextStage);
+      await prefs.setBool('$_kIsSolvedPrefix$formula', false);
+      final delayMin = _stageDelayMinutes(nextStage, originalTime);
+      final dueAt =
+          _applyQuietHours(DateTime.now().add(Duration(minutes: delayMin)));
+      await prefs.setString(
+          '$_kRecallDuePrefix$formula', dueAt.toIso8601String());
+      // Record future stage inside single spaced registry instead of spawning separate OS alarms per formula
+      await _upsertSpacedDueEntry(
+        prefs,
         formula: formula,
         correctAnswer: correctAnswer,
         dueAt: dueAt,
+        stage: nextStage,
       );
+    } else {
+      await prefs.setBool('$_kIsSolvedPrefix$formula', true);
+      await _removePendingQueueEntry(formula, incrementSolvedCount: false);
+      await _removeSpacedDueEntry(prefs, formula);
+      await notifyCalculationMastered(prompt: formula, answer: correctAnswer);
     }
+  }
+
+  Future<void> _promoteNextQueueOrSchedule(
+    SharedPreferences prefs, {
+    required int targetId,
+  }) async {
+    final queue = prefs.getStringList(_kPendingQueue) ?? [];
+    if (queue.isNotEmpty) {
+      final now = DateTime.now();
+      // Pick the first item due now (within 5 minutes) if any
+      int dueIdx = -1;
+      for (int i = 0; i < queue.length; i++) {
+        final f = queue[i].split('|')[0];
+        final dStr = prefs.getString('$_kRecallDuePrefix$f');
+        final dAt = dStr != null ? DateTime.tryParse(dStr) : null;
+        if (dAt == null || !dAt.isAfter(now.add(const Duration(minutes: 5)))) {
+          dueIdx = i;
+          break;
+        }
+      }
+
+      if (dueIdx >= 0) {
+        if (dueIdx > 0) {
+          final chosen = queue.removeAt(dueIdx);
+          queue.insert(0, chosen);
+          await prefs.setStringList(_kPendingQueue, queue);
+        }
+        final nextParts = queue.first.split('|');
+        final nextFormula = nextParts[0];
+        final nextAns = nextParts.length > 1 ? nextParts[1] : '';
+        final nextOpts = nextParts.length > 2 ? nextParts[2] : '';
+        await prefs.setString('currently_displayed_recall_formula', nextFormula);
+
+        // CRITICAL: Await delay synchronously so Android background isolate is NOT killed before Q2 posts!
+        await Future.delayed(const Duration(milliseconds: 1200));
+        await _showStickyRecallNotification(
+          id: targetId,
+          formula: nextFormula,
+          correctAnswer: nextAns,
+          rawOptions: nextOpts,
+        );
+        return;
+      }
+    }
+
+    // No queued item is due right now -> schedule single earliest upcoming alarm on ID 7010
+    await prefs.remove(_kLastScheduledRecallKey);
+    await _scheduleSingleNextRecallAlarm(prefs, forceUpdate: true);
   }
 
   Future<void> handleTypedAnswerAction(
@@ -1142,14 +1310,14 @@ class NotificationService {
     final correctAnswer = (data['correctAnswer'] as String?) ?? '';
     if (formula.isEmpty) return;
 
-    final targetId = id ?? getNotificationIdForPrompt(formula);
+    final targetId = id ?? _kActiveRecallNotificationId;
 
     if (_isAnswerCorrect(typedAnswer, correctAnswer)) {
       // ✅ Correct
       final prefs = await SharedPreferences.getInstance();
       await prefs.setBool('$_kIsSolvedPrefix$formula', true);
-
-      await _removePendingQueueEntry(formula);
+      await _recordBgResolvedFormula(prefs, formula);
+      await _removePendingQueueEntry(formula, incrementSolvedCount: true);
 
       // CRITICAL FIX: Update the EXACT SAME targetId to stop the RemoteInput spinner!
       await _plugin.show(
@@ -1179,45 +1347,15 @@ class NotificationService {
 
       onMistakeResolved?.call(formula, correctAnswer);
 
-      // Advance to next stage
       final stage = prefs.getInt('$_kRepStagePrefix$formula') ?? 1;
-      final originalStr = prefs.getString('$_kRecallOriginalPrefix$formula') ??
-          DateTime.now().toIso8601String();
-      final originalTime = DateTime.tryParse(originalStr) ?? DateTime.now();
-      final nextStage = stage + 1;
+      await _advanceSolvedFormulaStage(
+        prefs: prefs,
+        formula: formula,
+        correctAnswer: correctAnswer,
+        currentStage: stage,
+      );
 
-      if (nextStage <= 8) {
-        await prefs.setInt('$_kRepStagePrefix$formula', nextStage);
-        await prefs.setBool('$_kIsSolvedPrefix$formula', false);
-        final delayMin = _stageDelayMinutes(nextStage, originalTime);
-        final dueAt = _applyQuietHours(
-            DateTime.now().add(Duration(minutes: delayMin)));
-        await prefs.setString(
-            '$_kRecallDuePrefix$formula', dueAt.toIso8601String());
-      } else {
-        // All 8 stages done — mastered
-        await prefs.setBool('$_kIsSolvedPrefix$formula', true);
-        await _removePendingQueueEntry(formula);
-        await notifyCalculationMastered(prompt: formula, answer: correctAnswer);
-      }
-
-      // Promote next question if queue has more items!
-      final queue = prefs.getStringList(_kPendingQueue) ?? [];
-      if (queue.isNotEmpty) {
-        final nextParts = queue.first.split('|');
-        final nextFormula = nextParts[0];
-        final nextAns = nextParts.length > 1 ? nextParts[1] : '';
-        await prefs.setString('currently_displayed_recall_formula', nextFormula);
-        // Show immediately — same pattern as handleOptionTapAction
-        Future.delayed(const Duration(milliseconds: 1800), () async {
-          await _showStickyRecallNotification(
-            formula: nextFormula,
-            correctAnswer: nextAns,
-          );
-        });
-      } else {
-        await prefs.remove('currently_displayed_recall_formula');
-      }
+      await _promoteNextQueueOrSchedule(prefs, targetId: targetId);
     } else {
       // ❌ Wrong — reshow with error on the EXACT SAME targetId to stop spinner and refresh prompt
       await _showStickyRecallNotification(
@@ -1243,10 +1381,11 @@ class NotificationService {
     final correctAnswer = (data['correctAnswer'] as String?) ?? '';
     if (formula.isEmpty) return;
 
-    final targetId = id ?? getNotificationIdForPrompt(formula);
+    final targetId = id ?? _kActiveRecallNotificationId;
     final snoozeDue = DateTime.now().add(const Duration(minutes: 30));
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString('$_kRecallDuePrefix$formula', snoozeDue.toIso8601String());
+    await prefs.remove(_kLastScheduledRecallKey);
 
     await _plugin.show(
       id: targetId,
@@ -1460,6 +1599,7 @@ class NotificationService {
         queue.add('$f|${parts[1].trim()}');
       }
     }
+    final bool wasEmpty = queue.isEmpty;
 
     // 2. Add new unique mistakes
     for (final m in mistakes) {
@@ -1470,6 +1610,8 @@ class NotificationService {
       if (!seen.contains(formula)) {
         seen.add(formula);
         queue.add('$formula|${m.correctAnswer.trim()}');
+        // Fresh queue item belongs to Stage 1 active queue now (remove any stale spaced entry)
+        await _removeSpacedDueEntry(prefs, formula);
       }
 
       if (!prefs.containsKey('$_kRepStagePrefix$formula')) {
@@ -1477,16 +1619,28 @@ class NotificationService {
         await prefs.setString(
             '$_kRecallOriginalPrefix$formula', now.toIso8601String());
       }
+      if (postImmediately || !prefs.containsKey('$_kRecallDuePrefix$formula')) {
+        final due = postImmediately
+            ? now
+            : _applyQuietHours(now.add(const Duration(minutes: 60)));
+        await prefs.setString(
+            '$_kRecallDuePrefix$formula', due.toIso8601String());
+      }
     }
     await prefs.setStringList(_kPendingQueue, queue);
 
     if (queue.isNotEmpty) {
+      if (wasEmpty) {
+        await prefs.setInt(_kQueueSessionSolved, 0);
+        await prefs.setInt(_kQueueSessionTotal, queue.length);
+      } else {
+        final solved = prefs.getInt(_kQueueSessionSolved) ?? 0;
+        await prefs.setInt(_kQueueSessionTotal, solved + queue.length);
+      }
       await prefs.setString('currently_displayed_recall_formula', queue.first.split('|')[0]);
     }
 
-    // 3. Serial Active Queue Promotion: Handles 50+ mistakes smoothly without Android tray spam!
-    // Post the 1st mistake card on the status bar (with Day 1 Option buttons).
-    // As the student solves each question, it automatically pops and shows the next mistake!
+    // 3. Single-slot serial delivery: 1 active alarm (ID 7010) at a time!
     if (queue.isNotEmpty) {
       final firstParts = queue.first.split('|');
       final firstFormula = firstParts[0];
@@ -1495,18 +1649,13 @@ class NotificationService {
 
       if (postImmediately) {
         await _showStickyRecallNotification(
+          id: _kActiveRecallNotificationId,
           formula: firstFormula,
           correctAnswer: firstAns,
           rawOptions: firstOpts,
         );
       } else {
-        final dueAt = _applyQuietHours(now.add(const Duration(minutes: 60)));
-        await prefs.setString('$_kRecallDuePrefix$firstFormula', dueAt.toIso8601String());
-        await _scheduleRecallAtTime(
-          formula: firstFormula,
-          correctAnswer: firstAns,
-          dueAt: dueAt,
-        );
+        await _scheduleSingleNextRecallAlarm(prefs, forceUpdate: true);
       }
     }
   }
@@ -1545,6 +1694,7 @@ class NotificationService {
         ? now
         : applyQuietHoursGuard(now.add(Duration(minutes: delayMinutes)));
     await prefs.setString('$_kRecallDuePrefix$cleaned', dueAt.toIso8601String());
+    await _removeSpacedDueEntry(prefs, cleaned);
 
     final rawQueue = prefs.getStringList(_kPendingQueue) ?? [];
     final List<String> queue = [];
@@ -1558,35 +1708,35 @@ class NotificationService {
         queue.add('$f|${parts[1].trim()}');
       }
     }
+    final bool wasEmpty = queue.isEmpty;
 
     final entry = '$cleaned|${correctAnswer.trim()}';
     if (!seen.contains(cleaned)) {
       seen.add(cleaned);
       queue.add(entry);
       await prefs.setStringList(_kPendingQueue, queue);
+      if (wasEmpty) {
+        await prefs.setInt(_kQueueSessionSolved, 0);
+        await prefs.setInt(_kQueueSessionTotal, queue.length);
+      } else {
+        final solved = prefs.getInt(_kQueueSessionSolved) ?? 0;
+        await prefs.setInt(_kQueueSessionTotal, solved + queue.length);
+      }
     }
 
     final currentActive = prefs.getString('currently_displayed_recall_formula');
-    final bool isThisActive = currentActive == null || currentActive == cleaned;
     if (currentActive == null && queue.isNotEmpty) {
       await prefs.setString('currently_displayed_recall_formula', queue.first.split('|')[0]);
     }
 
-    // Serial 1-by-1: ONLY post or schedule if this question is the active (first) in queue!
-    if (isThisActive && queue.isNotEmpty && queue.first.split('|')[0] == cleaned) {
-      if (postImmediately) {
-        await _showStickyRecallNotification(
-          id: _kActiveRecallNotificationId,
-          formula: cleaned,
-          correctAnswer: correctAnswer,
-        );
-      } else {
-        await _scheduleRecallAtTime(
-          formula: cleaned,
-          correctAnswer: correctAnswer,
-          dueAt: dueAt,
-        );
-      }
+    if (postImmediately && queue.isNotEmpty && queue.first.split('|')[0] == cleaned) {
+      await _showStickyRecallNotification(
+        id: _kActiveRecallNotificationId,
+        formula: cleaned,
+        correctAnswer: correctAnswer,
+      );
+    } else {
+      await _scheduleSingleNextRecallAlarm(prefs, forceUpdate: true);
     }
   }
 
@@ -1599,7 +1749,7 @@ class NotificationService {
     int? id,
   }) async {
     if (!_isInitialized) return;
-    final targetId = id ?? getNotificationIdForPrompt(formula);
+    final targetId = id ?? _kActiveRecallNotificationId;
     final payload = jsonEncode({
       'type': 'recall',
       'formula': formula,
@@ -1617,13 +1767,9 @@ class NotificationService {
         ? 1
         : (stage == 4 ? 2 : (stage == 5 ? 7 : (stage == 6 ? 15 : (stage == 7 ? 30 : 60))));
 
-    // Queue position counter
+    // Queue position counter ([1/13] -> [2/13] -> ... -> [13/13])
     final queue = prefs.getStringList(_kPendingQueue) ?? [];
-    String cq(String s) => s.trim().toLowerCase();
-    final currentActive = prefs.getString('currently_displayed_recall_formula') ?? formula;
-    final qPos = queue.indexWhere((e) => cq(e.split('|')[0]) == cq(currentActive));
-    final queuePos = qPos >= 0 ? qPos + 1 : 1;
-    final queueInfo = queue.length > 1 ? ' [$queuePos/${queue.length}]' : '';
+    final queueInfo = formatQueueBadge(prefs, queue);
 
     List<AndroidNotificationAction> actions;
     String titleText;
@@ -1683,14 +1829,14 @@ class NotificationService {
     final bigTextStyle = BigTextStyleInformation(
       isDay1
           ? '📐 $formula = ?\n\n'
-              '⚡ Day 1 Spaced Recall\n'
+              '⚡ Day 1 Spaced Recall$queueInfo\n'
               'Tap the correct option button below to verify your answer:'
           : '📐 $formula = ?\n\n'
-              '🧠 Pure Active Recall (Day $dayNumber)\n'
+              '🧠 Pure Active Recall (Day $dayNumber)$queueInfo\n'
               'No options given! Retrieve the answer from memory and tap "Type Answer" below.',
       contentTitle: isDay1
-          ? '⚡ PrepVanta Recall • Day 1'
-          : '🧠 Active Retrieval • Day $dayNumber',
+          ? '⚡ PrepVanta Recall • Day 1$queueInfo'
+          : '🧠 Active Retrieval • Day $dayNumber$queueInfo',
       summaryText: isDay1 ? 'Flash Drill • Day 1' : 'Pure Memory • Day $dayNumber',
     );
 
@@ -1732,16 +1878,24 @@ class NotificationService {
     );
   }
 
-  // ─────────────────────────────── RESCHEDULE ALL PENDING ──────────────────
+  // ─────────────────────────────── SINGLE UNIFIED RECALL SCHEDULER ─────────
 
-  Future<void> rescheduleAllPendingMistakeAlarms() async {
+  /// Selects the single earliest due item (across pending queue or future spaced stages)
+  /// and schedules ONLY ONE alarm on `_kActiveRecallNotificationId` (7010).
+  Future<void> _scheduleSingleNextRecallAlarm(
+    SharedPreferences prefs, {
+    bool forceUpdate = false,
+  }) async {
+    await _purgeLegacyRecallNotifications();
     if (!_isInitialized) return;
-    final prefs = await SharedPreferences.getInstance();
 
-    // 1. Cancel any active notification
-    await cancelNotification(_kActiveRecallNotificationId);
+    // Never disturb or re-trigger while the active recall card is already sitting in user's tray
+    if (!forceUpdate &&
+        await _isActiveNotificationVisible(_kActiveRecallNotificationId)) {
+      return;
+    }
 
-    // 2. Read and deduplicate queue
+    // 1. Read & sanitize pending queue
     final rawQueue = prefs.getStringList(_kPendingQueue) ?? [];
     final List<String> queue = [];
     final Set<String> seen = {};
@@ -1753,55 +1907,166 @@ class NotificationService {
       seen.add(f);
       queue.add('$f|${parts[1].trim()}');
     }
+
+    // 2. If active queue is empty, promote earliest due/future cluster from spaced registry
+    if (queue.isEmpty) {
+      final reg = await _readSpacedDueRegistry(prefs);
+      if (reg.isNotEmpty) {
+        final entries = <MapEntry<String, DateTime>>[];
+        reg.forEach((f, v) {
+          if (v is Map) {
+            final d = DateTime.tryParse(v['dueAt']?.toString() ?? '');
+            if (d != null) entries.add(MapEntry(f, d));
+          }
+        });
+        entries.sort((a, b) => a.value.compareTo(b.value));
+        if (entries.isNotEmpty) {
+          final earliestDue = entries.first.value;
+          final cutoff = earliestDue.add(const Duration(minutes: 5));
+          for (final e in entries) {
+            if (!e.value.isAfter(cutoff)) {
+              final meta = Map<String, dynamic>.from(reg[e.key] as Map);
+              final ans = meta['ans']?.toString() ?? '';
+              final stg = (meta['stage'] as num?)?.toInt() ?? 2;
+              await prefs.setInt('$_kRepStagePrefix${e.key}', stg);
+              await prefs.setString('$_kRecallDuePrefix${e.key}', e.value.toIso8601String());
+              await prefs.setBool('$_kIsSolvedPrefix${e.key}', false);
+              queue.add('${e.key}|$ans');
+              reg.remove(e.key);
+            }
+          }
+          await prefs.setString(_kSpacedDueRegistry, jsonEncode(reg));
+          await prefs.setInt(_kQueueSessionSolved, 0);
+          await prefs.setInt(_kQueueSessionTotal, queue.length);
+        }
+      }
+    }
+
     await prefs.setStringList(_kPendingQueue, queue);
 
     if (queue.isEmpty) {
       await prefs.remove('currently_displayed_recall_formula');
-      await scheduleStarredDailyPractice(forceReschedule: false);
+      await prefs.remove(_kLastScheduledRecallKey);
+      await prefs.setInt(_kQueueSessionTotal, 0);
+      await prefs.setInt(_kQueueSessionSolved, 0);
+      await _plugin.cancel(id: _kActiveRecallNotificationId);
       return;
     }
 
-    // 3. Take ONLY the single active item (queue.first)
+    // 3. Pick earliest effective dueAt across queued items & place at queue.first
+    final now = DateTime.now();
+    int bestIdx = 0;
+    DateTime bestDue = now.add(const Duration(hours: 1));
+    bool hasBestDue = false;
+
+    for (int i = 0; i < queue.length; i++) {
+      final f = queue[i].split('|')[0];
+      DateTime? effectiveDue;
+      final snoozeStr = prefs.getString('$_kSnoozeUntilPrefix$f');
+      final snoozeDt = snoozeStr != null ? DateTime.tryParse(snoozeStr) : null;
+      if (snoozeDt != null && now.isBefore(snoozeDt)) {
+        effectiveDue = snoozeDt;
+      } else {
+        final dStr = prefs.getString('$_kRecallDuePrefix$f');
+        if (dStr != null) {
+          effectiveDue = DateTime.tryParse(dStr);
+        }
+      }
+      effectiveDue ??= now.add(const Duration(hours: 1));
+      if (!hasBestDue || effectiveDue.isBefore(bestDue)) {
+        hasBestDue = true;
+        bestIdx = i;
+        bestDue = effectiveDue;
+      }
+    }
+
+    if (bestIdx > 0) {
+      final chosen = queue.removeAt(bestIdx);
+      queue.insert(0, chosen);
+      await prefs.setStringList(_kPendingQueue, queue);
+    }
+
     final parts = queue.first.split('|');
     final formula = parts[0];
     final correctAnswer = parts[1];
     await prefs.setString('currently_displayed_recall_formula', formula);
 
-    // Respect snooze
-    final snoozeStr = prefs.getString('$_kSnoozeUntilPrefix$formula');
-    if (snoozeStr != null) {
-      final until = DateTime.tryParse(snoozeStr);
-      if (until != null && DateTime.now().isBefore(until)) {
-        await _scheduleRecallAtTime(
-          formula: formula,
-          correctAnswer: correctAnswer,
-          dueAt: until,
-        );
-        await scheduleStarredDailyPractice(forceReschedule: false);
-        return;
-      }
+    DateTime dueAt = bestDue;
+    // Prevent "+5 seconds" immediate popup on app pause/resume if dueAt has already passed:
+    // advance by +5 minutes cleanly AND persist so subsequent lifecycle calls don't loop.
+    if (!dueAt.isAfter(now.add(const Duration(seconds: 30)))) {
+      dueAt = _applyQuietHours(now.add(const Duration(minutes: 5)));
+      await prefs.setString('$_kRecallDuePrefix$formula', dueAt.toIso8601String());
     }
 
-    final dueStr = prefs.getString('$_kRecallDuePrefix$formula');
-    DateTime dueAt;
-    if (dueStr != null) {
-      dueAt = DateTime.tryParse(dueStr) ??
-          DateTime.now().add(const Duration(hours: 1));
-    } else {
-      dueAt = DateTime.now().add(const Duration(hours: 1));
+    final stage = prefs.getInt('$_kRepStagePrefix$formula') ?? 1;
+    final scheduleKey = '$formula|$stage|${dueAt.millisecondsSinceEpoch}';
+    if (!forceUpdate &&
+        prefs.getString(_kLastScheduledRecallKey) == scheduleKey &&
+        await _isPendingAlarmScheduled(_kActiveRecallNotificationId)) {
+      return;
     }
 
-    // If overdue by >10 min, trigger soon (only this ONE single question)
-    if (dueAt.isBefore(DateTime.now().subtract(const Duration(minutes: 10)))) {
-      dueAt = _applyQuietHours(DateTime.now().add(const Duration(minutes: 5)));
-    }
+    await _plugin.cancel(id: _kActiveRecallNotificationId);
+    await prefs.setString(_kLastScheduledRecallKey, scheduleKey);
 
     await _scheduleRecallAtTime(
+      id: _kActiveRecallNotificationId,
       formula: formula,
       correctAnswer: correctAnswer,
       dueAt: dueAt,
     );
+  }
 
+  /// Called when user resolves a mistake inside the app (RecallSolveScreen / RevisionScreen).
+  Future<void> markFormulaResolvedInQueue(String rawFormula) async {
+    final prefs = await SharedPreferences.getInstance();
+    final cleaned = cleanPrompt(rawFormula);
+    await prefs.setBool('$_kIsSolvedPrefix$cleaned', true);
+    await _removeSpacedDueEntry(prefs, cleaned);
+    await _removePendingQueueEntry(cleaned, incrementSolvedCount: true);
+    await prefs.remove(_kLastScheduledRecallKey);
+
+    if (_isInitialized) {
+      try {
+        await _plugin.cancel(id: getNotificationIdForPrompt(rawFormula));
+        await _plugin.cancel(id: getNotificationIdForPrompt(cleaned));
+      } catch (_) {}
+      await _scheduleSingleNextRecallAlarm(prefs, forceUpdate: true);
+    }
+  }
+
+  /// Clears all mistake queues and pending/active recall alarms cleanly.
+  Future<void> clearAllPendingRecalls([List<String> extraPrompts = const []]) async {
+    final prefs = await SharedPreferences.getInstance();
+    final rawQueue = prefs.getStringList(_kPendingQueue) ?? [];
+    if (_isInitialized) {
+      await _plugin.cancel(id: _kActiveRecallNotificationId);
+      await _purgeLegacyRecallNotifications();
+      for (final item in rawQueue) {
+        final f = item.split('|')[0];
+        await _plugin.cancel(id: getNotificationIdForPrompt(f));
+      }
+      for (final p in extraPrompts) {
+        await _plugin.cancel(id: getNotificationIdForPrompt(p));
+        await _plugin.cancel(id: getNotificationIdForPrompt(cleanPrompt(p)));
+      }
+    }
+    await prefs.setStringList(_kPendingQueue, []);
+    await prefs.remove('currently_displayed_recall_formula');
+    await prefs.remove(_kSpacedDueRegistry);
+    await prefs.remove(_kLastScheduledRecallKey);
+    await prefs.remove(_kBgResolvedFormulas);
+    await prefs.setInt(_kQueueSessionTotal, 0);
+    await prefs.setInt(_kQueueSessionSolved, 0);
+  }
+
+  // ─────────────────────────────── RESCHEDULE ALL PENDING ──────────────────
+
+  Future<void> rescheduleAllPendingMistakeAlarms() async {
+    if (!_isInitialized) return;
+    final prefs = await SharedPreferences.getInstance();
+    await _scheduleSingleNextRecallAlarm(prefs, forceUpdate: false);
     await scheduleStarredDailyPractice(forceReschedule: false);
   }
 
@@ -2987,18 +3252,30 @@ class NotificationService {
   }
 
 
-  Future<void> _removePendingQueueEntry(String formula) async {
+  Future<void> _removePendingQueueEntry(
+    String formula, {
+    bool incrementSolvedCount = true,
+  }) async {
     final prefs = await SharedPreferences.getInstance();
     final queue = prefs.getStringList(_kPendingQueue) ?? [];
     final target = cleanPrompt(formula);
-    queue.removeWhere((e) => cleanPrompt(e.split('|')[0]) == target || e == formula);
+    final beforeLen = queue.length;
+    queue.removeWhere(
+        (e) => cleanPrompt(e.split('|')[0]) == target || e == formula);
+    final removedCount = beforeLen - queue.length;
     await prefs.setStringList(_kPendingQueue, queue);
 
     if (queue.isNotEmpty) {
+      if (incrementSolvedCount && removedCount > 0) {
+        final solved = (prefs.getInt(_kQueueSessionSolved) ?? 0) + removedCount;
+        await prefs.setInt(_kQueueSessionSolved, solved);
+      }
       final nextFormula = queue.first.split('|')[0];
       await prefs.setString('currently_displayed_recall_formula', nextFormula);
     } else {
       await prefs.remove('currently_displayed_recall_formula');
+      await prefs.setInt(_kQueueSessionTotal, 0);
+      await prefs.setInt(_kQueueSessionSolved, 0);
     }
   }
 }

@@ -1442,6 +1442,8 @@ class AppStateProvider extends ChangeNotifier {
     return valid.fold(0.0, (s, r) => s + r.avgTimeSeconds) / valid.length;
   }
 
+  int _suppressNotificationQueueSyncCount = 0;
+
   AppStateProvider() {
     _init();
   }
@@ -1450,7 +1452,12 @@ class AppStateProvider extends ChangeNotifier {
     _prefs = await SharedPreferences.getInstance();
     // NotificationService is initialized on launch in main.dart; configure mistake callback
     NotificationService().onMistakeResolved = (prompt, answer) {
-      checkAndResolveIfMistake(prompt: prompt, answer: answer);
+      _suppressNotificationQueueSyncCount++;
+      checkAndResolveIfMistake(prompt: prompt, answer: answer).whenComplete(() {
+        if (_suppressNotificationQueueSyncCount > 0) {
+          _suppressNotificationQueueSyncCount--;
+        }
+      });
     };
     await _loadState();
 
@@ -1656,6 +1663,42 @@ class AppStateProvider extends ChangeNotifier {
       await _prefs!.setBool('purged_legacy_mock_data_v6', true);
     }
 
+    // Sync mistakes resolved in the background notification isolate while app was closed
+    final bgResolved = _prefs!.getStringList('bg_resolved_formulas') ?? [];
+    if (bgResolved.isNotEmpty) {
+      final resolvedSet = bgResolved
+          .map((f) => NotificationService().cleanPrompt(f))
+          .where((f) => f.isNotEmpty)
+          .toSet();
+      if (resolvedSet.isNotEmpty) {
+        final int beforeLen = _mistakes.length;
+        _mistakes.removeWhere(
+          (m) => resolvedSet.contains(NotificationService().cleanPrompt(m.prompt)),
+        );
+        final bool mistakesChanged = _mistakes.length != beforeLen;
+        bool allChanged = false;
+        final now = DateTime.now();
+        for (int i = 0; i < _allMistakes.length; i++) {
+          final m = _allMistakes[i];
+          if (!m.isResolved &&
+              resolvedSet.contains(NotificationService().cleanPrompt(m.prompt))) {
+            _allMistakes[i] = m.copyWith(isResolved: true, resolvedAt: now);
+            allChanged = true;
+          }
+        }
+        if (mistakesChanged) {
+          await _prefs!.setStringList(
+            'mistakes_list',
+            _mistakes.map((e) => json.encode(e.toMap())).toList(),
+          );
+        }
+        if (allChanged) {
+          await _saveAllMistakes();
+        }
+      }
+      await _prefs!.remove('bg_resolved_formulas');
+    }
+
     // Ensure pending queue strictly contains REAL student mistakes from the notebook
     final currentQueue = _prefs!.getStringList('pending_recall_queue') ?? [];
     if (currentQueue.isNotEmpty && _allMistakes.isNotEmpty) {
@@ -1670,9 +1713,9 @@ class AppStateProvider extends ChangeNotifier {
         await _prefs!.setStringList('pending_recall_queue', filteredQueue);
       }
     } else if (_allMistakes.isEmpty && currentQueue.isNotEmpty) {
+      await NotificationService().clearAllPendingRecalls();
       await _prefs!.setStringList('pending_recall_queue', []);
       await _prefs!.remove('currently_displayed_recall_formula');
-      await NotificationService().cancelNotification(NotificationService().getNotificationIdForPrompt('2 × 2'));
     }
 
     // Load starred tables (User-saved bookmarks: strictly empty by default)
@@ -2508,6 +2551,7 @@ class AppStateProvider extends ChangeNotifier {
   }
 
   Future<void> resolveMistake(String id) async {
+    final bool syncNotificationQueue = _suppressNotificationQueueSyncCount == 0;
     // 1. Mark as solved in lifetime notebook (NEVER delete from Revision notebook!)
     int allIdx = _allMistakes.indexWhere((m) => m.id == id);
     if (allIdx != -1) {
@@ -2542,6 +2586,10 @@ class AppStateProvider extends ChangeNotifier {
     }
     await _saveAllMistakes();
 
+    if (resolved != null && syncNotificationQueue) {
+      await NotificationService().markFormulaResolvedInQueue(resolved.prompt);
+    }
+
     if (resolved != null && _notificationsEnabled) {
       MistakeModel? nextMistake = _mistakes.isNotEmpty ? _mistakes.first : null;
       await NotificationService().notifyCalculationMastered(
@@ -2568,9 +2616,8 @@ class AppStateProvider extends ChangeNotifier {
   }
 
   Future<void> clearAllMistakes() async {
-    for (var m in _mistakes) {
-      await NotificationService().cancelNotification(NotificationService().getNotificationIdForPrompt(m.prompt));
-    }
+    final prompts = _mistakes.map((m) => m.prompt).toList();
+    await NotificationService().clearAllPendingRecalls(prompts);
     _mistakes.clear();
     _allMistakes.clear();
     if (_prefs != null) {

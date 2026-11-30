@@ -63,6 +63,7 @@ class _PracticeQuizScreenState extends State<PracticeQuizScreen> {
   Timer? _timer;
   int _secondsElapsed = 0;
   final List<MistakeModel> _sessionMistakes = [];
+  bool _hasRecordedSession = false;
 
   // ⏱️ Pause flag while reading Quick Tip
   bool _isTimerPaused = false;
@@ -175,7 +176,7 @@ class _PracticeQuizScreenState extends State<PracticeQuizScreen> {
     _timer?.cancel();
     _perQuestionTimer?.cancel();
     _flutterTts.stop();
-    if (_sessionMistakes.isNotEmpty) {
+    if (!_hasRecordedSession && _sessionMistakes.isNotEmpty) {
       NotificationService().enqueueSessionMistakesAndTrigger(_sessionMistakes);
     }
     super.dispose();
@@ -380,6 +381,7 @@ class _PracticeQuizScreenState extends State<PracticeQuizScreen> {
       date: DateTime.now(),
     );
 
+    _hasRecordedSession = true;
     context.read<AppStateProvider>().recordPracticeResult(result, _sessionMistakes);
     _showSummaryDialog(result);
   }

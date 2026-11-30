@@ -69,7 +69,7 @@ class _SpeedTest30sScreenState extends State<SpeedTest30sScreen> {
   @override
   void dispose() {
     _timer?.cancel();
-    if (_sessionMistakes.isNotEmpty) {
+    if (!_isFinished && _sessionMistakes.isNotEmpty) {
       NotificationService().enqueueSessionMistakesAndTrigger(_sessionMistakes);
     }
     super.dispose();
